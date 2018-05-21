@@ -1,7 +1,7 @@
 Prow is not only one of the system for continuous integration, it also provide a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
 
 Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set of productivity tools:
-* Tide: Will automatically merge PR
+* Tide: Automatically merges PRs
 * Assign: Use /assign to assign your PR
 * Blunderbuss: Automatically assign 2 reviewers to a new PR based on history and OWNERS files.
 * lgtm / approve: Adds lgtm / approve labels based on OWNERS file
