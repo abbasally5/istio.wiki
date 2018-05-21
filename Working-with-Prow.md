@@ -1,4 +1,4 @@
-Prow is not only one of the system for continuous integration, it is also a tool to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
+Prow is not only one of the system for continuous integration, it also provide a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
 
 Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set of productivity tools:
 * Tide: Will automatically merge PR
@@ -7,6 +7,7 @@ Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set o
 * lgtm / approve: Adds lgtm / approve labels based on OWNERS file
 * hold: Hold a PR such that it is not merged
 * branch-protection: Update github branch protection based on configuration and prow jobs config.
+* needs-rebase: Alert used that PR needs rebase
 
 Prow is available at https://prow.istio.io and more details about the plugins can be found on [Prow Command Help section](https://prow.istio.io/command-help?repo=istio%2Fistio).
 
@@ -20,7 +21,20 @@ All deployment information is stored [here](https://github.com/istio/test-infra/
 
 Prow configuration can be updated via PR on istio/test-infra. Once the PR is merged, Prow will update its configuration.
 
-### Tide (Merge Bot)
+## Branch Protection
+Istio uses GitHub Branch Protection. But over time we noticed changes in the required checks without any audit. Prow Branch Protection setting allows updating of GitHub Branch Protection via PRs. Every body can create a PR, but only a certain amount of people can approve them via OWNERS file. All changes are stored within git history.
 
-Tide con
+In Branch Protection, prow jobs are protected by default and do not need to be specified. In order to make a prow job optional, just add ```optional: true``` to its job definition.
+
+A daily cronjob will push branch protection changes to github, meaning that manual changes in github will be overridden.
+
+## Tide (Merge Bot)
+Tide will merge PRs that has been /lgtm and /approve. As long as required checks are passing, Tide will attempt to merge a PR. if PR needs to be rebases, a comment will be added to the PR to alert the user. It does not prevent in anyways admins to merge a PR, but facilitate contributors that do not have write access a the repo.
+
+Tide configuration is stored in the [config.yaml](https://github.com/istio/test-infra/blob/master/prow/config.yaml) in the ```tide:``` section. Tide works by querying github for PRs (with existing or missing labels, GitHub approval, etc...) and attempt to merge them one by one (for a given branch) assuming tests are passing.
+
+In istio we store Github Branch Protection in Prow config, so Tide will use this information to understand if a PR can be merged or not.
+
+More updated information about [tide](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/tide)
+
 
