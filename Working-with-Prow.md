@@ -28,6 +28,8 @@ In Branch Protection, prow jobs are protected by default and do not need to be s
 
 A daily cronjob will push branch protection changes to github, meaning that manual changes in github will be overridden.
 
+More updated information about [branch-protection](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/tide)
+
 ## Tide (Merge Bot)
 Tide will merge PRs that has been /lgtm and /approve. As long as required checks are passing, Tide will attempt to merge a PR. if PR needs to be rebases, a comment will be added to the PR to alert the user. It does not prevent in anyways admins to merge a PR, but facilitate contributors that do not have write access a the repo.
 
@@ -35,6 +37,4 @@ Tide configuration is stored in the [config.yaml](https://github.com/istio/test-
 
 In istio we store Github Branch Protection in Prow config, so Tide will use this information to understand if a PR can be merged or not.
 
-More updated information about [tide](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/tide)
-
-
+More updated information about [tide](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/branchprotector)
