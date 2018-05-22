@@ -12,7 +12,7 @@ Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set o
 Prow is available at https://prow.istio.io and more details about the plugins can be found on [Prow Command Help section](https://prow.istio.io/command-help?repo=istio%2Fistio).
 
 ## Why do we have multiple CI systems ?
-Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning. As described above, Prow provides features to helps Org admins and contributors to manage the community. GitHub permission are very basic, and unless your have write access to a Repo, there is not much you can do; Prow provides ways to get around this. Contributors can interact with PR via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need of an Admin.
+Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning. As described above, Prow provides features to ease contributors. GitHub permission are very basic, and unless your have write access to a Repo, there is not much you can do; Prow provides ways to get around this. Contributors can interact with PR via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need of an Admin.
 
 ## Prow Configuration
 
@@ -25,7 +25,9 @@ All deployment information is stored [here](https://github.com/istio/test-infra/
 Prow configuration can be updated via PR on istio/test-infra. Once the PR is merged, Prow will update its configuration.
 
 ## Branch Protection
-Istio uses GitHub Branch Protection to control use of individual branches. But over time we noticed changes in the required checks of individual branches without any audit. The Prow Branch Protection setting allows updating of GitHub Branch Protection via PRs. Everybody can create a PR, but only a certain set of people can approve them (as determined by the OWNERS file). All changes are stored within Git history.
+Istio uses GitHub Branch Protection to control use of individual branches. Prow helps Org Admins manage this, by setting multiple repo/branch protections at once and keeping changes in git history. It enables contributors to  add or remove required checks and it enable all of us to be able to audit. 
+
+Each update is done via PR. Everybody can create a PR, but only a certain set of people can approve them (as determined by the OWNERS file). All changes are stored within Git history.
 
 In Branch Protection, prow jobs are protected by default and do not need to be specified. In order to make a prow job optional, just add ```optional: true``` to its job definition.
 
