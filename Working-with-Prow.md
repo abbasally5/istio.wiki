@@ -12,7 +12,9 @@ Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set o
 Prow is available at https://prow.istio.io and more details about the plugins can be found on [Prow Command Help section](https://prow.istio.io/command-help?repo=istio%2Fistio).
 
 ## Why do we have multiple CI systems ?
-Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning. As described above, Prow provides features to ease contributors. GitHub permission are very basic, and unless your have write access to a Repo, there is not much you can do; Prow provides ways to get around this. Contributors can interact with PR via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need of an Admin.
+Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning.
+
+As described above, Prow provides features to improve the contributor experiences. GitHub's permission model is very basic, and unless your have write access to a repo, there is not much you can do. Prow provides ways to get around this. Contributors can interact with PRs via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need for an admin.
 
 ## Prow Configuration
 
