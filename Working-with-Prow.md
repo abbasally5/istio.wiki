@@ -1,4 +1,4 @@
-Prow is not only one of the system for continuous integration, it also provide a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
+Prow provides CI features as well as a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
 
 Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set of productivity tools:
 * Tide: Automatically merges PRs
@@ -10,6 +10,9 @@ Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set o
 * needs-rebase: Alert used that PR needs rebase
 
 Prow is available at https://prow.istio.io and more details about the plugins can be found on [Prow Command Help section](https://prow.istio.io/command-help?repo=istio%2Fistio).
+
+## Why do we have multiple CI system
+Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning. As described above, Prow provides features to helps Org admins and contributors to manage the community. GitHub permission are very basic, and unless your have write access to a Repo, there is not much you can do; Prow provides ways to get around this. Contributors can interact with PR via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need of an Admin.
 
 ## Prow Configuration
 
