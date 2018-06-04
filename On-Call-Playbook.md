@@ -56,7 +56,10 @@ If Prow/CircleCI is impacted by test failures affecting multiple PRs, or there a
 you can disable that tests temporarily, but only after filing a kind/test-failure issue.
 This would make these tests as "not mandatory" to pass before a PR is merged.
 
-In istio/istio repo:
+You can update the list of required checks by creating a PR on test-infra like [so](https://github.com/istio/test-infra/pull/865/commits/8444bad5b84ef6c2fb603dd2b41dec06aeb4c6ff). More information [here](https://github.com/istio/istio/wiki/Working-with-Prow)
+
+
+If Tide and Merge bot does not work, in istio/istio repo:
 * Go to Settings
 * Click branches (see settings-branches-master.png)
 * Click on the Edit button next to master
