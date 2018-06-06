@@ -50,7 +50,7 @@ and is performed during regular working hours for your time zone.
 
 ## Instructions for temporarily disabling required tests in GitHub
 
-You can update the list of required checks by creating a PR on test-infra like [so](https://github.com/istio/test-infra/pull/865/commits/8444bad5b84ef6c2fb603dd2b41dec06aeb4c6ff). More information [here](https://github.com/istio/istio/wiki/Working-with-Prow)
+You must update the list of required checks by creating a PR on test-infra like [so](https://github.com/istio/test-infra/pull/865/commits/8444bad5b84ef6c2fb603dd2b41dec06aeb4c6ff). More information [here](https://github.com/istio/istio/wiki/Working-with-Prow)
 
 If Tide and Merge bot does not work, please follow this
 
