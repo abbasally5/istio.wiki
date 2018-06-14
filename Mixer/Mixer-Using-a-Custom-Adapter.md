@@ -11,8 +11,6 @@ mesh for use:
 
 NOTE:
   * All commands should be executed from the root of the istio.io/istio directory.
-  * These instructions assume that the steps will be executed on a Linux distro.
-    Other OSes are not currently supported.
 
 These instructions assume that:
   * `docker`, `kubectl`, and `gcloud` commands are installed.
@@ -31,7 +29,7 @@ These instructions assume that:
    If you have set `HUB` and `TAG` in a `~./profile` or a `.istiorc.mk` file, you
    can omit those arguments from the command.
 
-   This should produce output similar to:
+   This should produce output similar to(below is the output on linux):
 
    ```
    mkdir -p /usr/local/google/home/dougreid/go/out/linux_amd64/release/docker_temp
@@ -81,6 +79,9 @@ These instructions assume that:
    for adapters. Invoke this utility as follows:
 
    ```bash
+   // locate mixs binary, should be $GOPATH/out/linux_amd64/release/mixs on linux os and 
+   // $GOPATH/out/darwin_amd64/release/mixs on mac os. 
+   // Choose command below according to your os:
    $GOPATH/out/linux_amd64/release/mixs crd adapter
    ```
 
