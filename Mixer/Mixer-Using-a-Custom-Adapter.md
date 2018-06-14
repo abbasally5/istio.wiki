@@ -137,7 +137,7 @@ These instructions assume that:
       ```
 
       Update `image` with the image tag for your image. Pay careful attention to
-      the `imagePullPolicy` if you are attempting to reuse a tag. Exit and Save
+      the `imagePullPolicy` if you are attempting to [reuse a tag](https://kubernetes.io/docs/concepts/configuration/overview/#container-images). Exit and Save
       the file.     
 
       The expected output is:
