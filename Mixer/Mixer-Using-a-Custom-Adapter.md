@@ -123,7 +123,7 @@ These instructions assume that:
    1. Execute the following command to open the configuration for the Mixer deployment.
 
       ```bash
-      kubectl -n istio-system edit deployment istio-mixer
+      kubectl -n istio-system edit deployment istio-telemetry
       ```
 
    1. Change the `image` for the Mixer binary to match the tag for your new image.
