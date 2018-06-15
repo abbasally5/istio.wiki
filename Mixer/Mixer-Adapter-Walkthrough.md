@@ -1,5 +1,5 @@
 This document walks through step-by-step instructions to implement, test and plug a simple adapter into Mixer. For
-complete details on the adapter life cycle, please refer to the [Adapter Developer's Guide](/Mixer/Adapter-Dev-Guide.md).
+complete details on the adapter life cycle, please refer to the [Adapter Developer's Guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide).
 
 **Note**: To complete this walkthrough, it is optional to read the adapter developer's guide. However, to
 create a real production quality adapter, it is highly recommended you read the guide to better understand
@@ -664,4 +664,4 @@ Delete the adapter/mysampleadapter` `directory, testdata/config/mysampleadapter.
 
 # Step 10: Next
 
-Next step is to build your own adapter and integrate with  Mixer. Refer to [Developer's guide](./adapters.md) for necessary details.
+Next step is to build your own adapter and integrate with  Mixer. Refer to [Developer's guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide) for necessary details.
