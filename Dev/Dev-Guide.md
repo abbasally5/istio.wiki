@@ -38,7 +38,7 @@ a few minutes to update this page.
   - [Creating a pull request](#creating-a-pull-request)
   - [Getting a code review](#getting-a-code-review)
   - [When to retain commits and when to squash](#when-to-retain-commits-and-when-to-squash)
-- [Develop on Feature Branch](#feature-branch-development)
+- [Develop on Feature Branch](#develop-on-feature-branch)
 
 This document is intended to be relative to the branch in which it is found.
 It is guaranteed that requirements will change over time for the development
