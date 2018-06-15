@@ -663,3 +663,13 @@ feedback. Doing so results in an inability to see what has changed between
 revisions of the PR. Instead submit additional commits until the PR is
 suitable for merging. Once the PR is suitable for merging, the commits will
 be squashed to simplify the commit.
+
+## Develop on Feature Branch
+
+Sometimes we want to develop a big feature in a separate collaborative branch.
+Here are some guidelines for development on these collab branches
+
+1. Create the branch with `collab-<your-feature-name>`. In case the feature requires changes on multiple repositories, keep the branch name the consistent in each repository.
+1. Set up the branch protection. By default, the PR can be merged without any check.
+1. Enable the integration test suites to guard the test
+1. Merge from master branch regularly. We don't want to diverge with master too much which makes merging feature branch back to master very difficult later.
