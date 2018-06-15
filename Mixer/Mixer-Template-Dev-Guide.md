@@ -25,7 +25,7 @@ metric adapters all receive metrics at runtime.
 
 Mixer determines the type of data that each category of adapter processes at runtime using *templates*. A template determines
 the data adapters receive, as well as the instances operators must create in order to use an adapter.
-The [Adapter Developer's Guide](./adapters.md#template-overview) explains how templates are automatically transformed into Go
+The [Adapter Developer's Guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide#template-overview) explains how templates are automatically transformed into Go
 structs and interfaces that can be used by adapter developers, and into config definitions that can be used by operators. 
 
 Mixer includes a number of [canonical templates](https://github.com/istio/istio/tree/master/mixer/template) which cover
@@ -35,7 +35,7 @@ when possible as it tends to deliver a better end-to-end story for the ecosystem
 between adapters.
 
 This document describes the simple rules used to create templates for Mixer.
-The [Adapter Developer’s Guide](https://github.com/istio/istio/blob/master/mixer/doc/adapters.md) describes how to use templates to
+The [Adapter Developer’s Guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide) describes how to use templates to
 create adapters.
 
 ## Template format
