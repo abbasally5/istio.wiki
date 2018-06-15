@@ -667,10 +667,8 @@ be squashed to simplify the commit.
 
 ## Develop on Feature Branch
 
-Sometimes we want to develop a big feature in a separate collaborative branch.
-Here are some guidelines for development on these collab branches
+Feature branch for collaboration is recommended for experimental features or changes that can significantly destabilize master. Please observe the following guidelines.
 
-1. Create the branch with `collab-<your-feature-name>`. In case the feature requires changes on multiple repositories, keep the branch name the consistent in each repository.
-1. Set up the branch protection. By default, the PR can be merged without any check.
-1. Enable the integration test suites to guard the test
-1. Merge from master branch regularly. We don't want to diverge with master too much which makes merging feature branch back to master very difficult later.
+1. Create a branch with name `collab-<feature-name>` as a convention. E.g. collab-test-framework. Use the same branch name in case the feature spans multiple repositories.
+1. If branch protection and test gating is needed, contact @hklai or other [repo admins](https://github.com/orgs/istio/teams/repo-admins/members). By default, new feature branch is not protected.
+1. Merge from master branch regularly. Significant divergence with master makes merging the feature branch back to master very difficult later.
