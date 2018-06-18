@@ -25,7 +25,7 @@ Adapters enable Mixer to expose a single consistent API, independent of the infr
 set of adapters used at runtime is determined through operator configuration and can easily be extended to target new
 or custom infrastructure backends.
 
-![mixer architecture](images/mixer%20architecture.svg)
+![mixer architecture](../images/mixer-architecture.svg)
 
 Mixer structures its incoming attributes into a more useful form for adapters using
 templates. Templates describe the form of data dispatched to adapters when processing a request and the interface that
