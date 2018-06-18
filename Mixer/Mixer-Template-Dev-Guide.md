@@ -16,7 +16,7 @@ backends that offer a variety of capabilities such as logging, monitoring, quota
 The operator that configures Istio controls what Mixer
 does with incoming attributes and which adapters are called as a result.
 
-![Attribute Processing Machine](images/mixer%20architecture.svg) 
+![Attribute Processing Machine](https://cdn.rawgit.com/wiki/istio/istio/images/mixer%20architecture.svg) 
 
 Mixer categorizes adapters based on the type of data they consume. For example, there are metric adapters, logging
 adapters, quota adapters, access control adapters, and more. The type of data Mixer delivers to individual adapters
