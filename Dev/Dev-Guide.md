@@ -4,7 +4,9 @@ a few minutes to update this page.
 
 - [Prerequisites](#prerequisites)
   - [Setting up Go](#setting-up-go)
-  - [Dependency management](#other-dependencies)
+  - [Setting up Docker](#setting-up-docker)
+  - [Setting up fpm](#setting-up-fpm)
+  - [Other dependencies](#other-dependencies)
   - [Setting up Kubernetes](#setting-up-kubernetes)
     - [IBM Cloud Container Service](#ibm-cloud-container-service)
     - [Google Kubernetes Engine](#google-kubernetes-engine)
@@ -66,6 +68,10 @@ To leverage that you will need:
 - **Docker platform:** To download and install Docker follow [these instructions](https://docs.docker.com/install/).
 
 - **Docker Hub ID:** If you do not yet have a Docker ID account you can follow [these steps](https://docs.docker.com/docker-id/) to create one. This ID will be used in a later step when setting up the environment variables.
+
+### Setting up fpm
+
+Istio uses [fpm](https://fpm.readthedocs.io/en/latest/) to build some packages. You will need to follow [fpm install instructions](http://fpm.readthedocs.io/en/latest/installing.html) to setup it.
 
 ### Other Dependencies
 
