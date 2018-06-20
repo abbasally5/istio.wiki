@@ -213,7 +213,7 @@ Config.proto_descriptor is an intermediate file not directly used by the adapter
 Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configuration
 (defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration. Copy the following code and the bold text shows the new added code. 
 
-<pre>
+```golang
 // nolint:lll
 // Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
 // names (metric in this case), and whether it is session or no-session based.
@@ -360,7 +360,7 @@ s.server = grpc.NewServer()
 metric.RegisterHandleMetricServiceServer(s.server, s)
 return s, nil
 }
-</pre>
+```
 
 Just to ensure everything is good, let's build the code
 
