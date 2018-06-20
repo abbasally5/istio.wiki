@@ -48,6 +48,7 @@
 
 - [Adapter Dev Guide](Mixer-Adapter-Dev-Guide)
 - [Adapter Walkthrough](Mixer-Adapter-Walkthrough)
+- [gRPC Adapter Walkthrough](gRPC-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
