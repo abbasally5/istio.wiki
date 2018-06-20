@@ -624,8 +624,7 @@ close (cltr + c) on your terminals that were running mixer server and gRPC adapt
 
 # Step 6: Write test and validate your adapter.
 
-The above steps 5 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same thing by writing a simple test that uses the Mixer's 'pkg/adapter/test' package to start a inproc Mixer and make calls to it via
-mixer client. For complete reference details on how to test adapter code check out [Test an adapter](./adapters.md#testing)
+The above steps 5 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same thing by writing a simple test that uses the Mixer's 'pkg/adapter/test' package to start a inproc Mixer and make calls to it via mixer client.
 
 Add a test file for your adapter code
 
