@@ -496,7 +496,6 @@ spec:
  params:
    value: request.size | 0
    dimensions:
-     destination_service: "\"myservice\""
      response_code: "200"
 ---
 
@@ -756,7 +755,7 @@ func normalize(s string) string {
 Now run the test
 
 ```bash
-cd $MIXER_REPO && go build ./... && go test adapter/mygrpcadapter/*.go
+cd $MIXER_REPO/adapter/mygrpcadapter && go build ./... && go test *.go
 ```
 
 The test starts a inproc mixer, provides it with all the configuration to route metrics to the `mygrpcadapter` and invoke it via mixer client.
