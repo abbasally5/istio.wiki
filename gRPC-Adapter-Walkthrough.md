@@ -208,7 +208,7 @@ go build ./...
 If nothing happens on go generate, make sure protoc is installed and is in path.
 
 Let's look at the generate files.
-config/mygrpcadapter.yaml is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
+`config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
 
 ```yaml
 # this config is created through command
@@ -225,8 +225,8 @@ spec:
   - metric
   Config: .......
 ```
-Config.pb.go is the generated go file for the configuration proto
-Adapter.mysampleadapter.config.pb.html is the generated documentation for the adapter.
+`Config.pb.go` is the generated go file for the configuration proto
+Adapter. `mysampleadapter.config.pb.html` is the generated documentation for the adapter.
 Config.proto_descriptor is an intermediate file not directly used by the adapter code.
 
 # Step 3: Link adapter config with adapter code and add business logic
