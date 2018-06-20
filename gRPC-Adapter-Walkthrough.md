@@ -762,6 +762,4 @@ The test starts a inproc mixer, provides it with all the configuration to route 
 
 # Step 7: Cleanup
 
-Delete the adapter/mygrpcadapter` `directory
-
-
+Delete the `adapter/mygrpcadapter` directory
