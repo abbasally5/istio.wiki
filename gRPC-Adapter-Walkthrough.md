@@ -185,7 +185,7 @@ message Params {
 }
 ```
 
-Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the adapter's metadata (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
+Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the [adapter's info](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/info.proto#L23) (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
 <pre><code>
 <b>
 // nolint:lll
