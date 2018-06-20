@@ -52,79 +52,94 @@ Create the file named mygrpcadapter.go with the following content
 _It defines the adapter as a gRPC service that implements the service interface for metric template. This code so far does not add any functionality for printing details in a file. It is done in later steps._
 
 ```golang
+// Copyright 2018 Istio Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package mygrpcadapter
 
 import (
-  "context"
-  "fmt"
-  "google.golang.org/grpc"
-  "istio.io/api/mixer/adapter/model/v1beta1"
-  "istio.io/istio/mixer/template/metric"
-  "net"
+	"context"
+	"fmt"
+	"net"
+
+	"google.golang.org/grpc"
+
+	"istio.io/api/mixer/adapter/model/v1beta1"
+	"istio.io/istio/mixer/template/metric"
 )
 
 type (
-  // Server is basic server interface
-  Server interface {
-     Addr() string
-     Close() error
-     Run(shutdown chan error)
-  }
+	// Server is basic server interface
+	Server interface {
+		Addr() string
+		Close() error
+		Run(shutdown chan error)
+	}
 
-  // MyGrpcAdapter supports metric template.
-  MyGrpcAdapter struct {
-     listener net.Listener
-     server   *grpc.Server
-  }
+	// MyGrpcAdapter supports metric template.
+	MyGrpcAdapter struct {
+		listener net.Listener
+		server   *grpc.Server
+	}
 )
 
 var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
 
 // HandleMetric records metric entries
 func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
-  return nil, nil
+	return nil, nil
 }
 
 // Addr returns the listening address of the server
 func (s *MyGrpcAdapter) Addr() string {
-  return s.listener.Addr().String()
+	return s.listener.Addr().String()
 }
 
 // Run starts the server run
 func (s *MyGrpcAdapter) Run(shutdown chan error) {
-  shutdown <- s.server.Serve(s.listener)
+	shutdown <- s.server.Serve(s.listener)
 }
 
 // Close gracefully shuts down the server; used for testing
 func (s *MyGrpcAdapter) Close() error {
-  if s.server != nil {
-     s.server.GracefulStop()
-  }
+	if s.server != nil {
+		s.server.GracefulStop()
+	}
 
-  if s.listener != nil {
-     _ = s.listener.Close()
-  }
+	if s.listener != nil {
+		_ = s.listener.Close()
+	}
 
-  return nil
+	return nil
 }
 
 // NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
 func NewMyGrpcAdapter(addr string) (Server, error) {
-if addr == "" {
-  addr = "0"
-}
-listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
-if err != nil {
-  return nil, fmt.Errorf("unable to listen on socket: %v", err)
-}
-s := &MyGrpcAdapter{
-  listener: listener,
-}
-fmt.Printf("listening on \"%v\"\n", s.Addr())
-s.server = grpc.NewServer()
-metric.RegisterHandleMetricServiceServer(s.server, s)
-return s, nil
-
+	if addr == "" {
+		addr = "0"
+	}
+	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
+	if err != nil {
+		return nil, fmt.Errorf("unable to listen on socket: %v", err)
+	}
+	s := &MyGrpcAdapter{
+		listener: listener,
+	}
+	fmt.Printf("listening on \"%v\"\n", s.Addr())
+	s.server = grpc.NewServer()
+	metric.RegisterHandleMetricServiceServer(s.server, s)
+	return s, nil
 }
 ```
 
@@ -393,33 +408,47 @@ go build ./...
 Let's also write the `main` function that can start the gRPC service.
 Create a file `cmd/main.go` with the following content
 
-```go
+```golang
+// Copyright 2018 Istio Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package main
 
 import (
-  "fmt"
-  "os"
+	"fmt"
+	"os"
 
-  mygrpcadapter "istio.io/istio/mixer/adapter/mygrpcadapter"
+	mygrpcadapter "istio.io/istio/mixer/adapter/mygrpcadapter"
 )
 
 func main() {
-  addr := ""
-  if len(os.Args) > 1 {
-     addr = os.Args[1]
-  }
+	addr := ""
+	if len(os.Args) > 1 {
+		addr = os.Args[1]
+	}
 
-  s, err := mygrpcadapter.NewMyGrpcAdapter(addr)
-  if err != nil {
-     fmt.Printf("unable to start sever: %v", err)
-     os.Exit(-1)
-  }
+	s, err := mygrpcadapter.NewMyGrpcAdapter(addr)
+	if err != nil {
+		fmt.Printf("unable to start sever: %v", err)
+		os.Exit(-1)
+	}
 
-  shutdown := make(chan error, 1)
-  go func() {
-     s.Run(shutdown)
-  }()
-  _ = <- shutdown
+	shutdown := make(chan error, 1)
+	go func() {
+		s.Run(shutdown)
+	}()
+	_ = <-shutdown
 }
 
 ```
