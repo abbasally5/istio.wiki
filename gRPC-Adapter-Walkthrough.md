@@ -171,9 +171,9 @@ Create a new config.proto file inside the config directory with the following co
 ```proto
 syntax = "proto3";
 
+// config for mygrpcadapter
 package adapter.mygrpcadapter.config;
 
-import "google/protobuf/duration.proto";
 import "gogoproto/gogo.proto";
 
 option go_package="config";
