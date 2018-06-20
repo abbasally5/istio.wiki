@@ -227,7 +227,7 @@ spec:
 ```
 `Config.pb.go` is the generated go file for the configuration proto
 Adapter. `mysampleadapter.config.pb.html` is the generated documentation for the adapter.
-Config.proto_descriptor is an intermediate file not directly used by the adapter code.
+`Config.proto_descriptor` is an intermediate file not directly used by the adapter code.
 
 # Step 3: Link adapter config with adapter code and add business logic
 
