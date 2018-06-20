@@ -480,7 +480,7 @@ metadata:
 spec:
  adapter: mygrpcadapter
  connection:
-   address: "%s" #replaces at runtime by the test
+   address: "{ADDRESS}" #replaces at runtime by the test
  params:
    file_path: "out.txt"
 ---
