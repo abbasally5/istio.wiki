@@ -2,13 +2,13 @@
 
 This document walks through step-by-step instructions to implement, test and plug a simple gRPC adapter (adapter that runs outside Mixer process as a separate service). 
 
-In this walkthrough you're going to create a simple IBP service that:
+This adapter:
 
-* Supports the [`metric`](../../template/metric/template.proto)  template which ships with Mixer.
+* Supports the [`metric`](https://istio.io/docs/reference/config/policy-and-telemetry/templates/metric/)  template which ships with Mixer.
 
 * For every request, prints to a file the data it receives from Mixer at request time.
 
-* It runs as a separate gRPC service that Mixer interacts with.
+* Runs as a separate gRPC service that Mixer interacts with.
 
 **It should take approximately ~30 minutes to finish this task**
 
