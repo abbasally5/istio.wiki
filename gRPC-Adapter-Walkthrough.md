@@ -620,7 +620,7 @@ pushd $ISTIO/istio && make mixc && mixc report -s destination.service="svc.clust
 ```
 
 **If you have reached this far, congratulate yourself !!**. You have successfully created a Mixer adapter. You can
-close (cltr + c) on your terminal that was running mixer server to shut it down.
+close (cltr + c) on your terminals that were running mixer server and gRPC adapter to shut them down.
 
 # Step 6: Write test and validate your adapter (optional).
 
