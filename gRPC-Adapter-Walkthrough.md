@@ -1,4 +1,5 @@
 **WIP: DO NOT USE/REVIEW !!**
+
 This document walks through step-by-step instructions to implement, test and plug a simple gRPC adapter (adapter that runs outside Mixer process as a separate service). 
 
 In this walkthrough you're going to create a simple IBP service that:
