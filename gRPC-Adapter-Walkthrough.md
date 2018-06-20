@@ -178,6 +178,7 @@ import "gogoproto/gogo.proto";
 
 option go_package="config";
 
+// config for mygrpcadapter
 message Params {
     // Path of the file to save the information about runtime requests.
     string file_path = 1;
