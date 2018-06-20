@@ -33,7 +33,9 @@ Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobu
 
 Set the MIXER_REPO variable to the path where the mixer repository is on the local machine.
 Also, $ISTIO should point to $GOPATH/src/istio.io.
+
 `export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer`
+
 `export ISTIO=$GOPATH/src/istio.io`
 
 Successfully build the mixer server.
