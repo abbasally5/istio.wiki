@@ -211,7 +211,7 @@ Config.proto_descriptor is an intermediate file not directly used by the adapter
 # Step 3: Link adapter config with adapter code and add business logic
 
 Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configuration
-(defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration. Copy the following code and the bold text shows the new added code. 
+(defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration. Func `HandleMetric` contains the new changes.
 
 ```golang
 // nolint:lll
