@@ -519,10 +519,10 @@ spec:
 First let's copy the configs associated with mygrpcadapter into a separate directory from where Mixer can read it along with other important sample resources like attribute vocabulary.
 
 ```bash
-mkdir testdata
-cp sample_operator_cfg.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp config/mygrpcadapter.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp $MIXER_REPO/testdata/config/attributes.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
+mkdir testdata \
+cp sample_operator_cfg.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata \
+cp config/mygrpcadapter.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata \
+cp $MIXER_REPO/testdata/config/attributes.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata \
 cp $MIXER_REPO/testdata/config/metrictemplate.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
 ```
 
