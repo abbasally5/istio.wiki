@@ -18,7 +18,7 @@ This adapter:
 * [Step 3: Link adapter config with adapter code and add business logic](#step-3-link-adapter-config-with-adapter-code-and-add-business-logic)
 * [Step 4: Write sample operator config](#step-4-write-sample-operator-config)
 * [Step 5: Start Mixer and validate the adapter](#step-5-start-mixer-and-validate-the-adapter)
-* [Step 6: Write test and validate your adapter (optional)](#step-6-write-test-and-validate-your-adapter-optional)
+* [Step 6: Write test and validate your adapter](#step-6-write-test-and-validate-your-adapter)
 * [Step 7: Cleanup](#step-7-cleanup)
 
 # Before you start
