@@ -1,7 +1,9 @@
-This document is for developers looking to build an [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters)
+**UNDER DEVELOPMENT; DO NOT USE!!**
+
+This document is for developers looking to build an out of process gRPC [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters)
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
 as logging, monitoring, quotas, ACL checking, and more. This guide explains the adapter model and adapter lifecycle, and
-also walks through the step-by-step instructions for creating a simple adapter.
+also walks through the step-by-step instructions for creating a simple gRPC adapter.
 
 * [Background](#background)
 * [Template overview](#template-overview)
@@ -28,14 +30,14 @@ or custom infrastructure backends.
 ![mixer architecture](https://cdn.rawgit.com/wiki/istio/istio/images/mixer-architecture.svg)
 
 Mixer structures its incoming attributes into a more useful form for adapters using
-templates. Templates describe the form of data dispatched to adapters when processing a request and the interface that
+templates. Templates describe the form of data dispatched to adapters when processing a request and the gRPC service interface that
 the adapter must implement to receive this data. The operator that configures Istio controls how
 this template-specific data is constructed and dispatched to adapters.
 
 Out of the box, Mixer provides a suite of [default templates](#built-in-templates).
 We strongly recommend that, when implementing adapters, you use Mixer's
 default templates. Though if they are not suitable for your particular needs you can also [create your own templates](./templates.md)
-along with adapters to consume the relevant data. Mixer also includes some [built-in adapters](https://github.com/istio/istio/tree/master/mixer/adapter)
+along with adapters to consume the relevant data. Mixer also includes some (TODO point this to production gRPC adapters) [built-in sample gRPC adapters](https://github.com/istio/istio/tree/master/mixer/test/prometheus)
 by default, but users may need to implement their own to let Mixer send data to their chosen backend.
 
 The roles of the template author, adapter author, and the operator can be summarized as:
