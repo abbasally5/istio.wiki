@@ -189,17 +189,6 @@ message InstanceMsg {
     
     // The unique identity of the particular metric to report.
     map<string, istio.policy.v1beta1.Value> dimensions = 2;
-    
-    // Optional. An expression to compute the type of the monitored resource this metric is being reported on.
-// If the metric backend supports monitored resources, these fields are used to populate that resource. Otherwise
-// these fields will be ignored by the adapter.
-    string monitored_resource_type = 3;
-    
-    // Optional. A set of expressions that will form the dimensions of the monitored resource this metric is being reported on.
-// If the metric backend supports monitored resources, these fields are used to populate that resource. Otherwise
-// these fields will be ignored by the adapter.
-    map<string, istio.policy.v1beta1.Value> monitored_resource_dimensions = 4;
-    
 }
 
 // Contains inferred type information about specific instance of 'metric' template. This is passed to
@@ -239,37 +228,49 @@ message Template {
 
 Auto-generated Go code used by adapter implementation
 
-```golang
+```proto
 
-package listentry
-
-import (
-	"context"
-
-	"istio.io/istio/mixer/pkg/adapter"
-)
-
-const TemplateName = "listentry"
-
-type Instance struct {
-	// Name of the instance as specified in configuration.
-	Name string
-
-	// Specifies the entry to verify in the list.
-	Value string
+// HandleListEntryService is implemented by backends that wants to handle request-time 'listentry' instances.
+service HandleListEntryService {
+    // HandleListEntry is called by Mixer at request-time to deliver 'listentry' instances to the backend.
+    rpc HandleListEntry(HandleListEntryRequest) returns (istio.mixer.adapter.model.v1beta1.CheckResult);
+    
 }
 
-type Type struct {
+// Request message for HandleListEntry method.
+message HandleListEntryRequest {
+
+    // 'listentry' instance.
+    InstanceMsg instance = 1;
+
+    // Adapter specific handler configuration.
+    //
+    // Note: Backends can also implement [InfrastructureBackend][https://istio.io/docs/reference/config/mixer/istio.mixer.adapter.model.v1beta1.html#InfrastructureBackend]
+    // service and therefore opt to receive handler configuration during session creation through [InfrastructureBackend.CreateSession][TODO: Link to this fragment]
+    // call. In that case, adapter_config will have type_url as 'google.protobuf.Any.type_url' and would contain string
+    // value of session_id (returned from InfrastructureBackend.CreateSession).
+    google.protobuf.Any adapter_config = 2;
+
+    // Id to dedupe identical requests from Mixer.
+    string dedup_id = 3;
 }
 
-type HandlerBuilder interface {
-	adapter.HandlerBuilder
-	SetListEntryTypes(map[string]*Type /*Instance name -> Type*/)
+// Contains instance payload for 'listentry' template. This is passed to infrastructure backends during request-time
+// through HandleListEntryService.HandleListEntry.
+message InstanceMsg {
+
+    // Name of the instance as specified in configuration.
+    string name = 72295727;
+    
+    // Specifies the entry to verify in the list.
+    string value = 1;
+    
 }
 
-type Handler interface {
-	adapter.Handler
-	HandleListEntry(context.Context, *Instance) (adapter.CheckResult, error)
+// Contains inferred type information about specific instance of 'listentry' template. This is passed to
+// infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
+message Type {
+    
 }
 ```
 
@@ -279,272 +280,77 @@ type Handler interface {
 Template.proto
 
 ```proto
+package quota;
 
-syntax = "proto3";
-
-package metric;
-
-import "mixer/adapter/model/v1beta1/type.proto";
+import "policy/v1beta1/type.proto";
 import "mixer/adapter/model/v1beta1/extensions.proto";
 
-option (istio.mixer.v1.config.template.template_variety) = TEMPLATE_VARIETY_REPORT;
+option (istio.mixer.adapter.model.v1beta1.template_variety) = TEMPLATE_VARIETY_QUOTA;
 
-// Metric represents a single piece of data to report.
+// The `quota` template represents a piece of data to check Quota for.
+//
+// When writing the configuration, the value for the fields associated with this template can either be a
+// literal or an [expression](https://istio.io/docs/reference//config/policy-and-telemetry/expression-language/). Please note that if the datatype of a field is not istio.policy.v1beta1.Value,
+// then the expression's [inferred type](https://istio.io/docs/reference//config/policy-and-telemetry/expression-language/#type-checking) must match the datatype of the field.
 message Template {
-   // The value being reported.
-   istio.mixer.adapter.model.v1beta1.Value value = 1;
-
-   // The unique identity of the particular metric to report.
-   map<string, istio.mixer.adapter.model.v1beta1.Value> dimensions = 2;
+    // The unique identity of the particular quota to manipulate.
+    map<string, istio.policy.v1beta1.Value> dimensions = 1;
 }
 ```
 
 Auto-generated Go code used by adapter implementation
 
-
-```golang
-
-package quota
-
-import (
-	"context"
-
-	"istio.io/istio/mixer/pkg/adapter"
-)
-
-const TemplateName = "quota"
-
-type Instance struct {
-	// Name of the instance as specified in configuration.
-	Name string
-
-	// The unique identity of the particular quota to manipulate.
-	Dimensions map[string]interface{}
-}
-
-type Type struct {
-	Dimensions map[string]istio_mixer_v1_config_descriptor.ValueType
-}
-
-type HandlerBuilder interface {
-	adapter.HandlerBuilder
-	SetQuotaTypes(map[string]*Type /*Instance name -> Type*/)
-}
-
-type Handler interface {
-	adapter.Handler
-	HandleQuota(context.Context, *Instance, adapter.QuotaArgs) (adapter.QuotaResult, error)
-}
-```
-
-### ATTRIBUTE_GENERATOR variety template
-Template.proto
 
 ```proto
-syntax = "proto3";
 
-package adapter.template.kubernetes;
-
-import "mixer/adapter/model/v1beta1/extensions.proto";
-import "mixer/adapter/model/v1beta1/type.proto";
-
-option (istio.mixer.adapter.model.v1beta1.template_variety) = TEMPLATE_VARIETY_ATTRIBUTE_GENERATOR;
-
-// kubernetes template represents data used to generate kubernetes attributes.
-//
-// The values provided controls the manner in which the kubernetesenv adapter discovers and
-// generates values related to pod information.
-//
-// Example config:
-//
-// apiVersion: "config.istio.io/v1alpha2"
-// kind: kubernetes
-// metadata:
-//   name: attributes
-//   namespace: istio-system
-// spec:
-//   # Pass the required attribute data to the adapter
-//   source_uid: source.uid | ""
-//   source_ip: source.ip | ip("0.0.0.0") # default to unspecified ip addr
-//   destination_uid: destination.uid | ""
-//   destination_ip: destination.ip | ip("0.0.0.0") # default to unspecified ip addr
-//   attribute_bindings:
-//     # Fill the new attributes from the adapter produced output.
-//     # $out refers to an instance of OutputTemplate message
-//     source.ip: $out.source_pod_ip
-//     source.labels: $out.source_labels
-//     source.namespace: $out.source_namespace
-//     source.service: $out.source_service
-//     source.serviceAccount: $out.source_service_account_name
-//     destination.ip: $out.destination_pod_ip
-//     destination.labels: $out.destination_labels
-//     destination.namespace: $out.destination_mamespace
-//     destination.service: $out.destination_service
-//     destination.serviceAccount: $out.destination_service_account_name
-//
-message Template {
-    // Source pod's uid. Must be of the form: "kubernetes://pod.namespace"
-    string source_uid = 1;
-
-    // Source pod's ip.
-    istio.mixer.adapter.model.v1beta1.IPAddress source_ip = 2;
-
-    // Destination pod's uid. Must be of the form: "kubernetes://pod.namespace"
-    string destination_uid = 3;
-
-    // Destination pod's ip.
-    istio.mixer.adapter.model.v1beta1.IPAddress destination_ip = 4;
-
-    // Origin pod's uid. Must be of the form: "kubernetes://pod.namespace"
-    string origin_uid = 5;
-
-    // Origin pod's ip.
-    istio.mixer.adapter.model.v1beta1.IPAddress origin_ip = 6;
+// HandleQuotaService is implemented by backends that wants to handle request-time 'quota' instances.
+service HandleQuotaService {
+    // HandleQuota is called by Mixer at request-time to deliver 'quota' instances to the backend.
+    rpc HandleQuota(HandleQuotaRequest) returns (istio.mixer.adapter.model.v1beta1.QuotaResult);
+    
 }
 
-// OutputTemplate refers to the output from the adapter. It is used inside the attribute_binding section of the config
-// to assign values to the generated attributes using the `$out.<field name of the OutputTemplate>` syntax.
-message OutputTemplate {
-    // Refers to source pod ip address. attribute_bindings can refer to this field using $out.source_pod_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress source_pod_ip = 1;
+// Request message for HandleQuota method.
+message HandleQuotaRequest {
 
-    // Refers to source pod name. attribute_bindings can refer to this field using $out.source_pod_name
-    string source_pod_name = 2;
+    // 'quota' instance.
+    InstanceMsg instance = 1;
 
-    // Refers to source pod labels. attribute_bindings can refer to this field using $out.source_labels
-    map<string, string> source_labels = 3;
+    // Adapter specific handler configuration.
+    //
+    // Note: Backends can also implement [InfrastructureBackend][https://istio.io/docs/reference/config/mixer/istio.mixer.adapter.model.v1beta1.html#InfrastructureBackend]
+    // service and therefore opt to receive handler configuration during session creation through [InfrastructureBackend.CreateSession][TODO: Link to this fragment]
+    // call. In that case, adapter_config will have type_url as 'google.protobuf.Any.type_url' and would contain string
+    // value of session_id (returned from InfrastructureBackend.CreateSession).
+    google.protobuf.Any adapter_config = 2;
 
-    // Refers to source pod namespace. attribute_bindings can refer to this field using $out.source_namespace
-    string source_namespace = 4;
+    // Id to dedupe identical requests from Mixer.
+    string dedup_id = 3;
 
-    // Refers to source service. attribute_bindings can refer to this field using $out.source_service
-    string source_service = 5;
-
-    // Refers to source pod service account name. attribute_bindings can refer to this field using $out.source_service_account_name
-    string source_service_account_name = 6;
-
-    // Refers to source pod host ip address. attribute_bindings can refer to this field using $out.source_host_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress source_host_ip = 7;
-
-
-
-    // Refers to destination pod ip address. attribute_bindings can refer to this field using $out.destination_pod_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress destination_pod_ip = 8;
-
-    // Refers to destination pod name. attribute_bindings can refer to this field using $out.destination_pod_name
-    string destination_pod_name = 9;
-
-    // Refers to destination pod labels. attribute_bindings can refer to this field using $out.destination_labels
-    map<string, string> destination_labels = 10;
-
-    // Refers to destination pod namespace. attribute_bindings can refer to this field using $out.destination_namespace
-    string destination_namespace = 11;
-
-    // Refers to destination service. attribute_bindings can refer to this field using $out.destination_service
-    string destination_service = 12;
-
-    // Refers to destination pod service account name. attribute_bindings can refer to this field using $out.destination_service_account_name
-    string destination_service_account_name = 13;
-
-    // Refers to destination pod host ip address. attribute_bindings can refer to this field using $out.destination_host_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress destination_host_ip = 14;
-
-
-
-    // Refers to origin pod ip address. attribute_bindings can refer to this field using $out.origin_pod_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress origin_pod_ip = 15;
-
-    // Refers to origin pod name. attribute_bindings can refer to this field using $out.origin_pod_name
-    string origin_pod_name = 16;
-
-    // Refers to origin pod labels. attribute_bindings can refer to this field using $out.origin_labels
-    map<string, string> origin_labels = 17;
-
-    // Refers to origin pod namespace. attribute_bindings can refer to this field using $out.origin_namespace
-    string origin_namespace = 18;
-
-    // Refers to origin service. attribute_bindings can refer to this field using $out.origin_service
-    string origin_service = 19;
-
-    // Refers to origin pod service account name. attribute_bindings can refer to this field using $out.origin_service_account_name
-    string origin_service_account_name = 20;
-
-    // Refers to origin pod host ip address. attribute_bindings can refer to this field using $out.origin_host_ip
-    istio.mixer.adapter.model.v1beta1.IPAddress origin_host_ip = 21;
-}
-```
-
-Auto-generated Go code used by adapter implementation
-
-
-```golang
-
-// Fully qualified name of the template
-const TemplateName = "kubernetes"
-
-type Instance struct {
-	Name string
-
-	SourceUid string
-	SourceIp net.IP
-
-	DestinationUid string
-	DestinationIp net.IP
-
-	OriginUid string
-	OriginIp net.IP
+    // Expresses the quota allocation request.
+    istio.mixer.adapter.model.v1beta1.QuotaRequest quota_request = 4;
 }
 
-type Output struct {
+// Contains instance payload for 'quota' template. This is passed to infrastructure backends during request-time
+// through HandleQuotaService.HandleQuota.
+message InstanceMsg {
 
-	SourcePodIp net.IP
-	SourcePodName string
-	SourceLabels map[string]string
-	SourceNamespace string
-	SourceService string
-	SourceServiceAccountName string
-	SourceHostIp net.IP
-
-	DestinationPodIp net.IP
-	DestinationPodName string
-	DestinationLabels map[string]string
-	DestinationNamespace string
-	DestinationService string
-	DestinationServiceAccountName string
-	DestinationHostIp net.IP
-
-	OriginPodIp net.IP
-	OriginPodName string
-	OriginLabels map[string]string
-	OriginNamespace string
-	OriginService string
-	OriginServiceAccountName string
-	OriginHostIp net.IP
+    // Name of the instance as specified in configuration.
+    string name = 72295727;
+    
+    // The unique identity of the particular quota to manipulate.
+    map<string, istio.policy.v1beta1.Value> dimensions = 1;
+    
 }
 
-// HandlerBuilder must be implemented by adapters if they want to
-// process data associated with the 'kubernetes' template.
-//
-// Mixer uses this interface to call into the adapter at configuration time to configure
-// it with adapter-specific configuration as well as all template-specific type information.
-type HandlerBuilder interface {
-	adapter.HandlerBuilder
+// Contains inferred type information about specific instance of 'quota' template. This is passed to
+// infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
+message Type {
+    
+    // The unique identity of the particular quota to manipulate.
+    map<string, istio.policy.v1beta1.ValueType> dimensions = 1;
+    
 }
-
-// Handler must be implemented by adapter code if it wants to
-// process data associated with the 'kubernetes' template.
-//
-// Mixer uses this interface to call into the adapter at request time in order to dispatch
-// created instances to the adapter. Adapters take the incoming instances and do what they
-// need to achieve their primary function.
-type Handler interface {
-	adapter.Handler
-
-	// HandleKubernetes is called by Mixer at request time to deliver instances to
-	// to an adapter.
-	GenerateKubernetesAttributes(context.Context, *Instance) (*Output, error)
-}
-
 ```
 
 # Adapter lifecycle
