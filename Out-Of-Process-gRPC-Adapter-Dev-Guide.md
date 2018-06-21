@@ -411,16 +411,15 @@ spec:
 Once this resource is ingested into Mixer, operators can write [`handler`](https://github.com/istio/api/blob/master/policy/v1beta1/cfg.proto#L246) configurations that references the adapter based on the name specified by the `-n` flag.
 
 **Notice:**: 
-* The template name `metric` is referencing to a template resource which must also be ingested into Mixer's configuration store. [`metric` template resource](https://github.com/istio/istio/blob/master/mixer/template/metric/template.yaml) is by default always available for a default Mixer deployment. However, in case the template is custom or the custom Mixer build does not have the necessary template resource, operator will have to explicitly add it. It is a good practice for adapters to provide the template resources they depend on along side their adapter resource. Here is how a template resource yaml is created
+* The template name `metric` is referencing to a template resource which must also be ingested into Mixer's configuration store. [metric template resource](https://github.com/istio/istio/blob/master/mixer/template/metric/template.yaml) is always available for a default Mixer deployment. However, in case the template is custom or the custom Mixer build does not have the necessary template resource, operator will have to explicitly add it. It is a good practice for adapters to provide the template resources they depend on along side their adapter resource. Here is how a template resource yaml is created
 
 ```golang
 //go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -t mixer/template/apikey/template.proto
 ```
 
-`mixer_codegen.sh` takes the template proto and generates the template artifacts (template specific service along with request messages, as well as the template resource yaml file). Almost always every template proto has a corresponding `mixer_codegen.sh` invoked on it which generates the template specific artifacts within the same directory.
+`mixer_codegen.sh` takes the template proto and generates the template-specific artifacts (template specific service along with request messages, as well as the template resource yaml file). Almost always every template proto has a corresponding `mixer_codegen.sh` invoked on it which generates the template specific artifacts within the same directory.
 
-* Connection...
-
+* Connection information for the gRPC adapter: Operator needs the endpoint address of the gRPC adapter to write the [`handler's connection`](https://github.com/istio/api/blob/master/policy/v1beta1/cfg.proto#L270) configuration. Using this information Mixer connects to the gRPC adapter. Adapter must therefore also document, in their config.proto or some web portal, the gRPC address that operator can use in their configuration.
 
 # Testing
 
