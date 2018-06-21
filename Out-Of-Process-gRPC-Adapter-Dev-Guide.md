@@ -69,7 +69,7 @@ that data.
 
 The following diagram shows the various components of a template.
 
-![template generated artifacts](https://cdn.rawgit.com/wiki/istio/istio/images/template%20generated%20artifacts.svg)
+![template generated artifacts](https://cdn.rawgit.com/wiki/istio/istio/images/template%20generated%20gRPC%20artifacts.svg)
 
 We'll look at each of these in more detail below.
 
