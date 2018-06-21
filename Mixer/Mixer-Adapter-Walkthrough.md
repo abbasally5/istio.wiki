@@ -531,7 +531,7 @@ Inspect the out.text file that your adapter would have printed. If you have foll
 should be in your directory `$MIXER_REPO`
 
 ```bash
-tail $MIXER_REPO/out.txt
+tail $ISTIO/istio/out.txt
 ```
 
 You should see something like:
