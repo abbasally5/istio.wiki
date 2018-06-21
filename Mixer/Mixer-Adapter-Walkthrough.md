@@ -425,11 +425,10 @@ To see if your adapter works, we will need a sample operator configuration. So, 
 configuration that we will give to Mixer for it to dispatch data to your sample adapter. We will need instance, handler
 and rule configuration to be passed to the Mixers configuration server. 
 
-Create a sample operator config file with name `mysampleadapter.yaml` inside the `$MIXER_REPO/testdata/config` directory with the following content:
+Create a sample operator config file with name `mysampleadapter.yaml` inside the `$MIXER_REPO/adapter/mysampleadapter/testdata` directory with the following content:
 
-Create a sample operator config file with name `config.yaml` inside the `sampleoperatorconfig` directory with the following content:
 
-Add the following content to the file `$MIXER_REPO/testdata/config/mysampleadapter.yaml.`
+Add the following content to the file `$MIXER_REPO/adapter/mysampleadapter/testdata/mysampleadapter.yaml.`
 
 ```yaml
 # instance configuration for template 'metric'
@@ -472,6 +471,11 @@ spec:
    - requestcount.metric
 ```
 
+Let's also copy the attribute vocabulary into our testdata directory.
+
+```bash
+cp $MIXER_REPO/testdata/config/attributes.yaml $MIXER_REPO/adapter/mysampleadapter/testdata
+```
 
 # Step 7: Start Mixer and validate the adapter.
 
@@ -482,7 +486,7 @@ pushd $ISTIO/istio && make mixs
 // locate mixs binary, should be $GOPATH/out/linux_amd64/release/mixs on linux os and 
 // $GOPATH/out/darwin_amd64/release/mixs on mac os. 
 // Choose command below according to your os:
-$GOPATH/out/linux_amd64/release/mixs server --configStoreURL=fs://$(pwd)/mixer/testdata/config
+$GOPATH/out/linux_amd64/release/mixs server --configStoreURL=fs://$(pwd)/mixer/adapter/mysampleadapter/testdata
 ```
 
 The terminal will have the following output and will be blocked waiting to serve requests
