@@ -46,6 +46,11 @@
 <details>
   <summary>Mixer</summary>
 
+<details>
+  <summary>Compiled-in Adapters</summary>
+- [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
+- [Adapter Walkthrough](Mixer-Adapter-Walkthrough)
+</details>
 - [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
 - [Adapter Walkthrough](Mixer-Adapter-Walkthrough)
 - [Out Of Process gRPC Adapter Dev Guide](Out-Of-Process-gRPC-Adapter-Dev-Guide)
