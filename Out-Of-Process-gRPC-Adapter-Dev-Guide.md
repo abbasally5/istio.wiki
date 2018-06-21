@@ -373,7 +373,7 @@ returned from `CreateSession` is used to make subsequent request-time Handle cal
 
 High level flow between Mixer and adapters.
 
-![flow: mixer and no-session gRPC adapter interaction](https://cdn.rawgit.com/wiki/istio/istio/images/gRPC%20 adpater%20no-session%20flow.svg)
+![flow: mixer and no-session gRPC adapter interaction](https://cdn.rawgit.com/wiki/istio/istio/images/gRPC%20adpater%20no-session%20flow.svg)
 
 Mixer dispatches the `instanceMsg` objects to the adapter based on the routing rules configured by the operator.
 Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service.
