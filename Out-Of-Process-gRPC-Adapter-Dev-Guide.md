@@ -151,36 +151,66 @@ message Template {
 
 Auto-generated Go code used by adapter implementation
 
-```golang
-
-package metric
-
-import (
-  "context"
-  "istio.io/istio/mixer/pkg/adapter"
-)
-
-const TemplateName = "metric"
-
-type Instance struct {
-  Name string
-  Value interface{}
-  Dimensions map[string]interface{}
+```proto
+// HandleMetricService is implemented by backends that wants to handle request-time 'metric' instances.
+service HandleMetricService {
+    // HandleMetric is called by Mixer at request-time to deliver 'metric' instances to the backend.
+    rpc HandleMetric(HandleMetricRequest) returns (istio.mixer.adapter.model.v1beta1.ReportResult);
+    
 }
 
-type Type struct {
-  Value      istio_mixer_v1_config_descriptor.ValueType
-  Dimensions map[string]istio_mixer_v1_config_descriptor.ValueType
+// Request message for HandleMetric method.
+message HandleMetricRequest {
+
+    // 'metric' instances.
+    repeated InstanceMsg instances = 1;
+
+    // Adapter specific handler configuration.
+    //
+    // Note: Backends can also implement [InfrastructureBackend][https://istio.io/docs/reference/config/mixer/istio.mixer.adapter.model.v1beta1.html#InfrastructureBackend]
+    // service and therefore opt to receive handler configuration during session creation through [InfrastructureBackend.CreateSession][TODO: Link to this fragment]
+    // call. In that case, adapter_config will have type_url as 'google.protobuf.Any.type_url' and would contain string
+    // value of session_id (returned from InfrastructureBackend.CreateSession).
+    google.protobuf.Any adapter_config = 2;
+
+    // Id to dedupe identical requests from Mixer.
+    string dedup_id = 3;
 }
 
-type Handler interface {
-  adapter.Handler
-  HandleMetric(context.Context, []*Instance) error
+// Contains instance payload for 'metric' template. This is passed to infrastructure backends during request-time
+// through HandleMetricService.HandleMetric.
+message InstanceMsg {
+
+    // Name of the instance as specified in configuration.
+    string name = 72295727;
+    
+    // The value being reported.
+    istio.policy.v1beta1.Value value = 1;
+    
+    // The unique identity of the particular metric to report.
+    map<string, istio.policy.v1beta1.Value> dimensions = 2;
+    
+    // Optional. An expression to compute the type of the monitored resource this metric is being reported on.
+// If the metric backend supports monitored resources, these fields are used to populate that resource. Otherwise
+// these fields will be ignored by the adapter.
+    string monitored_resource_type = 3;
+    
+    // Optional. A set of expressions that will form the dimensions of the monitored resource this metric is being reported on.
+// If the metric backend supports monitored resources, these fields are used to populate that resource. Otherwise
+// these fields will be ignored by the adapter.
+    map<string, istio.policy.v1beta1.Value> monitored_resource_dimensions = 4;
+    
 }
 
-type HandlerBuilder interface {
-  adapter.HandlerBuilder
-  SetMetricTypes(map[string]*Type /*Instance name -> Type*/)
+// Contains inferred type information about specific instance of 'metric' template. This is passed to
+// infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
+message Type {
+    
+    // The value being reported.
+    istio.policy.v1beta1.ValueType value = 1;
+    
+    // The unique identity of the particular metric to report.
+    map<string, istio.policy.v1beta1.ValueType> dimensions = 2;
 }
 ```
 
