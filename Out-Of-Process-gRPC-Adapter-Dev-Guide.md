@@ -93,7 +93,7 @@ For example:
     * *Report* template variety instances are created and dispatched only during Mixer's Report API call.
     * *Quota* template variety instances are created and dispatched only during Mixer's Check API call when queried for
        quota allocation.
-    * *AttributeGenerator* template variety instances are created and dispatched to adapters for both Check, Report Mixer
+    * *AttributeGenerator* **NOTE:** Not implemented for gRPC adapters. Template variety instances are created and dispatched to adapters for both Check, Report Mixer
 API calls. The processing of these templates happen during the supplementary attribute generation
 phase which happens before processing any other variety of templates. Adapters that handle `AttributeGenerator`
 templates are called attribute generating adapters. These adapters are responsible
