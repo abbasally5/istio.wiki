@@ -8,8 +8,6 @@ also walks through the step-by-step instructions for creating a simple gRPC adap
 * [Background](#background)
 * [Template overview](#template-overview)
 * [Adapter lifecycle](#adapter-lifecycle)
-* [Example](#example)
-* [Summary diagrams](#summary-diagrams)
 * [Plug adapter into Mixer](#plug-adapter-into-mixer)
 * [Testing](#testing)
 * [Do's and dont's](#dos-and-donts)
