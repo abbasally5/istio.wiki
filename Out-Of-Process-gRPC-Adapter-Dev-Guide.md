@@ -106,24 +106,20 @@ variety templates.
 
 Individual templates are processed in order to produce five Go artifacts:
 
-* *Instance* struct: This defines the data that is passed to the adapters at request time. Mixer
+* *InstanceMsg* struct: This defines the data that is passed to the adapters at request time. Mixer
 constructs objects of the `Instance` type, based on the request attributes and operator configuration.
 
-* *Output* struct (Only for ATTRIBUTE_GENERATOR templates): This defines the data that is returned by the adapters during
+* *Output* struct (Only for ATTRIBUTE_GENERATOR templates: **NOTE**: Not implemented for gRPC adapters): This defines the data that is returned by the adapters during
 the attribute generation phase (before other check, report, quota handling adapters are invoked). Based on operator
 configuration, Mixer constructs new attributes using the `Output` object.
 
-* *Handler* interface: This defines methods that Mixer uses to dispatch created `Instance` objects to the adapters at
-request time. Adapters must implement one Handler interface per supported template type.
+* *Handler* service: This defines the gRPC service rpcs that Mixer uses to dispatch created `InstanceMsg` objects to the adapters at
+request time. Adapters must implement Handler services for all templates they support.
 
-* *Type* struct: If the datatype of a field in the `Instance` Go struct is dynamic (`interface{}`), the datatype of the value it will
+* *Type* struct: If the datatype of a field in the `InstanceMsg` is dynamic ([`istio.policy.v1beta1.Value`](https://github.com/istio/api/blob/master/policy/v1beta1/type.proto)), the datatype of the value it will
 hold during request time is determined based on operator-supplied configuration. The type struct expresses
 the datatype of dynamic fields using the [ValueType enum](https://github.com/istio/api/blob/master/policy/v1beta1/value_type.proto),
 which has 1:1 mapping between Go data types and its enum values.
-
-* *HandlerBuilder* interface: This defines the methods that Mixer uses to pass the `Types`
-to the adapter.  Mixer passes all possible type information for which the adapter might expect to receive corresponding
-`Instance` objects at request time. Adapters implement per template `HandlerBuilder` interface for Mixer to call into them.
 
 ## Examples
 
