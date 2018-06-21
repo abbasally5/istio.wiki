@@ -381,8 +381,36 @@ Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service
 
 # Plug adapter into Mixer
 
-For a new adapter to plug into Mixer, you will have to add your adapter's reference into vendor's directory
-under istio branch.
+Adding gRPC adapter into a Mixer is easy. Every adapter needs to provide a resource config that the operator need to ingest into Mixer's configuration store. Creating resource config is easy; Use the [mixer/tool/mixgen](https://github.com/istio/istio/tree/master/mixer/tools/mixgen) tool to create an adapter resource, or use the [mixer_codegen.sh](https://github.com/istio/istio/blob/master/bin/mixer_codegen.sh) with `-a` flag passing the adapter configuration. `mixer_codegen.sh` will create the `<adapter name>.yaml` file that defines the adapter's resource definition. Adapter developer makes this file available for operators to use and ingest into their Mixer configuration store.
+Few examples
+* using mixgen tool
+
+```golang
+//go:generate go run $GOPATH/src/istio.io/istio/mixer/tools/mixgen/main.go adapter -n prometheus -s=false -t metric  -c $GOPATH/src/istio.io/istio/mixer/adapter/prometheus/config/config.proto_descriptor -o prometheus-nosession.yaml
+```
+* using mixer_codegen.sh tool
+
+```golang
+//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/prometheus/config/config.proto -x "-n prometheus -s=false -t metric "
+```
+
+In both cases the command is executed as part of the `go generate` step and both generate `prometheus` adapter's configuration. The generated resource defines the adapter as `no-session` that supports `metric` template and also embeds the adapter's configuration proto. Here is how the generated resource yaml looks
+
+```yaml
+# this config is created through command
+# mixgen adapter -c $GOPATH/src/istio.io/istio/mixer/adapter/prometheus/config/config.proto_descriptor -o $GOPATH/src/istio.io/istio/mixer/adapter/prometheus/config -n prometheus -t metric -s=false
+apiVersion: "config.istio.io/v1alpha2"
+kind: adapter
+metadata:
+  name: prometheus
+  namespace: istio-system
+spec:
+  description: 
+  session_based: false
+  templates:
+  - metric
+  config: CsD3AgogZ29vZ2xlL3Byb3RvYnVmL2Rlc2NyaXB0b3.....
+```
 
 # Testing
 
