@@ -21,7 +21,7 @@ In this walkthrough you're going to create a simple adapter that:
 * [Step 5: Plug adapter into the Mixer](#step-5-plug-adapter-into-the-mixer)
 * [Step 6: Write sample operator config](#step-6-write-sample-operator-config)
 * [Step 7: Start Mixer and validate the adapter](#step-7-start-mixer-and-validate-the-adapter)
-* [Step 8: Write test and validate your adapter (optional)](#step-8-write-test-and-validate-your-adapter-optional)
+* [Step 8: Write test and validate your adapter](#step-8-write-test-and-validate-your-adapter)
 * [Step 9: Cleanup](#step-9-cleanup)
 * [Step 10: Next](#step-10-next)
 
@@ -553,7 +553,7 @@ pushd $ISTIO/istio && make mixc && mixc report -s="destination.service=svc.clust
 **If you have reached this far, congratulate yourself !!**. You have successfully created a Mixer adapter. You can
 close (cltr + c) on your terminal that was running mixer server to shut it down.
 
-# Step 8: Write test and validate your adapter (optional).
+# Step 8: Write test and validate your adapter.
 
 The above steps 7 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same
 thing by writing a simple test that uses the Mixer's 'testenv' package to start a inproc Mixer and make calls to it via
@@ -568,103 +568,120 @@ touch $MIXER_REPO/adapter/mysampleadapter/mysampleadapter_test.go
 Add the following content to that file
 
 ```golang
+// Copyright 2018 Istio Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package mysampleadapter
 
 import (
-	"io"
-	"log"
+	"fmt"
 	"testing"
 
-	"google.golang.org/grpc"
-
-	"golang.org/x/net/context"
-
-	istio_mixer_v1 "istio.io/api/mixer/v1"
+	"io/ioutil"
 	"istio.io/istio/mixer/pkg/adapter"
-	"istio.io/istio/mixer/pkg/attribute"
-	"istio.io/istio/mixer/pkg/server"
-	"istio.io/istio/mixer/template"
-	"path/filepath"
+	adapter_integration "istio.io/istio/mixer/pkg/adapter/test"
+	"os"
+	"strings"
 )
 
-func TestMySampleAdapter(t *testing.T) {
-	operatorCnfg,err := filepath.Abs("sampleoperatorconfig")
+func TestReport(t *testing.T) {
+	operatorCfgBytes, err := ioutil.ReadFile("testdata/mysampleadapter.yaml")
 	if err != nil {
-		t.Fatalf("fail to get absolute path for sampleoperatorconfig: %v", err)
+		t.Fatalf("could not read file: %v", err)
 	}
-	args := server.NewArgs()
-	args.APIPort = 0
-	args.MonitoringPort = 0
-	args.ConfigStore2URL = `fs://` + operatorCnfg
-	args.Templates = template.SupportedTmplInfo
-	args.Adapters = []adapter.InfoFn{GetInfo}
+	operatorCfg := string(operatorCfgBytes)
 
-	s, err := server.New(args)
-	if err != nil {
-		t.Fatalf("fail to create mixer: %v", err)
-	}
-
-	s.Run()
-	defer closeHelper(s)
-
-	conn, err := grpc.Dial(s.Addr().String(), grpc.WithInsecure())
-	if err != nil {
-		t.Fatalf("Unable to connect to gRPC server: %v", err)
-	}
-
-	client := istio_mixer_v1.NewMixerClient(conn)
-	defer closeHelper(conn)
-
-	attrs := map[string]interface{}{"response.code": int64(400)}
-	req := istio_mixer_v1.ReportRequest{
-		Attributes: []istio_mixer_v1.CompressedAttributes{
-			getAttrBag(attrs,
-			args.ConfigIdentityAttribute,
-			args.ConfigIdentityAttributeDomain)},
+	defer func() {
+		if removeErr := os.Remove("out.txt"); removeErr != nil {
+			t.Logf("Could not remove temporary file %s: %v", "out.txt", removeErr)
 		}
-	_, err = client.Report(context.Background(), &req)
-	if err != nil {
-		t.Errorf("fail to send report to Mixer %v", err)
-	}
+	}()
+
+	adapter_integration.RunTest(
+		t,
+		func() adapter.Info {
+			return GetInfo()
+		},
+		adapter_integration.Scenario{
+			ParallelCalls: []adapter_integration.Call{
+				{
+					CallKind: adapter_integration.REPORT,
+				},
+			},
+
+			GetState: func(ctx interface{}) (interface{}, error) {
+				// validate if the content of "out.txt" is as expected
+				bytes, err := ioutil.ReadFile("out.txt")
+				if err != nil {
+					return nil, err
+				}
+				s := string(bytes)
+				wantStr := `
+HandleMetric invoke for :
+				Instance Name  :'requestcount.metric.istio-system'
+				Instance Value : {requestcount.metric.istio-system 1 map[target:svc.cluster.local]  map[]},
+				Type           : {INT64 map[target:STRING] map[]}
+`
+				if normalize(s) != normalize(wantStr) {
+					return nil, fmt.Errorf("got adapters state as : '%s'; want '%s'", s, wantStr)
+				}
+				return nil, nil
+			},
+
+			GetConfig: func(ctx interface{}) ([]string, error) {
+				return []string{
+					operatorCfg,
+				}, nil
+			},
+
+			Want: `
+            		{
+		 "AdapterState": null,
+		 "Returns": [
+		  {
+		   "Check": {
+		    "Status": {},
+		    "ValidDuration": 0,
+		    "ValidUseCount": 0
+		   },
+		   "Quota": null,
+		   "Error": null
+		  }
+		 ]
+		}`,
+		},
+	)
 }
 
-func closeHelper(c io.Closer) {
-	err := c.Close()
-	if err != nil {
-		log.Fatal(err)
-	}
+func normalize(s string) string {
+	s = strings.TrimSpace(s)
+	s = strings.Replace(s, "\t", "", -1)
+	s = strings.Replace(s, "\n", "", -1)
+	s = strings.Replace(s, " ", "", -1)
+	return s
 }
-
-func getAttrBag(attrs map[string]interface{}, identityAttr, identityAttrDomain string) istio_mixer_v1.CompressedAttributes {
-	requestBag := attribute.GetMutableBag(nil)
-	requestBag.Set(identityAttr, identityAttrDomain)
-	for k, v := range attrs {
-		requestBag.Set(k, v)
-	}
-
-	var attrProto istio_mixer_v1.CompressedAttributes
-	requestBag.ToProto(&attrProto, nil, 0)
-	return attrProto
-}
-
 ```
 
 Now run the test
 
 ```bash
-cd $MIXER_REPO && go build ./... && go test adapter/mysampleadapter/*.go
-```
-
-
-Inspect the out.txt file that your adapter would have printed inside its own directory.
-
-```bash
-tail $MIXER_REPO/adapter/mysampleadapter/out.txt
+cd $MIXER_REPO/adapter/mysampleadapter && go build ./... && go test *.go
 ```
 
 # Step 9: Cleanup
 
-Delete the adapter/mysampleadapter` `directory, testdata/config/mysampleadapter.yaml file and undo the edits made inside the adapter/inventory.yaml and adapter/inventory.gen.go files.
+Delete the adapter/mysampleadapter` `directory, undo the edits made inside the adapter/inventory.yaml and adapter/inventory.gen.go files.
 
 # Step 10: Next
 
