@@ -378,24 +378,6 @@ High level flow between Mixer and adapters.
 Mixer dispatches the `instanceMsg` objects to the adapter based on the routing rules configured by the operator.
 Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service.
 
-# Summary diagrams
-
-The diagrams below show the relationship between, adapters, templates, operator configuration, and Mixer. They also show the flow of
-Mixer at boot time, how it interacts with adapters and operator configuration. The diagrams also demonstrate how handler,
-rule and instance configuration is translated to calls into adapters at configuration-time and request time.
-
-First let's look into how Mixer, adapters, templates and operator configurations are related
-
-![template, adapter and operator config relationship](https://cdn.rawgit.com/wiki/istio/istio/images/template%2C%20adapter%20and%20operator%20config%20relationship.svg)
-
-Now that we have understood the relationship between various artifacts, let's look into what happens at the time of Mixer
-start, when operator configuration is loaded/changed and when request is received.
-
-![flow: mixer start](https://cdn.rawgit.com/wiki/istio/istio/images/mixer%20start%20flow.svg)
-
-![flow: operator config change](https://cdn.rawgit.com/wiki/istio/istio/images/operator%20config%20change.svg)
-
-![flow: incoming api](https://cdn.rawgit.com/wiki/istio/istio/images/request%20time.svg)
 
 # Plug adapter into Mixer
 
