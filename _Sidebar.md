@@ -47,7 +47,7 @@
   <summary>Mixer</summary>
 
 - [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
-- [Adapter Walkthrough](Mixer-Adapter-Walkthrough)
+- [Compiled-in Adapter Walkthrough](Mixer-Adapter-Walkthrough)
 - [Out Of Process gRPC Adapter Dev Guide](Out-Of-Process-gRPC-Adapter-Dev-Guide)
 - [gRPC Adapter Walkthrough](gRPC-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
