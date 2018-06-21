@@ -452,4 +452,4 @@ TODO: Add links to gRPC adapters that the Mixer team would build as examples for
 
 # Walkthrough of adapter implementation (30 minutes)
 
-Please refer to [gRPC Adapter Development Walkthrough](./gRPC-Mixer-Adapter-Walkthrough)
+Please refer to [gRPC Adapter Walkthrough](./gRPC-Adapter-Walkthrough)
