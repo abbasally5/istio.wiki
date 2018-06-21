@@ -46,7 +46,7 @@
 <details>
   <summary>Mixer</summary>
 
-- [Adapter Dev Guide](Mixer-Adapter-Dev-Guide)
+- [Compiled-in Adapter Dev Guide](Mixer-Compiled-in-Adapter-Dev-Guide)
 - [Adapter Walkthrough](Mixer-Adapter-Walkthrough)
 - [gRPC Adapter Walkthrough](gRPC-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
