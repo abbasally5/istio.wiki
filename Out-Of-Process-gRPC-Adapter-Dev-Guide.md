@@ -362,128 +362,21 @@ achieve clear separation of concerns between configuration-time and request-time
 
 ## Adapter implementation choices:
 
-gRPC adapters can be either session based or no session based. 
+gRPC adapters can be either session based or no-session based. 
 
 * _session based model_: **NOTE**: Not implemented yet. Mixer passes the adapter specific configuration to the gRPC adapter only once and establishes a session using a session identifier. All future communications between Mixer and the adapter uses the session identifier which refers to the previously passed in configuration data. Session based adapters must also implement the [`InfrastructureBackend`](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/infrastructure_backend.proto) service, along with template specific `Handle` service. Mixer creates and closes a session with the adapter using the InfrastructureBackend rpcs. Mixer calls the `Validate` function, followed by `CreateSession`. The `session_id`
 returned from `CreateSession` is used to make subsequent request-time Handle calls and the eventual `CloseSession` function. Mixer assumes that, given the `session_id`, the backend can retrieve the necessary context to serve the Handle calls that contains the request-time payload (template-specific InstanceMsg protobuf).
 
-* _no session based model_: Adapter only implements template specific Handle service (example `HandleMetricService`, `HandlerQuotaService` etc.). Mixer only communicates with adapter during request time. On each call Request message contains the entire adapter configuration along with the InstanceMsg payload. For example, the [`HandleMetricRequest`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L72) is passed on each request-time [`HandleMetric rpc`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L67) and contains the [`metric.InstanceMsg`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L91) as well as the [`adapter configuration`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L83).
+* _no-session based model_: Adapter only implements template specific Handle service (example `HandleMetricService`, `HandlerQuotaService` etc.). Mixer only communicates with adapter during request time. On each Handle rpc call the Request message contains the entire adapter configuration along with the InstanceMsg payload. For example, the [`HandleMetricRequest`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L72) is passed on each request-time [`HandleMetric rpc`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L67) and contains the [`metric.InstanceMsg`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L91) as well as the [`adapter configuration`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L83).
 
 ## Mixer and no-session adapter interactions
-
-Mixer only makes calls to the adapter when it receives a telemetry or policy check request. 
 
 High level flow between Mixer and adapters.
 
 ![flow: mixer and adapter interaction](https://cdn.rawgit.com/wiki/istio/istio/images/mixer%20adapter%20flow.svg)
 
-Let's take a detailed look at them:
-
-### Initialization-time
-
-This is when Mixer is booted and adapters are initialized. Every adapter must implement a `GetInfo `function which
-returns an `adapter.Info` object. During initialization, Mixer invokes this function for all known adapters. The
-`adapter.Info` describes the templates an adapter wants to support as well as how to construct its `builder` object.
-
-`adapter.Info` (Details in [info.go](https://github.com/istio/istio/blob/master/mixer/pkg/adapter/info.go)) contains the
-following information:
-
-
-```golang
-type Info struct {
-	// Name returns the official name of the adapter, it must be RFC 1035 compatible DNS
-	// label.
-	// Regex: "^[a-z]([-a-z0-9]*[a-z0-9])?$"
-	// Name is used in Istio configuration, therefore it should be descriptive but short.
-	// example: denier
-	// Vendor adapters should use a vendor prefix.
-	// example: mycompany-denier
-	Name string
-
-	// Impl is the package implementing the adapter.
-	// example: "istio.io/istio/mixer/adapter/denier"
-	Impl string
-
-	// Description returns a user-friendly description of the adapter.
-	Description string
-
-	// NewBuilder is a function that creates a Builder which implements Builders
-	// associated with the SupportedTemplates.
-	NewBuilder NewBuilderFn
-
-	// SupportedTemplates expresses all the templates the adapter wants to serve.
-	SupportedTemplates []string
-
-	// DefaultConfig is a default configuration struct for this
-	// adapter. This will be used by the configuration system to establish
-	// the shape of the block of configuration state passed to the HandlerBuilder.Build
-	// method.
-	DefaultConfig proto.Message
-}
-```
-
-
-### Configuration-time
-
-This is when the operator configuration is loaded/reloaded. During configuration, Mixer creates new `builder` objects,
-configures them, and instantiates `handler` objects for the adapter.
-
-Details about the configuration time Mixer-Adapter interaction:
-
-**Creating new `builder`**
-
-Every handler config block in the operator's config results in an instance of `builder` type
-
-![handler config](https://cdn.rawgit.com/wiki/istio/istio/images/handler%20config.svg)
-
-**Passing template-specific types and adapter-specific config to `builder`**
-
-After `builder` object instantiation, Mixer configures the `builder` object by invoking various template-specific
-`HandlerBuilder `interface methods (example `SetMetricTypes`, `SetQuotaTypes` for 'metric' and 'quota' named templates.)
-and passing a map of string-to-`Type `struct. The string key and the value `Type `represents the name of the instance as
-configured by the operator and the shape of the `Instance` object the adapter would receive at request time.
-
-Given the above sample handler configuration and 'metric' template, the example below shows configuration-time call values.
-
-
-![flow: example attr to types](https://cdn.rawgit.com/wiki/istio/istio/images/example%20instance%20to%20type.svg)
-
-At request time, every `Instance` object dispatched to the adapter has a `Name` field. The adapter implementation should
-use the value of the `Name` field to lookup the shape description for the `Instance` object from the map of instance
-name(string)->`Type` that was passed at configuration time through the `builder` object.
-
-Once Mixer has called into various template-specific Set.*Types methods,
-
-Mixer calls the `SetAdapterConfig` method on the `builder`, and once done then Mixer calls the `Validate` method followed by the
-`Build` method. `SetAdapterConfig` gives the builder the adapter-specific configuration, `Validate` method allows builder to
-validate the operator configuration based on the provided template-specific `Types` and the adapter-specific configuration.
-
-**Instantiating `handler`**
-
-Once `builder` is validated, Mixer calls its `Build` method, which returns a `handler` object which Mixer invokes during
-request processing. The `handler` instance constructed must implement all the `Handler` interfaces (runtime request
-serving interfaces) for all the templates the adapter has registered for. If the returned handler fails to implement the
-required interface for the adapter's supported templates, Mixer reports an error and doesn't serve runtime traffic to
-the particular handler.
-
-The `Build` method is where adapters must do all their bootstrapping work. For example establishing connection with backend
-system, initializing cache and more, that they need to start receiving data at request time.
-
-**Closing `handler`**
-
-When a handler is no longer useful, Mixer calls its `Close` method. In the `Close` method an adapter is expected to release
-all the allocated resources and close all remote connections to the backends if it has any.
-
-### Request-time
-
-During this time Mixer dispatches the `instance` objects to the adapter based on the routing rules configured by the operator.
-Mixer does this by invoking the Handle* functions on the `handler` object.
-
-Given the above example operator's config (instance, action, handler configuration) and
-['metric'](#report-variety-template) template, the following example shows the request-time `Instance` objects created
-for a given input set of attributes:
-
-![example attr to instance mapping](https://cdn.rawgit.com/wiki/istio/istio/images/example%20attr%20to%20instance.svg)
+Mixer dispatches the `instanceMsg` objects to the adapter based on the routing rules configured by the operator.
+Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service.
 
 # Example
 
