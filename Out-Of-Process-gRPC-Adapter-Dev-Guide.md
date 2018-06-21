@@ -1,4 +1,4 @@
-**UNDER DEVELOPMENT; DO NOT USE!!**
+**UNDER Review; DO NOT USE!!**
 
 This document is for developers looking to build a gRPC back-end (a.k.a gRPC [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters))
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
