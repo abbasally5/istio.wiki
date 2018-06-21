@@ -8,9 +8,9 @@ This adapter:
 
 * For every request, prints to a file the data it receives from Mixer at request time.
 
-* Runs as a separate gRPC service that Mixer interacts with.
+* Runs as a separate service that Mixer interacts with.
 
-**It should take approximately ~30 minutes to finish this task**
+**It should take approximately 30 minutes to finish this task**
 
 * [Before you start](#before-you-start)
 * [Step 1: Write basic adapter skeleton code](#step-1-write-basic-adapter-skeleton-code)
