@@ -381,7 +381,7 @@ Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service
 
 # Plug adapter into Mixer
 
-Adding gRPC adapter into a Mixer is easy. Every adapter needs to provide a resource config that the operator need to ingest into Mixer's configuration store. Creating resource config is easy; Use the [mixer/tool/mixgen](https://github.com/istio/istio/tree/master/mixer/tools/mixgen) tool to create an adapter resource, or use the [mixer_codegen.sh](https://github.com/istio/istio/blob/master/bin/mixer_codegen.sh) with `-a` flag passing the adapter configuration. `mixer_codegen.sh` will create the `<adapter name>.yaml` file that defines the adapter's resource definition. Adapter developer makes this file available for operators to use and ingest into their Mixer configuration store.
+Every adapter needs to provide a resource config that the operator need to ingest into Mixer's configuration store. Creating resource config is easy; Use the [mixer/tool/mixgen](https://github.com/istio/istio/tree/master/mixer/tools/mixgen) tool to create an adapter resource, or use the [mixer_codegen.sh](https://github.com/istio/istio/blob/master/bin/mixer_codegen.sh) with `-a` flag passing the adapter configuration. `mixer_codegen.sh` will create the `<adapter name>.yaml` file that defines the adapter's resource definition. Adapter developer makes this file available for operators to use and ingest into their Mixer configuration store.
 Few examples
 * using mixgen tool
 
@@ -411,6 +411,12 @@ spec:
   - metric
   config: CsD3AgogZ29vZ2xlL3Byb3RvYnVmL2Rlc2NyaXB0b3.....
 ```
+Once this resource is ingested into Mixer, operators can write [`handler`](https://github.com/istio/api/blob/master/policy/v1beta1/cfg.proto#L246) configurations that references the adapter based on the name specified by the `-n` flag.
+
+**Note:**: 
+* Template...
+* Connection...
+
 
 # Testing
 
