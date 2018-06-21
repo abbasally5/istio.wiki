@@ -440,13 +440,8 @@ metadata:
 spec:
  value: "1"
  dimensions:
-   source: source.labels["app"] | "unknown"
    target: destination.service | "unknown"
-   service: destination.labels["app"] | "unknown"
-   method: request.path | "unknown"
-   version: destination.labels["version"] | "unknown"
-   response_code: response.code | 200
- monitored_resource_type: '"UNSPECIFIED"'
+
 ---
 # handler configuration for adapter 'metric'
 apiVersion: "config.istio.io/v1alpha2"
