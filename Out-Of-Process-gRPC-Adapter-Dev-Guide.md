@@ -360,21 +360,17 @@ understand how to implement adapter code and manage the states of various object
 as remote connections and local caches. This section explains how an adapter implementation is usually structured to
 achieve clear separation of concerns between configuration-time and request-time responsibilities.
 
-## Common adapter code layout
+Adapter implementation choices:
 
-Every adapter must implement :
+gRPC adapters can be either session based or no session based. 
 
-* A Go struct that implements '`HandlerBuilder'`interfaces for all supported templates.
+* session based model: **NOTE**: Not implemented yet. Mixer passes the adapter specific configuration to the gRPC adapter only once and establishes a session using a session identifier. All future communications between Mixer and the adapter uses the session identifier which refers to the previously passed in configuration data. Session based adapters must also implement the [`InfrastructureBackend`](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/infrastructure_backend.proto) service, along with template specific `Handle` service. Mixer creates and closes a session with the adapter using the InfrastructureBackend rpcs. Mixer calls the `Validate` function, followed by `CreateSession`. The `session_id`
+returned from `CreateSession` is used to make subsequent request-time Handle calls and the eventual `CloseSession` function. Mixer assumes that, given the `session_id`, the backend can retrieve the necessary context to serve the Handle calls that contains the request-time payload (template-specific InstanceMsg protobuf).
+* no session based model: Adapter only implements template specific Handle service (example `HandleMetricService`, `HandlerQuotaService` etc.). Mixer only communicates with adapter during request time. On each call Request message contains the entire adapter configuration along with the InstanceMsg payload. For example, the [`HandleMetricRequest`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L72) is passed on each request-time [`HandleMetric rpc`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L67) and contains the [`metric.InstanceMsg`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L91) as well as the [`adapter configuration`](https://github.com/istio/istio/blob/master/mixer/template/metric/template_handler_service.proto#L83).
 
-* A Go struct that implements '`Handler' `interfaces for all supported templates.
+## Mixer and no-session adapter interactions
 
-An adapter implementation therefore usually contains a Go struct named `builder` and a Go struct named `handler`.
-(The name of the structs is not important, but for the purpose of this document, let's call them `builder` and `handler`).
-
-
-## Mixer-adapter interactions
-
-Mixer has three states during which it interacts with adapters: initialization-time, configuration-time and request-time.
+Mixer only makes calls to the adapter when it receives a telemetry or policy check request. 
 
 High level flow between Mixer and adapters.
 
