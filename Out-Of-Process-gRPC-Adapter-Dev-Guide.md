@@ -1,6 +1,6 @@
 **UNDER DEVELOPMENT; DO NOT USE!!**
 
-This document is for developers looking to build an out of process gRPC [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters)
+This document is for developers looking to build a gRPC back-end (a.k.a gRPC [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters))
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
 as logging, monitoring, quotas, ACL checking, and more. This guide explains the adapter model and adapter lifecycle, and
 also walks through the step-by-step instructions for creating a simple gRPC adapter.
