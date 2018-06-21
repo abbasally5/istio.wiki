@@ -410,8 +410,15 @@ spec:
 ```
 Once this resource is ingested into Mixer, operators can write [`handler`](https://github.com/istio/api/blob/master/policy/v1beta1/cfg.proto#L246) configurations that references the adapter based on the name specified by the `-n` flag.
 
-**Note:**: 
-* Template...
+**Notice:**: 
+* The template name `metric` is referencing to a template resource which must also be ingested into Mixer's configuration store. [`metric` template resource](https://github.com/istio/istio/blob/master/mixer/template/metric/template.yaml) is by default always available for a default Mixer deployment. However, in case the template is custom or the custom Mixer build does not have the necessary template resource, operator will have to explicitly add it. It is a good practice for adapters to provide the template resources they depend on along side their adapter resource. Here is how a template resource yaml is created
+
+```golang
+//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -t mixer/template/apikey/template.proto
+```
+
+`mixer_codegen.sh` takes the template proto and generates the template artifacts (template specific service along with request messages, as well as the template resource yaml file). Almost always every template proto has a corresponding `mixer_codegen.sh` invoked on it which generates the template specific artifacts within the same directory.
+
 * Connection...
 
 
@@ -419,18 +426,7 @@ Once this resource is ingested into Mixer, operators can write [`handler`](https
 
 We provide a simple adapter test framework. The framework instantiates an in-process Mixer gRPC server with a config store
 backed by the local filesystem, and also a Mixer gRPC client in test process, which allows stepping through adapter code in
-test cases. The test framework is implemented in the [test/testenv](../../test/testenv)
-directory. A [sample](../../test/testenv/testenv_test.go) test is provided to show
-how to use this test framework to test a dummy adapter called denier. To setup the environment, adapter developer need
-author adapter config files. Sample adapter config can be found in [/testdata](../../testdata/config) directory.
-
-# Do's and dont's
-
-* Adapters must use env.Logger for logging during execution. This logger understands about which adapter is running and
-routes the data to the place where the operator wants to see it.
-
-* Adapters must use env.ScheduleWork or env.ScheduleDaemon in order to dispatch goroutines. This ensures all adapter
-goroutines are prevented from crashing Mixer as a whole by catching any panics they produce.
+test cases. The test framework is implemented in [pkg/adapter/test/integration.go](https://github.com/istio/istio/blob/master/mixer/pkg/adapter/test/integration.go). A [sample](https://github.com/istio/istio/blob/master/mixer/test/prometheus/prometheus_integration_test.go) test is provided to show how to use this test framework to test a prometheus reporting gRPC adapter.
 
 # Built-in templates
 
