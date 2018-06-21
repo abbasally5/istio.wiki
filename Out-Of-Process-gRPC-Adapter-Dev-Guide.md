@@ -27,7 +27,7 @@ Adapters enable Mixer to expose a single consistent API, independent of the infr
 set of adapters used at runtime is determined through operator configuration and can easily be extended to target new
 or custom infrastructure backends.
 
-![mixer architecture](https://cdn.rawgit.com/wiki/istio/istio/images/mixer-architecture-grpc-adapter.svg)
+![mixer architecture](https://cdn.rawgit.com/wiki/istio/istio/images/mixer%20architecture%20gRPC%20adapter.svg)
 
 Mixer structures its incoming attributes into a more useful form for adapters using
 templates. Templates describe the form of data dispatched to adapters when processing a request and the gRPC service interface that
@@ -54,8 +54,6 @@ The roles of the template author, adapter author, and the operator can be summar
   ([instances](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#instances)), where it can be sent
   ([handlers](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#handlers)), and when to send it
   ([rules](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#rules)).
-
-![operator, adapter and template devs](https://cdn.rawgit.com/wiki/istio/istio/images/operator%20template%20adapter%20dev.svg)
 
 
 # Template overview
