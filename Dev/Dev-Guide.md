@@ -677,4 +677,6 @@ Feature branch for collaboration is recommended for experimental features or cha
 
 1. Create a branch with name `collab-<feature-name>` as a convention. E.g. collab-test-framework. Use the same branch name in case the feature spans multiple repositories.
 1. If branch protection and test gating is needed, contact @hklai or other [repo admins](https://github.com/orgs/istio/teams/repo-admins/members). By default, new feature branch is not protected.
-1. Merge from master branch regularly. Significant divergence with master makes merging the feature branch back to master very difficult later. When checking this sync-up PR, do not use squash merge, instead, **use commit merge to preserve all the commit history**. Add @hklai as reviewer to perform the merge.
+1. Merge from master branch regularly.
+Significant divergence with master makes merging the feature branch back to master very difficult later.
+When checking this sync-up PR, do not use squash merge, instead, **use [commit merge](https://help.github.com/articles/merging-a-pull-request/#merging-a-pull-request-on-github) to preserve all the commit history**. Add @hklai or other [repo admins](https://github.com/orgs/istio/teams/repo-admins/members) as reviewer to perform the merge.
