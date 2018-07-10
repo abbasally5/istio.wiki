@@ -4,7 +4,7 @@ When a problem is reported by a customer, it is useful to know the full state of
 ## Option A: Run `bin/dump_kubernetes.sh`
 
 ```sh
-curl https://raw.githubusercontent.com/istio/istio/release-0.8/bin/dump_kubernetes.sh | sh -s -- -z
+curl https://raw.githubusercontent.com/istio/istio/master/bin/dump_kubernetes.sh | sh -s -- -z
 ```
 
 Or run the script locally from the root of this repository:
