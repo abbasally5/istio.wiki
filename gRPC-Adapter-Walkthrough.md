@@ -1,4 +1,4 @@
-**WIP: IN REVIEW !!**
+**WARNING: This feature is under active development.**
 
 This document walks through step-by-step instructions to implement, test and plug a simple gRPC adapter (adapter that runs outside Mixer process as a separate service). 
 
