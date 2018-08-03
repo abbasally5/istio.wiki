@@ -48,8 +48,8 @@
 
 - [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
 - [Compiled-in Adapter Walkthrough](Mixer-Adapter-Walkthrough)
-- [Out Of Process gRPC Adapter Dev Guide](Out-Of-Process-gRPC-Adapter-Dev-Guide)
-- [gRPC Adapter Walkthrough](gRPC-Adapter-Walkthrough)
+- [Out Of Process Adapter Dev Guide](Out-Of-Process-Adapter-Dev-Guide)
+- [Out of Process Adapter Walkthrough](Out-Of-Process-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
