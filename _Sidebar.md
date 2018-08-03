@@ -47,9 +47,9 @@
   <summary>Mixer</summary>
 
 - [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
-- [Compiled-in Adapter Walkthrough](Mixer-Adapter-Walkthrough)
-- [Out Of Process Adapter Dev Guide](Out-Of-Process-Adapter-Dev-Guide)
-- [Out of Process Adapter Walkthrough](Out-Of-Process-Adapter-Walkthrough)
+- [Compiled-in Adapter Walkthrough](Mixer-Compiled-In-Adapter-Walkthrough)
+- [Out Of Process Adapter Dev Guide](Mixer-Out-Of-Process-Adapter-Dev-Guide)
+- [Out of Process Adapter Walkthrough](Mixer-Out-Of-Process-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
