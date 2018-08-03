@@ -62,19 +62,3 @@
 - [Proxy redirection](Proxy-Redirection)
 
 </details>
-
-<details>
-  <summary>Releases</summary>
-
-- [v0.2.1](v0.2.1)
-- [v0.2.10](v0.2.10)
-- [v0.2.12](v0.2.12)
-- [v0.2.2](v0.2.2)
-- [v0.2.4](v0.2.4)
-- [v0.2.6](v0.2.6)
-- [v0.2.7](v0.2.7)
-- [v0.2.9](v0.2.9)
-- [v0.3.0](v0.3.0)
-- [v0.4.0](v0.4.0)
-- [v0.5.1](v0.5.1)
-</details>
