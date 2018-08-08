@@ -70,7 +70,7 @@ The above assumes that *all* and *only* containers created by minikube have a na
 ### Prerequisite
 
 1. The development machine will typically be already configured virtual network connection to the outside world, and requires a second virtual network interface to connect to minikube.
-1. minikube and kubectl installed on the host (see, for example, [instructions here](https://kubernetes.io/docs/getting-started-guides/minikube/))
+1. minikube and kubectl installed on the host (see, for example, [instructions here](https://kubernetes.io/docs/setup/minikube/))
 1. Download and install a compatible kubectl (matches k8s and Istio requirements) and minikube (any recent release, tested with 0.18+).
 
 ```sh

@@ -1,5 +1,5 @@
 This document walks through step-by-step instructions to implement, test and plug a simple adapter into Mixer. For
-complete details on the adapter life cycle, please refer to the [Adapter Developer's Guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide).
+complete details on the adapter life cycle, please refer to the [Compiled-In Adapter Developer's Guide](https://github.com/istio/istio/wiki/Compiled-In-Adapter-Dev-Guide).
 
 **Note**: To complete this walkthrough, it is optional to read the adapter developer's guide. However, to
 create a real production quality adapter, it is highly recommended you read the guide to better understand
@@ -423,7 +423,7 @@ Now your adapter is plugged into Mixer and ready to receive data.
 
 To see if your adapter works, we will need a sample operator configuration. So, let's write a simple operator
 configuration that we will give to Mixer for it to dispatch data to your sample adapter. We will need instance, handler
-and rule configuration to be passed to the Mixers configuration server. 
+and rule configuration to be passed to the Mixers configuration server.
 
 Create a sample operator config file with name `mysampleadapter.yaml` inside the `$MIXER_REPO/adapter/mysampleadapter/testdata` directory with the following content:
 
@@ -478,8 +478,8 @@ Start the mixer pointing it to the testdata operator configuration
 
 ```bash
 pushd $ISTIO/istio && make mixs
-// locate mixs binary, should be $GOPATH/out/linux_amd64/release/mixs on linux os and 
-// $GOPATH/out/darwin_amd64/release/mixs on mac os. 
+// locate mixs binary, should be $GOPATH/out/linux_amd64/release/mixs on linux os and
+// $GOPATH/out/darwin_amd64/release/mixs on mac os.
 // Choose command below according to your os:
 $GOPATH/out/linux_amd64/release/mixs server --configStoreURL=fs://$(pwd)/mixer/adapter/mysampleadapter/testdata
 ```

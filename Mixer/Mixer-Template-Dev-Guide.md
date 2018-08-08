@@ -16,7 +16,7 @@ backends that offer a variety of capabilities such as logging, monitoring, quota
 The operator that configures Istio controls what Mixer
 does with incoming attributes and which adapters are called as a result.
 
-![Attribute Processing Machine](https://cdn.rawgit.com/wiki/istio/istio/images/mixer%20architecture.svg) 
+![Attribute Processing Machine](https://raw.githubusercontent.com/wiki/istio/istio/images/mixer-architecture.svg)
 
 Mixer categorizes adapters based on the type of data they consume. For example, there are metric adapters, logging
 adapters, quota adapters, access control adapters, and more. The type of data Mixer delivers to individual adapters
@@ -26,12 +26,12 @@ metric adapters all receive metrics at runtime.
 Mixer determines the type of data that each category of adapter processes at runtime using *templates*. A template determines
 the data adapters receive, as well as the instances operators must create in order to use an adapter.
 The [Adapter Developer's Guide](https://github.com/istio/istio/wiki/Mixer-Adapter-Dev-Guide#template-overview) explains how templates are automatically transformed into Go
-structs and interfaces that can be used by adapter developers, and into config definitions that can be used by operators. 
+structs and interfaces that can be used by adapter developers, and into config definitions that can be used by operators.
 
 Mixer includes a number of [canonical templates](https://github.com/istio/istio/tree/master/mixer/template) which cover
 most of the anticipated workloads that Mixer is expected to be used with. However, the set of supported templates can
 readily be extended in order to support emerging usage scenarios. Note that it’s preferable to use existing templates
-when possible as it tends to deliver a better end-to-end story for the ecosystem by making configuration state more portable 
+when possible as it tends to deliver a better end-to-end story for the ecosystem by making configuration state more portable
 between adapters.
 
 This document describes the simple rules used to create templates for Mixer.
@@ -59,7 +59,7 @@ option (istio.mixer.adapter.model.v1beta1.template_variety) = TEMPLATE_VARIETY_C
 // then the expression's [inferred type](https://istio.io/docs/reference/config/mixer/expression-language.html#type-checking) must match the datatype of the field.
 //
 // Example config:
-// 
+//
 // apiVersion: "config.istio.io/v1alpha2"
 // kind: listentry
 // metadata:
@@ -76,7 +76,7 @@ message Template {
 The interesting parts of this definition are:
 
 - **Package Name**. The package name determines the name by which the template will be known, both by
-adapter authors and operators creating instances of that template. 
+adapter authors and operators creating instances of that template.
 The name should be written in camelCase such that generated Go artifacts
 are more readable.
 

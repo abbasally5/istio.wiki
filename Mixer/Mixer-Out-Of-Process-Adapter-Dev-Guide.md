@@ -153,7 +153,7 @@ Auto-generated Go code used by adapter implementation
 service HandleMetricService {
     // HandleMetric is called by Mixer at request-time to deliver 'metric' instances to the backend.
     rpc HandleMetric(HandleMetricRequest) returns (istio.mixer.adapter.model.v1beta1.ReportResult);
-    
+
 }
 
 // Request message for HandleMetric method.
@@ -164,8 +164,8 @@ message HandleMetricRequest {
 
     // Adapter specific handler configuration.
     //
-    // Note: Backends can also implement [InfrastructureBackend][https://istio.io/docs/reference/config/mixer/istio.mixer.adapter.model.v1beta1.html#InfrastructureBackend]
-    // service and therefore opt to receive handler configuration during session creation through [InfrastructureBackend.CreateSession][TODO: Link to this fragment]
+    // Note: Backends can also implement [InfrastructureBackend][https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/infrastructure_backend.proto]
+    // service and therefore opt to receive handler configuration during session creation through `InfrastructureBackend.CreateSession`
     // call. In that case, adapter_config will have type_url as 'google.protobuf.Any.type_url' and would contain string
     // value of session_id (returned from InfrastructureBackend.CreateSession).
     google.protobuf.Any adapter_config = 2;
@@ -180,10 +180,10 @@ message InstanceMsg {
 
     // Name of the instance as specified in configuration.
     string name = 72295727;
-    
+
     // The value being reported.
     istio.policy.v1beta1.Value value = 1;
-    
+
     // The unique identity of the particular metric to report.
     map<string, istio.policy.v1beta1.Value> dimensions = 2;
 }
@@ -191,10 +191,10 @@ message InstanceMsg {
 // Contains inferred type information about specific instance of 'metric' template. This is passed to
 // infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
 message Type {
-    
+
     // The value being reported.
     istio.policy.v1beta1.ValueType value = 1;
-    
+
     // The unique identity of the particular metric to report.
     map<string, istio.policy.v1beta1.ValueType> dimensions = 2;
 }
@@ -231,7 +231,7 @@ Auto-generated Go code used by adapter implementation
 service HandleListEntryService {
     // HandleListEntry is called by Mixer at request-time to deliver 'listentry' instances to the backend.
     rpc HandleListEntry(HandleListEntryRequest) returns (istio.mixer.adapter.model.v1beta1.CheckResult);
-    
+
 }
 
 // Request message for HandleListEntry method.
@@ -242,8 +242,8 @@ message HandleListEntryRequest {
 
     // Adapter specific handler configuration.
     //
-    // Note: Backends can also implement [InfrastructureBackend][https://istio.io/docs/reference/config/mixer/istio.mixer.adapter.model.v1beta1.html#InfrastructureBackend]
-    // service and therefore opt to receive handler configuration during session creation through [InfrastructureBackend.CreateSession][TODO: Link to this fragment]
+    // Note: Backends can also implement [InfrastructureBackend](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/infrastructure_backend.proto)
+    // service and therefore opt to receive handler configuration during session creation through `InfrastructureBackend.CreateSession`
     // call. In that case, adapter_config will have type_url as 'google.protobuf.Any.type_url' and would contain string
     // value of session_id (returned from InfrastructureBackend.CreateSession).
     google.protobuf.Any adapter_config = 2;
@@ -258,16 +258,16 @@ message InstanceMsg {
 
     // Name of the instance as specified in configuration.
     string name = 72295727;
-    
+
     // Specifies the entry to verify in the list.
     string value = 1;
-    
+
 }
 
 // Contains inferred type information about specific instance of 'listentry' template. This is passed to
 // infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
 message Type {
-    
+
 }
 ```
 
@@ -304,7 +304,7 @@ Auto-generated Go code used by adapter implementation
 service HandleQuotaService {
     // HandleQuota is called by Mixer at request-time to deliver 'quota' instances to the backend.
     rpc HandleQuota(HandleQuotaRequest) returns (istio.mixer.adapter.model.v1beta1.QuotaResult);
-    
+
 }
 
 // Request message for HandleQuota method.
@@ -334,19 +334,19 @@ message InstanceMsg {
 
     // Name of the instance as specified in configuration.
     string name = 72295727;
-    
+
     // The unique identity of the particular quota to manipulate.
     map<string, istio.policy.v1beta1.Value> dimensions = 1;
-    
+
 }
 
 // Contains inferred type information about specific instance of 'quota' template. This is passed to
 // infrastructure backends during configuration-time through [InfrastructureBackend.CreateSession][TODO: Link to this fragment].
 message Type {
-    
+
     // The unique identity of the particular quota to manipulate.
     map<string, istio.policy.v1beta1.ValueType> dimensions = 1;
-    
+
 }
 ```
 
@@ -359,7 +359,7 @@ achieve clear separation of concerns between configuration-time and request-time
 
 ## Adapter implementation choices:
 
-gRPC adapters can be either session based or no-session based. 
+gRPC adapters can be either session based or no-session based.
 
 * _session based model_: **NOTE**: Not implemented yet. Mixer passes the adapter specific configuration to the gRPC adapter only once and establishes a session using a session identifier. All future communications between Mixer and the adapter uses the session identifier which refers to the previously passed in configuration data. Session based adapters must also implement the [`InfrastructureBackend`](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/infrastructure_backend.proto) service, along with template specific `Handle` service. Mixer creates and closes a session with the adapter using the InfrastructureBackend rpcs. Mixer calls the `Validate` function, followed by `CreateSession`. The `session_id`
 returned from `CreateSession` is used to make subsequent request-time Handle calls and the eventual `CloseSession` function. Mixer assumes that, given the `session_id`, the backend can retrieve the necessary context to serve the Handle calls that contains the request-time payload (template-specific InstanceMsg protobuf).
@@ -402,7 +402,7 @@ metadata:
   name: prometheus
   namespace: istio-system
 spec:
-  description: 
+  description:
   session_based: false
   templates:
   - metric
@@ -410,7 +410,7 @@ spec:
 ```
 Once this resource is ingested into Mixer, operators can write [`handler`](https://github.com/istio/api/blob/master/policy/v1beta1/cfg.proto#L246) configurations that references the adapter based on the name specified by the `-n` flag.
 
-**Notice:**: 
+**Notice:**:
 * The template name `metric` is referencing to a template resource which must also be ingested into Mixer's configuration store. [metric template resource](https://github.com/istio/istio/blob/master/mixer/template/metric/template.yaml) is always available for a default Mixer deployment. However, in case the template is custom or the custom Mixer build does not have the necessary template resource, operator will have to explicitly add it. It is a good practice for adapters to provide the template resources they depend on along side their adapter resource. Here is how a template resource yaml is created
 
 ```golang
