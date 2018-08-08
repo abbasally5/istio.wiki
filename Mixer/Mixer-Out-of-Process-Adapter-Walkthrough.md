@@ -1,4 +1,4 @@
-**WARNING: This feature is under active development.**
+**This feature is available as alpha for Istio 1.0**
 
 This document walks through step-by-step instructions to implement, test and plug a simple gRPC adapter (adapter that runs outside Mixer process as a separate service). 
 
