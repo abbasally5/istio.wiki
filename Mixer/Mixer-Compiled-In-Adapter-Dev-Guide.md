@@ -882,6 +882,6 @@ Using the above templates, the Mixer team has implemented a set of adapters that
 binary. They are located at [istio/mixer/adapter](https://github.com/istio/istio/tree/master/mixer/adapter). They are good
 examples for reference when implementing new adapters.
 
-# Walkthrough of adapter implementation (30 minutes)
+# Implementation walkthrough
 
-Please refer to [Adapter Development Walkthrough](./Mixer-Adapter-Walkthrough)
+Please refer to [Compiled-In Adapter Walkthrough](./Mixer-Compiled-In-Adapter-Walkthrough)

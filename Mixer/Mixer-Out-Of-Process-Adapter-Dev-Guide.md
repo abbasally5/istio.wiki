@@ -443,8 +443,6 @@ Mixer ships with a set of built-in templates that are ready to use by adapters:
 
 * [reportnothing](https://github.com/istio/istio/tree/master/mixer/template/reportnothing)
 
-TODO: Add links to gRPC adapters that the Mixer team would build as examples for the developers.
+# Implementation walkthrough
 
-# Walkthrough of adapter implementation (30 minutes)
-
-Please refer to [gRPC Adapter Walkthrough](./gRPC-Adapter-Walkthrough)
+Please refer to [Out-Of-Process Adapter Walkthrough](./Mixer-Out-Of-Process-Adapter-Walkthrough)
