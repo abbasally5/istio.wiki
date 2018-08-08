@@ -12,7 +12,7 @@ also walks through the step-by-step instructions for creating a simple adapter.
 * [Testing](#testing)
 * [Do's and dont's](#dos-and-donts)
 * [Built-in templates](#built-in-templates)
-* [Walkthrough](#walkthrough-of-adapter-implementation-30-minutes)
+* [Implementation walkthrough](#implementation-walkthrough)
 
 # Background
 

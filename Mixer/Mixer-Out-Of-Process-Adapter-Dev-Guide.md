@@ -11,7 +11,7 @@ also walks through the step-by-step instructions for creating a simple gRPC adap
 * [Plug adapter into Mixer](#plug-adapter-into-mixer)
 * [Testing](#testing)
 * [Built-in templates](#built-in-templates)
-* [Walkthrough](#walkthrough-of-adapter-implementation-30-minutes)
+* [Implementation walkthrough](#implementation-walkthrough)
 
 # Background
 
