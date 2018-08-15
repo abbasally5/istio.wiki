@@ -28,6 +28,10 @@ a few minutes to update this page.
   - [Adding dependencies](#adding-dependencies)
   - [About testing](#about-testing)
 - [Working with CircleCI](#working-with-circleci)
+- [Writing shell scripts](#writing-shell-scripts)
+  - [ShellCheck](#shellcheck)
+  - [Dealing with spaces and arrays](#dealing-with-spaces-and-arrays)
+  - [Style Guide](#style-guide)
 - [Writing reference docs](#writing-reference-docs)
   - [About proto documentation](#about-proto-documentation)
 - [Git workflow](#git-workflow)
@@ -413,6 +417,71 @@ the full suite of tests that we run for every PR.
 Please refer to the
 [wiki](https://github.com/istio/istio/wiki/Working-with-CircleCI) for a
 detailed guide on using CircleCI with Istio.
+
+## Writing shell scripts
+
+Follow [Google's shell style guide](https://google.github.io/styleguide/shell.xml) and all [ShellCheck](https://www.shellcheck.net) rules documented on [the wiki](https://github.com/koalaman/shellcheck/wiki).
+
+### ShellCheck
+
+[ShellCheck](https://www.shellcheck.net) is a static analysis tool for shell scripts.
+
+CircleCI is configured to [run the tool against all shell scripts](https://github.com/istio/istio/blob/master/tools/run_shellcheck.sh) in the istio/istio repository.
+
+Locally, you can run via docker:
+
+```bash
+docker run -tv "$PWD:/mnt" koalaman/shellcheck-alpine:v0.5.0 /mnt/tools/run_shellcheck.sh
+```
+
+Or [install](https://github.com/koalaman/shellcheck#installing) ShellCheck (__v0.5.0__) and run it against all shell scripts:
+
+```bash
+tools/run_shellcheck.sh
+```
+
+#### Dealing with spaces and arrays
+
+Many ShellCheck advice is intuitive but fixing violations concerned with implicit space splitting is a common difficulty.
+
+ShellCheck restricts you from expanding any string variable that could _possibly_ have a space in it. For example:
+
+```bash
+NAME="Johnny Bravo"
+ARGS="-o ./file -q"
+./main $ARGS $NAME
+       ^---^ SC2086: Double quote to prevent globbing and word splitting.
+             ^---^ SC2086: Double quote to prevent globbing and word splitting.```
+```
+
+Above, `NAME` is intended to be a single argument while `ARGS` is intended to be multiple arguments. However, the third line expands into `./main -o ./file -q Johnny Bravo`; the `NAME` argument became multiple arguments. 
+
+The proper action is to add double quotes to `NAME` to make it a single argument and represent `ARGS` with an array:
+
+```bash
+NAME="Johnny Bravo"
+ARGS=(
+  -o
+  ./file
+  -q
+)
+./main "${ARGS[@]}" "$NAME"
+```
+
+Now the line properly expands to `./main -o ./file -q "Johnny Bravo"`.
+
+The invocation has the advantage that `NAME` is a single argument. The code has the advantage that `ARGS` is obviously used as a collection. ShellCheck ensures that you do not forget about the error-prone and sometimes misleading implicit space splitting.
+
+For more details and guidance:
+
+- [SC2124](https://github.com/koalaman/shellcheck/wiki/SC2124)
+- [SC2046](https://github.com/koalaman/shellcheck/wiki/SC2046)
+- [SC2206](https://github.com/koalaman/shellcheck/wiki/SC2206)
+- [SC2086](https://github.com/koalaman/shellcheck/wiki/SC2086)
+
+### Style Guide
+
+Many scripts do not currently adhere to [Google's shell style guide](https://google.github.io/styleguide/shell.xml) but future changes should do their best to follow it.
 
 ## Writing reference docs
 
