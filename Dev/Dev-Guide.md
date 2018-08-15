@@ -472,7 +472,7 @@ Now the line properly expands to `./main -o ./file -q "Johnny Bravo"`.
 
 The invocation has the advantage that `NAME` is a single argument. The code has the advantage that `ARGS` is obviously used as a collection. ShellCheck ensures that you do not forget about the error-prone and sometimes misleading implicit space splitting.
 
-For more details and guidance:
+For more details and guidance, see ShellCheck's own advice and rationale:
 
 - [SC2124](https://github.com/koalaman/shellcheck/wiki/SC2124)
 - [SC2046](https://github.com/koalaman/shellcheck/wiki/SC2046)
