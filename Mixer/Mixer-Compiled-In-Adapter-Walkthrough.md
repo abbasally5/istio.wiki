@@ -1,3 +1,5 @@
+From Istio 1.0 (July 2018) please prefer to implement an [Out of Process / grpc adapter](https://github.com/istio/istio/wiki/Mixer-Out-of-Process-Adapter-Walkthrough)
+
 This document walks through step-by-step instructions to implement, test and plug a simple adapter into Mixer. For
 complete details on the adapter life cycle, please refer to the [Compiled-In Adapter Developer's Guide](https://github.com/istio/istio/wiki/Compiled-In-Adapter-Dev-Guide).
 
