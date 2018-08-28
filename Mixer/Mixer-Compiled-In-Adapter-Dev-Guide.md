@@ -1,4 +1,4 @@
-This document is for developers looking to build an [adapter](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters)
+This document is for developers looking to build an [adapter](https://istio.io/docs/concepts/policies-and-telemetry/#adapters)
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
 as logging, monitoring, quotas, ACL checking, and more. This guide explains the adapter model and adapter lifecycle, and
 also walks through the step-by-step instructions for creating a simple adapter.
@@ -16,11 +16,11 @@ also walks through the step-by-step instructions for creating a simple adapter.
 
 # Background
 
-[Mixer](https://istio.io/docs/concepts/policy-and-control/mixer.html) provides Istio's generic intermediation layer
+[Mixer](https://istio.io/docs/concepts/policies-and-telemetry/) provides Istio's generic intermediation layer
 between application code and infrastructure backends such as quota systems, access control systems, logging, and so
-on. It is an [attribute](https://istio.io/docs/concepts/policy-and-control/attributes.html) processing engine that uses
-operator-supplied [configuration](https://istio.io/docs/concepts/policy-and-control/mixer-config.html) to map request
-attributes from the proxy into calls to these backend systems via a pluggable set of [adapters](https://istio.io/docs/concepts/policy-and-control/mixer.html#adapters).
+on. It is an [attribute](https://istio.io/docs/concepts/policies-and-telemetry/#attributes) processing engine that uses
+operator-supplied [configuration](https://istio.io/docs/concepts/policies-and-telemetry/#configuration-model) to map request
+attributes from the proxy into calls to these backend systems via a pluggable set of [adapters](https://istio.io/docs/concepts/policies-and-telemetry/#adapters).
 Adapters enable Mixer to expose a single consistent API, independent of the infrastructure backends in use. The exact
 set of adapters used at runtime is determined through operator configuration and can easily be extended to target new
 or custom infrastructure backends.
@@ -49,9 +49,9 @@ The roles of the template author, adapter author, and the operator can be summar
   dispatched by Mixer at runtime.
 
 * The operator defines what data should be collected
-  ([instances](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#instances)), where it can be sent
-  ([handlers](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#handlers)), and when to send it
-  ([rules](https://istio.io/docs/concepts/policy-and-control/mixer-config.html#rules)).
+  ([instances](https://istio.io/docs/concepts/policies-and-telemetry/#instances)), where it can be sent
+  ([handlers](https://istio.io/docs/concepts/policies-and-telemetry/#handlers)), and when to send it
+  ([rules](https://istio.io/docs/concepts/policies-and-telemetry/#rules)).
 
 ![operator, adapter and template devs](https://cdn.rawgit.com/wiki/istio/istio/images/operator%20template%20adapter%20dev.svg)
 
