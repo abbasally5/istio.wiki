@@ -446,7 +446,7 @@ func main() {
 
 	s, err := mygrpcadapter.NewMyGrpcAdapter(addr)
 	if err != nil {
-		fmt.Printf("unable to start sever: %v", err)
+		fmt.Printf("unable to start server: %v", err)
 		os.Exit(-1)
 	}
 
