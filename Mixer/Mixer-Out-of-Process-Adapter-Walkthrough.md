@@ -12,6 +12,8 @@ This adapter:
 
 **It should take approximately 30 minutes to finish this task**
 
+**You may look at [Prometheus Out of process adapter](https://github.com/istio/istio/tree/master/mixer/test/prometheus) for a working example**
+
 * [Before you start](#before-you-start)
 * [Step 1: Write basic adapter skeleton code](#step-1-write-basic-adapter-skeleton-code)
 * [Step 2: Write adapter configuration](#step-2-write-adapter-configuration)
