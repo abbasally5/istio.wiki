@@ -41,5 +41,15 @@ If you are unable to follow option A and run the script, manually gather the fol
 * All Istio configuration artifacts.
   * `kubectl get $(kubectl get crd  --no-headers | awk '{printf "%s,",$1}END{printf "attributemanifests.config.istio.io\n"}') --all-namespaces`
 
- ## TODO Turning on debug on Istio components
+## Turn on debugging on Istio components
+
+### Turn on debug on Mixer
+Debug can be turned on my using Ctrl-z on Mixer on port 9876
+ * Port forward to Ctrl-z
+` kubectl --namespace istio-system port-forward istio-policy-66f9d57f54-kvrl9 9876`
+Open browser to `http://localhost:9876/scopez/`
+
+
+ ## TODO Turning on debug on remaining Istio components
+
 
