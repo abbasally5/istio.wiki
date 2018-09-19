@@ -25,9 +25,15 @@ This adapter:
 
 # Before you start
 
-Download a local copy of the Mixer repo
+You'll need Docker, Kubernetes, and Go installed to follow this walkthrough. If you need details see the [Dev Guide](https://github.com/istio/istio/wiki/Dev-Guide).
+
+Start Docker with Kubernetes enabled on local machine
+
+Download a local copy of the Mixer repo:
 
 ```bash
+mkdir -p $GOPATH/src/istio.io/ && \
+cd $GOPATH/src/istio.io/  && \
 git clone https://github.com/istio/istio
 ```
 
@@ -528,7 +534,11 @@ cp $MIXER_REPO/testdata/config/metrictemplate.yaml $MIXER_REPO/adapter/mygrpcada
 ```
 
 Now let's start the gRPC adapter. On a new terminal run
+
 ```bash
+export ISTIO=$GOPATH/src/istio.io
+export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
+cd $MIXER_REPO/adapter/mygrpcadapter
 go run cmd/main.go
 ``` 
 
@@ -537,6 +547,8 @@ Note the listening address printed on the console. Copy the content within the q
 
 On a new terminal export the listener address in a ADDRESS variable.
 ```bash
+export ISTIO=$GOPATH/src/istio.io
+export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
 export ADDRESS=[::]:38355
 ```
 
