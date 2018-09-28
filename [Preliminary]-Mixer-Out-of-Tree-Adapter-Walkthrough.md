@@ -8,7 +8,7 @@ This document walks through step-by-step instructions to implement, test and plu
 
 1. [Build an Out-of-Process adapter](#build-an-out-of-process-adapter)
 2. [Configure the Out-of-Tree project](#configure-the-out-of-tree-project)
-3. [Build and Test the Out-of-Tree Adapter](#build-and-test-the-out-of-tree-adapter)
+3. [Build the Out-of-Tree Adapter](#build-the-out-of-tree-adapter)
 4. [Plug the Out-of-Tree Adapter](#plug-the-out-of-tree-adapter)
 5. [Test the Out-of-Tree Adapter](#test-the-out-of-tree-adapter)
 6. [Cleanup](#cleanup)
@@ -36,6 +36,17 @@ cp -R $ISTIO/istio/ vendor/istio.io/
 rm -rf vendor/istio.io/istio/vendor/
 ```
 
+We also purge any copies of the `mygrpcadapter` within the vendored `istio.io/istio` package. We also update the old package paths in the `myootadapter/mygrpcadapter` code.
+
+```bash
+cd $GOPATH/src/github.com/username/myootadapter
+rm -rf vendor/istio.io/istio/mixer/adapter/mygrpcadapter/
+
+// Replace istio.io/istio/mixer/adapter/... imports with github.com/username/myootadapter/...
+sed -i -e "s/istio.io\/istio\/mixer\/adapter/github.com\/username\/myootadapter/g" mygrpcadapter/mygrpcadapter.go
+sed -i -e "s/istio.io\/istio\/mixer\/adapter/github.com\/username\/myootadapter/g" mygrpcadapter/cmd/main.go
+```
+
 The directory structure of the project is shown below.
 
 ```
@@ -48,14 +59,14 @@ The directory structure of the project is shown below.
         └─ ...
 ```
 
-## Build and Test the Out-of-Tree Adapter
+## Build the Out-of-Tree Adapter
 
-We can now build this adapter and test it.
+We can now build this adapter and run tests.
 
 ```bash
 cd $GOPATH/src/github.com/username/myootadapter
-go build -v ./...
-go test mygrpcadapter/*.go
+go build ./...
+go test ./...
 ```
 
 ## Plug the Out-of-Tree Adapter
