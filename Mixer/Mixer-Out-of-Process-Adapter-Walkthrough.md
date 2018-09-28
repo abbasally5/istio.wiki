@@ -612,11 +612,10 @@ pushd $ISTIO/istio && make mixc
 $GOPATH/out/linux_amd64/release/mixc report -s destination.service="svc.cluster.local" -i request.size=1235
 ```
 
-Inspect the out.text file that your adapter would have printed. If you have followed the above steps, then the out.txt
-should be in your directory `$MIXER_REPO/adapter/mygrpcadapter/`
+Inspect the `out.txt` file that your adapter would have printed. If you have followed the above steps, then the `out.txt` should be in your `$MIXER_REPO/adapter/mygrpcadapter/` directory.
 
 ```bash
-tail $MIXER_REPO/adapter/mygrpcadapter//out.txt
+tail $MIXER_REPO/adapter/mygrpcadapter/out.txt
 ```
 
 You should see something like:
@@ -631,19 +630,18 @@ HandleMetric invoked with:
   }
 </pre>
 
-You can even try passing other attributes to mixer server and inspect your out.txt file to see how the data passed to
-the adapter changes. For example
+You can even try passing other attributes to mixer server and inspect your out.txt file to see how the data passed to the adapter changes. For example,
 
 ```bash
 pushd $ISTIO/istio && make mixc && mixc report -s destination.service="svc.cluster.local" -i request.size=9999999999
 ```
 
 **If you have reached this far, congratulate yourself !!**. You have successfully created a Mixer adapter. You can
-close (cltr + c) on your terminals that were running mixer server and gRPC adapter to shut them down.
+close (ctrl + c) on your terminals that were running mixer server and gRPC adapter to shut them down.
 
 # Step 6: Write test and validate your adapter.
 
-The above steps 5 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same thing by writing a simple test that uses the Mixer's 'pkg/adapter/test' package to start a inproc Mixer and make calls to it via mixer client.
+The above steps 5 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same thing by writing a simple test that uses the Mixer's 'pkg/adapter/test' package to start an in-proc Mixer and make calls to it via mixer client.
 
 Add a test file for your adapter code
 
