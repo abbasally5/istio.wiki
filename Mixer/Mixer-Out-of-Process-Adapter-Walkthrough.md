@@ -60,7 +60,7 @@ Create the `mygrpcadapter` directory and navigate to it.
 cd $MIXER_REPO/adapter && mkdir mygrpcadapter && cd mygrpcadapter
 ```
 
-Create the file named mygrpcadapter.go with the following content
+Create the file named `mygrpcadapter.go` with the following content
 
 _It defines the adapter as a gRPC service that implements the service interface for metric template. This code so far does not add any functionality for printing details in a file. It is done in later steps._
 
@@ -545,7 +545,7 @@ go run cmd/main.go
 Note the listening address printed on the console. Copy the content within the quota. For below output the listener address is `[::]:38355`
 ```listening on "[::]:38355"```
 
-On a new terminal export the listener address in a ADDRESS variable.
+On a new terminal export the listener address in an ADDRESS variable.
 ```bash
 export ISTIO=$GOPATH/src/istio.io
 export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
@@ -596,15 +596,21 @@ TracingOptions: tracing.Options{ZipkinURL:"", JaegerURL:"", LogTraceSpans:false}
 Now let's call 'report' using mixer client. This step should cause the mixer server to call your sample adapter with
 instance objects constructed using the operator configuration.
 
-Start a new terminal window and make sure $ISTIO is set to $GOPATH/src/istio.io. Example ``export ISTIO=$GOPATH/src/istio.io`` eg. ~/go/src/istio.io.
-Also, MIXER_REPO variable to the path where the mixer repository is on the local machine. Example ``export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer``
-
-In the new window call the following
-
+On a new terminal, set the `$ISTIO` and `$MIXER_REPO` variables.
 ```bash
-pushd $ISTIO/istio && make mixc && mixc report -s destination.service="svc.cluster.local" -i request.size=1235
+export ISTIO=$GOPATH/src/istio.io
+export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
 ```
 
+Then run the following.
+
+```bash
+pushd $ISTIO/istio && make mixc
+// locate mixc binary, should be $GOPATH/out/linux_amd64/release/mixc on linux os and 
+// $GOPATH/out/darwin_amd64/release/mixc on mac os. 
+// Choose command below according to your os:
+$GOPATH/out/linux_amd64/release/mixc report -s destination.service="svc.cluster.local" -i request.size=1235
+```
 
 Inspect the out.text file that your adapter would have printed. If you have followed the above steps, then the out.txt
 should be in your directory `$MIXER_REPO/adapter/mygrpcadapter/`
