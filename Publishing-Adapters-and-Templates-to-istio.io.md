@@ -12,7 +12,7 @@ If you've written a great new Mixer adapter and you'd like to make it available 
     |--------------------|-----|-----------
     |title               | Yes | The short name of your component.
     |description         | Yes | A one sentence description of your component.
-    |location            | Yes | The URL within istio.io where your component's documentation should go. This should be `https://istio.io/docs/reference/config/policy-and-telemetry/adapters/*adapter name*/index.html` for adapters and `https://istio/docs/reference/config/policy-and-telemetry/templates/*template name*/index.html` for templates.
+    |location            | Yes | The URL within istio.io where your component's documentation should go. This should be `https://istio.io/docs/reference/config/policy-and-telemetry/*adapter name*.html` for adapters and `https://istio/docs/reference/config/policy-and-telemetry/templates/*template name*.html` for templates.
     |provider            | No  | The name of your company, or your name if you're an individual contributor.
     |contact_email       | No  | A contact email address for customers trying to get in touch with you.
     |support_link        | No  | A URL to a support website for the component.
