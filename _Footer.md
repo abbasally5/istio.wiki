@@ -1,3 +1,2 @@
 
-***
-Visit [Istio.io](https://istio.io/) for usage documentation.
+Visit [istio.io](https://istio.io/) to learn how to use Istio.
