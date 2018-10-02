@@ -21,7 +21,7 @@ If you've written a great new Mixer adapter and you'd like to make it available 
     |source_link         | No  | A link to the source code for your component.
     |istio_versions      | No  | A comma-separated list of Istio versions that you have tested your component with. Enclose this list in double-quotes.
     |supported_templates | No  | For adapters, a comma-separated list of templates the adapter supports.
-    |logo_link           | No  | A link to a logo to display on the documentation page (this is not yet supported, but coming soon)
+    |logo_link           | No  | A link to a logo to display on the documentation page.
 
 3. **Build your component**. Building your component should result in a `.pb.html` file which holds the documentation for your component. You need to commit that `.pb.html` file to a public Git repo so that the Istio documentation machinery can find it. 
 
