@@ -17,36 +17,39 @@ and is performed during regular working hours for your time zone.
 * Join the github on-call team at https://github.com/orgs/istio/teams/oncall.
 
 ## Responsibilities
-* At the begining of your on-call make sure https://goo.gl/9wjRdg is updated with current snapshot numbers (of issues, PRs, etc...)
-* Check the schedule sheet to make sure the next on call is defined.
-* Build cop: monitor the builds, the presubmit automated tests, the postsubmit automated tests:
-  * Familiarize yourself with the current [open issues affecting automated tests](https://github.com/istio/istio/issues?q=is%3Aopen+is%3Aissue+label%3Akind%2Ftest-failure).
-  * Monitor the [dashboard](http://k8s-testgrid.appspot.com/istio#Summary) and [daily build status](https://prow.istio.io/?author=istio-release-robot)
-  * If there are new failures, open issues and label them with kind/test-failure, with the appropriate area label, with "prow" or "circleci" label,
-  and assign them either directly to an engineer or to the area lead.
-  The issue must contain a link to the failed test log.
-  Add a comment in GitHub cc-ing the assignees and explaining this must be fixed or reverted with highest priority. Nag people when needed.
-  * Help PRs be merged: merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
+
+**First Day**
+* Check the schedule sheet to make sure the next on call is defined. If not defined, create new on-call entries:
+  * Copy-paste entries from a previous rotation loop. Ensure names in the rotation are unique.
+  * Add a comment to the spreadsheet, and cc everyone on the rotation loop (i.e. write ```+<user>@<email>```) so that they can be notified of the schedule.
+
+**Every Day**
+* Check repo health:
+  * Familiarize yourself with the current open issues affecting automated tests: https://github.com/istio/istio/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22kind%2Ftest+failure%22+.
+  * Monitor the dashboard and triage failures: http://k8s-testgrid.appspot.com/istio#Summary.
+    * If there are new failures, open issues and label them with kind/test-failure, with the appropriate area label, with "prow" or "circleci" label, and assign them either directly to an engineer or to the area lead. The issue must contain a link to the failed test log. Add a comment in GitHub cc-ing the assignees and explaining this must be fixed or reverted with highest priority. Nag people when needed.
+    * **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
+      * Race test: http://k8s-testgrid.appspot.com/istio-presubmits#circleci-racetest
+      * Code coverage
+  * Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
+  * Help PRs be merged
     * View the [Submit-Queue](http://35.197.104.17:8080/#/queue) to see what current pull-request is queued for merging and [Submit Queue Info](http://35.197.104.17:8080/#/info) for details on prioritizing test-failure fixes
-* Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
-* Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
+    * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
+* Monitor communications:
+  * Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
+  * Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
 * Help with creating the release when needed.
-* Use this on-call time to learn something new about Istio. Work with the subject matter experts and contribute to the troubleshooting guides on [istio.io](https://istio.io/help/troubleshooting.html).
-* On Friday, notify the next on-call.
-* On Tuesday, at the end of your on-call
-  * Update "blue" columns in https://goo.gl/9wjRdg - the deltas will be calculated for you (bold columns) and send an email summary
-  * Handoff to next on-call and send a summary to istio-oncall and istio-dev. Include the stats below, that can be obtained by querying [GitHub with dates ranges:](https://help.github.com/articles/searching-issues-and-pull-requests/)
+* Use this on-call time to improve and learn.
+  * Work with the subject matter experts and contribute to the troubleshooting guides on [istio.io](https://istio.io/help/troubleshooting.html).
+  * If you find something lacking in the on-call process, create a PR to update this document, send it to the [leads of the Test & Release working group](https://github.com/istio/community/blob/master/WORKING-GROUPS.md#test-and-release).
 
-```bash
-#Issues affecting automated tests:
-0 baseline / 21 incoming / 4 fixed / 17 open
+**On Friday**
+ * Notify the next on-call. Give them a heads-up.
 
-#Issues total
-488 baseline / 526 current
+**On Tuesday (your last day as on-call)**
+  * Handoff to next on-call and send a summary to istio-oncall and istio-dev. Include brief summary of on-going issues. Make the next on-call's life easier.
+  * Update the slack on-call channel topic with the user id of the next on-call.
 
-#PRs with review approved / in flight:
-53 baseline / 22 current
-```
 
 ## Instructions for temporarily disabling required tests in GitHub
 
