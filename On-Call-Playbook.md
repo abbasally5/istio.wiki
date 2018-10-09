@@ -26,32 +26,32 @@ and is performed during regular working hours for your time zone.
 ### Every Day
 
 #### Check Repo Health
-  * Familiarize yourself with the current open issues affecting automated tests: https://github.com/istio/istio/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22kind%2Ftest+failure%22+.
-  * Monitor the dashboard and triage failures: http://k8s-testgrid.appspot.com/istio#Summary.
-    * If there are new failures, open issues and label them with kind/test-failure, with the appropriate area label, with "prow" or "circleci" label, and assign them either directly to an engineer or to the area lead. The issue must contain a link to the failed test log. Add a comment in GitHub cc-ing the assignees and explaining this must be fixed or reverted with highest priority. Nag people when needed.
-    * **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
-      * Race test: http://k8s-testgrid.appspot.com/istio-presubmits#circleci-racetest
-      * Code coverage
-  * Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
-  * Help PRs be merged
-    * View the [Submit-Queue](http://35.197.104.17:8080/#/queue) to see what current pull-request is queued for merging and [Submit Queue Info](http://35.197.104.17:8080/#/info) for details on prioritizing test-failure fixes
-    * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
+* Familiarize yourself with the current open issues affecting automated tests: https://github.com/istio/istio/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22kind%2Ftest+failure%22+.
+* Monitor the dashboard and triage failures: http://k8s-testgrid.appspot.com/istio#Summary.
+  * If there are new failures, open issues and label them with kind/test-failure, with the appropriate area label, with "prow" or "circleci" label, and assign them either directly to an engineer or to the area lead. The issue must contain a link to the failed test log. Add a comment in GitHub cc-ing the assignees and explaining this must be fixed or reverted with highest priority. Nag people when needed.
+  * **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
+    * Race test: http://k8s-testgrid.appspot.com/istio-presubmits#circleci-racetest
+    * Code coverage
+* Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
+* Help PRs be merged
+  * View the [Submit-Queue](http://35.197.104.17:8080/#/queue) to see what current pull-request is queued for merging and [Submit Queue Info](http://35.197.104.17:8080/#/info) for details on prioritizing test-failure fixes
+  * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
 
 #### Monitor Communications
-  * Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
-  * Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
+* Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
+* Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
 
 #### Improve Istio and Learn
-  * Work with the subject matter experts and contribute to the troubleshooting guides on [istio.io](https://istio.io/help/troubleshooting.html).
-  * If you find something lacking in the on-call process, create a PR to update this document, send it to the [leads of the Test & Release working group](https://github.com/istio/community/blob/master/WORKING-GROUPS.md#test-and-release).
+* Work with the subject matter experts and contribute to the troubleshooting guides on [istio.io](https://istio.io/help/troubleshooting.html).
+* If you find something lacking in the on-call process, create a PR to update this document, send it to the [leads of the Test & Release working group](https://github.com/istio/community/blob/master/WORKING-GROUPS.md#test-and-release).
 
 
 ### On Friday
- * Notify the next on-call. Give them a heads-up.
+* Notify the next on-call. Give them a heads-up.
 
 ### On Tuesday (your last day as on-call)
-  * Handoff to next on-call and send a summary to istio-oncall and istio-dev. Include brief summary of on-going issues. Make the next on-call's life easier.
-  * Update the slack on-call channel topic with the user id of the next on-call.
+* Handoff to next on-call and send a summary to istio-oncall and istio-dev. Include brief summary of on-going issues. Make the next on-call's life easier.
+* Update the slack on-call channel topic with the user id of the next on-call.
 
 
 ## Instructions for temporarily disabling required tests in GitHub
