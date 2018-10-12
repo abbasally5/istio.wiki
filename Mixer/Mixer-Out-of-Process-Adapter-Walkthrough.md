@@ -530,7 +530,7 @@ mkdir testdata
 cp sample_operator_cfg.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
 cp config/mygrpcadapter.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
 cp $MIXER_REPO/testdata/config/attributes.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp $MIXER_REPO/testdata/config/metrictemplate.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
+cp $MIXER_REPO/template/metric/template.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
 ```
 
 Now let's start the gRPC adapter. On a new terminal run
