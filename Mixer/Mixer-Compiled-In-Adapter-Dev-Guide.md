@@ -1,3 +1,5 @@
+_Note: please follow the [out-of-process adapter developer guide](https://github.com/istio/istio/wiki/Mixer-Out-Of-Process-Adapter-Dev-Guide) instead, since Mixer team is strongly suggesting out-of-process adapter architecture_
+
 This document is for developers looking to build an [adapter](https://istio.io/docs/concepts/policies-and-telemetry/#adapters)
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
 as logging, monitoring, quotas, ACL checking, and more. This guide explains the adapter model and adapter lifecycle, and
