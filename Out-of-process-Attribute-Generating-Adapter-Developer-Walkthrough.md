@@ -2,7 +2,13 @@ _This guide should take less than 30 minutes to follow._
 
 Istio 1.1 introduces support for out-of-process attribute generating adapters (occasionally abbreviated as APAs). Attribute generating adapters implement templates of `ATTRIBUTE_GENERATOR` variety. Their purpose is to produce additional attributes as a pre-processing step prior to execution of `Check()` and `Report()` calls. In this guide, we implement a simple `mapper` attribute generating adapter, that supplies an extra attribute value using a pre-defined mapping. 
 
-* [Before you start](#before-you-start)
+* [Before you start](#step-0-before-you-start)
+* [Define a template](#step-1-define-a-template)
+* [Implement the adapter](#step-2-implement-the-adapter)
+* [Configure the adapter](#step-3-configure-the-adapter)
+* [Connect Mixer to the adapter](#step-4-connect-mixer-to-the-adapter)
+* [Try the new adapter!](#step-5-try-the-new-adapter)
+* [What's next?](#step-6-whats-next)
 
 # Step 0: Before you start
 
