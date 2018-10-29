@@ -118,10 +118,10 @@ Note that this command should produce a file called `mixer/adapter/mapper/config
 
 # Step 4: Connect Mixer to the adapter
 
-Now that we have all the pieces, we are ready to connect our new adapter to Mixer. Let's start Mixer locally using a Kubernetes cluster for configuration:
+Now that we have all the pieces, we are ready to connect our new adapter to Mixer. Let's start Mixer locally using a Kubernetes cluster for configuration with debug logging:
 
 ```bash
-go run mixer/cmd/mixs/main.go server --configStoreURL=k8s://$HOME/.kube/config
+go run mixer/cmd/mixs/main.go server --configStoreURL=k8s://$HOME/.kube/config --log_output_level="api:debug"
 ```
 
 In another terminal window, start the adapter:
@@ -166,7 +166,7 @@ spec:
   params:
     key: destination.namespace
   attribute_bindings:
-    source.namespace: output.value
+    source.namespace: output.value | "unknown"
 EOF
 ```
 
@@ -189,211 +189,49 @@ EOF
 
 # Step 5: Try the new adapter!
 
-
-
-
-
-
-
-
-
-
-
-
-
-Now let's call 'report' using mixer client. This step should cause the mixer server to call your sample adapter with
-instance objects constructed using the operator configuration.
-
-On a new terminal, set the `$ISTIO` and `$MIXER_REPO` variables.
-```bash
-export ISTIO=$GOPATH/src/istio.io
-export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
-```
-
-Then run the following.
+We can use `mixc` command line tool to test Mixer with the new adapter. Run the following command to test `myadapter`:
 
 ```bash
-pushd $ISTIO/istio && make mixc
-// locate mixc binary, should be $GOPATH/out/linux_amd64/release/mixc on linux os and 
-// $GOPATH/out/darwin_amd64/release/mixc on mac os. 
-// Choose command below according to your os:
-$GOPATH/out/linux_amd64/release/mixc report -s destination.service="svc.cluster.local" -i request.size=1235
+go run mixer/cmd/mixc/main.go report -s destination.namespace="hello"
 ```
 
-Inspect the `out.txt` file that your adapter would have printed. If you have followed the above steps, then the `out.txt` should be in your `$MIXER_REPO/adapter/mygrpcadapter/` directory.
+Take a look at `mixc` debug log. You should see the following attribute bag created during pre-processing:
+```
+debug   api     Dispatching Preprocess
+debug   api     Dispatching to main adapters after running preprocessors
+debug   api     Attribute Bag: 
+destination.namespace         : hello
+---
+source.namespace              : world
+
+```
+
+Congratulations! We successfully implemented a new attribute generating adapter that automatically binds `source.namespace` attribute. 
+
+Let us try different input attribute values:
 
 ```bash
-tail $MIXER_REPO/adapter/mygrpcadapter/out.txt
+go run mixer/cmd/mixc/main.go report -s destination.namespace="hell"
 ```
 
-You should see something like:
-
-<pre>
-HandleMetric invoked with:
-  Adapter config: &Params{FilePath:out.txt,}
-  Instances: 'i1metric.instance.istio-system':
-  {
-		Value = 1235
-		Dimensions = map[response_code:200]
-  }
-</pre>
-
-You can even try passing other attributes to mixer server and inspect your out.txt file to see how the data passed to the adapter changes. For example,
-
-```bash
-pushd $ISTIO/istio && make mixc && mixc report -s destination.service="svc.cluster.local" -i request.size=9999999999
+The output of `mixs` should be:
+```
+Attribute Bag:
+destination.namespace         : hell
+---
+source.namespace              : unknown
 ```
 
-**If you have reached this far, congratulate yourself !!**. You have successfully created a Mixer adapter. You can
-close (ctrl + c) on your terminals that were running mixer server and gRPC adapter to shut them down.
-
-
-
-
-
-
-
-
-
-# Step 6: Write test and validate your adapter.
-
-The above steps 5 (start mixer server and validate ..) were mainly to test your adapter code. You can achieve the same thing by writing a simple test that uses the Mixer's 'pkg/adapter/test' package to start an in-proc Mixer and make calls to it via mixer client.
-
-Add a test file for your adapter code
-
-```bash
-touch $MIXER_REPO/adapter/mygrpcadapter/mygrpcadapter_integration_test.go
+Now let us try to set `source.namespace` value in the input:
+```
+go run mixer/cmd/mixc/main.go report -s destination.namespace="hello",source.namespace="hello"
 ```
 
-Add the following content to that file
-
-```golang
-package mygrpcadapter
-
-import (
-  "fmt"
-  "io/ioutil"
-  "testing"
-
-  adapter_integration "istio.io/istio/mixer/pkg/adapter/test"
-  "os"
-  "strings"
-)
-
-func TestReport(t *testing.T) {
-  adptCrBytes, err := ioutil.ReadFile("config/mygrpcadapter.yaml")
-  if err != nil {
-     t.Fatalf("could not read file: %v", err)
-  }
-
-  operatorCfgBytes, err := ioutil.ReadFile("sample_operator_cfg.yaml")
-  if err != nil {
-     t.Fatalf("could not read file: %v", err)
-  }
-  operatorCfg := string(operatorCfgBytes)
-  shutdown := make(chan error, 1)
-
-  var outFile *os.File
-  outFile, err = os.OpenFile("out.txt", os.O_RDONLY|os.O_CREATE, 0666)
-  if err != nil {
-     t.Fatal(err)
-  }
-  defer func() {
-     if removeErr := os.Remove(outFile.Name()); removeErr != nil {
-        t.Logf("Could not remove temporary file %s: %v", outFile.Name(), removeErr)
-     }
-  }()
-
-  adapter_integration.RunTest(
-     t,
-     nil,
-     adapter_integration.Scenario{
-        Setup: func() (ctx interface{}, err error) {
-           pServer, err := NewMyGrpcAdapter("")
-           if err != nil {
-              return nil, err
-           }
-           go func() {
-              pServer.Run(shutdown)
-              _ = <-shutdown
-           }()
-           return pServer, nil
-        },
-        Teardown: func(ctx interface{}) {
-           s := ctx.(Server)
-           s.Close()
-        },
-        ParallelCalls: []adapter_integration.Call{
-           {
-              CallKind: adapter_integration.REPORT,
-              Attrs:    map[string]interface{}{"request.size": 555},
-           },
-        },
-        GetState: func(ctx interface{}) (interface{}, error) {
-           // validate if the content of "out.txt" is as expected
-           bytes, err := ioutil.ReadFile("out.txt")
-           if err != nil {
-              return nil, err
-           }
-           s := string(bytes)
-           wantStr := `HandleMetric invoked with:
-       Adapter config: &Params{FilePath:out.txt,}
-       Instances: 'i1metric.instance.istio-system':
-       {
-           Value = 555
-           Dimensions = map[response_code:200]
-       }
-`
-           if normalize(s) != normalize(wantStr) {
-              return nil, fmt.Errorf("got adapters state as : '%s'; want '%s'", s, wantStr)
-           }
-           return nil, nil
-        },
-        GetConfig: func(ctx interface{}) ([]string, error) {
-           s := ctx.(Server)
-           return []string{
-              // CRs for built-in templates (metric is what we need for this test)
-              // are automatically added by the integration test framework.
-              string(adptCrBytes),
-              strings.Replace(operatorCfg, "{ADDRESS}", s.Addr(), 1),
-           }, nil
-        },
-        Want: `
-     {
-      "AdapterState": null,
-      "Returns": [
-       {
-        "Check": {
-         "Status": {},
-         "ValidDuration": 0,
-         "ValidUseCount": 0
-        },
-        "Quota": null,
-        "Error": null
-       }
-      ]
-     }`,
-     },
-  )
-}
-
-func normalize(s string) string {
-  s = strings.TrimSpace(s)
-  s = strings.Replace(s, "\t", "", -1)
-  s = strings.Replace(s, "\n", "", -1)
-  s = strings.Replace(s, " ", "", -1)
-  return s
-}
+The output of `mixs` should be:
+```
+Attribute Bag: 
+destination.namespace         : hello
+source.namespace              : hello
 ```
 
-Now run the test
-
-```bash
-cd $MIXER_REPO/adapter/mygrpcadapter && go build ./... && go test *.go
-```
-
-The test starts a inproc mixer, provides it with all the configuration to route metrics to the `mygrpcadapter` and invoke it via mixer client.
-
-# Step 7: Cleanup
-
-Delete the `adapter/mygrpcadapter` directory
+This points to the fact that attribute-generating adapter do not override existing values if they are already set. 
