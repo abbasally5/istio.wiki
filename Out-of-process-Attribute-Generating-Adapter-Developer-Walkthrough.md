@@ -118,260 +118,47 @@ Note that this command should produce a file called `mixer/adapter/mapper/config
 
 # Step 4: Connect Mixer to the adapter
 
-Now that we have all the pieces, we are ready to connect our new adapter to Mixer.
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Step 3: Link adapter config with adapter code and add business logic
-
-Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configuration
-(defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration. Func `HandleMetric` contains the new changes.
-
-```golang
-// Copyright 2018 Istio Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// nolint:lll
-// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
-// names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
-
-package mygrpcadapter
-
-import (
-	"context"
-	"fmt"
-	"net"
-
-	"google.golang.org/grpc"
-
-	"bytes"
-	"istio.io/api/mixer/adapter/model/v1beta1"
-	policy "istio.io/api/policy/v1beta1"
-	"istio.io/istio/mixer/adapter/mygrpcadapter/config"
-	"istio.io/istio/mixer/template/metric"
-	"istio.io/istio/pkg/log"
-	"os"
-)
-
-type (
-	// Server is basic server interface
-	Server interface {
-		Addr() string
-		Close() error
-		Run(shutdown chan error)
-	}
-
-	// MyGrpcAdapter supports metric template.
-	MyGrpcAdapter struct {
-		listener net.Listener
-		server   *grpc.Server
-	}
-)
-
-var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
-
-// HandleMetric records metric entries
-func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
-
-	log.Infof("received request %v\n", *r)
-	var b bytes.Buffer
-	cfg := &config.Params{}
-
-	if r.AdapterConfig != nil {
-		if err := cfg.Unmarshal(r.AdapterConfig.Value); err != nil {
-			log.Errorf("error unmarshalling adapter config: %v", err)
-			return nil, err
-		}
-	}
-
-	b.WriteString(fmt.Sprintf("HandleMetric invoked with:\n  Adapter config: %s\n  Instances: %s\n",
-		cfg.String(), instances(r.Instances)))
-
-	if cfg.FilePath == "" {
-		fmt.Println(b.String())
-	} else {
-		_, err := os.OpenFile("out.txt", os.O_RDONLY|os.O_CREATE, 0666)
-		if err != nil {
-			log.Errorf("error creating file: %v", err)
-		}
-		f, err := os.OpenFile(cfg.FilePath, os.O_APPEND|os.O_WRONLY, 0600)
-		if err != nil {
-			log.Errorf("error opening file for append: %v", err)
-		}
-
-		defer f.Close()
-
-		log.Infof("writing instances to file %s", f.Name())
-		if _, err = f.Write(b.Bytes()); err != nil {
-			log.Errorf("error writing to file: %v", err)
-		}
-	}
-
-	log.Infof("success!!")
-	return &v1beta1.ReportResult{}, nil
-}
-
-func decodeDimensions(in map[string]*policy.Value) map[string]interface{} {
-	out := make(map[string]interface{}, len(in))
-	for k, v := range in {
-		out[k] = decodeValue(v.GetValue())
-	}
-	return out
-}
-
-func decodeValue(in interface{}) interface{} {
-	switch t := in.(type) {
-	case *policy.Value_StringValue:
-		return t.StringValue
-	case *policy.Value_Int64Value:
-		return t.Int64Value
-	case *policy.Value_DoubleValue:
-		return t.DoubleValue
-	default:
-		return fmt.Sprintf("%v", in)
-	}
-}
-
-func instances(in []*metric.InstanceMsg) string {
-	var b bytes.Buffer
-	for _, inst := range in {
-		b.WriteString(fmt.Sprintf("'%s':\n"+
-			"  {\n"+
-			"		Value = %v\n"+
-			"		Dimensions = %v\n"+
-			"  }", inst.Name, decodeValue(inst.Value.GetValue()), decodeDimensions(inst.Dimensions)))
-	}
-	return b.String()
-}
-
-// Addr returns the listening address of the server
-func (s *MyGrpcAdapter) Addr() string {
-	return s.listener.Addr().String()
-}
-
-// Run starts the server run
-func (s *MyGrpcAdapter) Run(shutdown chan error) {
-	shutdown <- s.server.Serve(s.listener)
-}
-
-// Close gracefully shuts down the server; used for testing
-func (s *MyGrpcAdapter) Close() error {
-	if s.server != nil {
-		s.server.GracefulStop()
-	}
-
-	if s.listener != nil {
-		_ = s.listener.Close()
-	}
-
-	return nil
-}
-
-// NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
-func NewMyGrpcAdapter(addr string) (Server, error) {
-	if addr == "" {
-		addr = "0"
-	}
-	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
-	if err != nil {
-		return nil, fmt.Errorf("unable to listen on socket: %v", err)
-	}
-	s := &MyGrpcAdapter{
-		listener: listener,
-	}
-	fmt.Printf("listening on \"%v\"\n", s.Addr())
-	s.server = grpc.NewServer()
-	metric.RegisterHandleMetricServiceServer(s.server, s)
-	return s, nil
-}
-```
-
-Just to ensure everything is good, let's build the code
+Now that we have all the pieces, we are ready to connect our new adapter to Mixer. Let's start Mixer locally using a Kubernetes cluster for configuration:
 
 ```bash
-go build ./...
+go run mixer/cmd/mixs/main.go server --configStoreURL=k8s://$HOME/.kube/config
 ```
 
-Let's also write the `main` function that can start the gRPC service.
-Create a file `cmd/main.go` with the following content
-
-```golang
-// Copyright 2018 Istio Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package main
-
-import (
-	"fmt"
-	"os"
-
-	mygrpcadapter "istio.io/istio/mixer/adapter/mygrpcadapter"
-)
-
-func main() {
-	addr := ""
-	if len(os.Args) > 1 {
-		addr = os.Args[1]
-	}
-
-	s, err := mygrpcadapter.NewMyGrpcAdapter(addr)
-	if err != nil {
-		fmt.Printf("unable to start server: %v", err)
-		os.Exit(-1)
-	}
-
-	shutdown := make(chan error, 1)
-	go func() {
-		s.Run(shutdown)
-	}()
-	_ = <-shutdown
-}
-
+In another terminal window, start the adapter:
+```bash
+go run mixer/adapter/mapper/main/main.go
 ```
 
-This concludes the implementation part of the adapter code. Next steps show how to plug an adapter into a build of Mixer and to verify your code's behavior.
+Now that we have both Mixer and the adapter running, load the new template, the adapter definitions, and the handler:
+```bash
+kubectl create namespace istio-system
+kubectl apply -f mixer/adapter/mapper/template.yaml
+kubectl apply -f mixer/adapter/mapper/config/myadapter.yaml
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
+kind: handler
+metadata:
+  name: h1
+  namespace: istio-system
+spec:
+  adapter: myadapter
+  connection:
+    address: ":9070"
+  params: {}
+EOF
+```
 
-# Step 4: Write sample operator config
-
-To see if your adapter works, we will need a sample operator configuration. So, let's write a simple operator configuration that we will give to Mixer for it to dispatch data to your sample adapter. We will need instance, handler and rule configuration to be passed to the Mixers configuration server. 
-
-Create a sample operator config file with name `sample_operator_cfg.yaml` inside the `$MIXER_REPO/adapter/mygrpcadapter` directory with the following content:
 
 
-Add the following content to the file `$MIXER_REPO/adapter/mygrpcadapter/sample_operator_cfg.yaml`
+
+
+
+
+
+
+
+
+
 
 ```yaml
 # handler for adapter mygrpcadapter
@@ -416,77 +203,11 @@ spec:
 ---
 ```
 
-# Step 5: Start Mixer and validate the adapter.
 
-First let's copy the configs associated with mygrpcadapter into a separate directory from where Mixer can read it along with other important sample resources like attribute vocabulary.
 
-```bash
-mkdir testdata
-cp sample_operator_cfg.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp config/mygrpcadapter.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp $MIXER_REPO/testdata/config/attributes.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-cp $MIXER_REPO/template/metric/template.yaml $MIXER_REPO/adapter/mygrpcadapter/testdata
-```
 
-Now let's start the gRPC adapter. On a new terminal run
 
-```bash
-export ISTIO=$GOPATH/src/istio.io
-export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
-cd $MIXER_REPO/adapter/mygrpcadapter
-go run cmd/main.go
-``` 
 
-Note the listening address printed on the console. Copy the content within the quota. For below output the listener address is `[::]:38355`
-```listening on "[::]:38355"```
-
-On a new terminal export the listener address in an ADDRESS variable.
-```bash
-export ISTIO=$GOPATH/src/istio.io
-export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
-export ADDRESS=[::]:38355
-```
-
-Change the handler's connection parameters to point to the adapter address $ADDRESS.
-Replace the {ADDRESS} string in testdata/sample_operator_cfg.yaml with value of $ADDRESS
-```bash
-sed -i -e "s/{ADDRESS}/${ADDRESS}/g" $MIXER_REPO/adapter/mygrpcadapter/testdata/sample_operator_cfg.yaml
-```
-
-Start the mixer pointing it to the testdata operator configuration
-
-```bash
-pushd $ISTIO/istio && make mixs
-// locate mixs binary, should be $GOPATH/out/linux_amd64/release/mixs on linux os and 
-// $GOPATH/out/darwin_amd64/release/mixs on mac os. 
-// Choose command below according to your os:
-$GOPATH/out/linux_amd64/release/mixs server --configStoreURL=fs://$(pwd)/mixer/adapter/mygrpcadapter/testdata
-```
-
-The terminal will have the following output and will be blocked waiting to serve requests. There might be errors related to other unrelated configurations; we can ignore them for now.
-
-```
-..
-..
-Mixer started with
-MaxMessageSize: 1048576
-MaxConcurrentStreams: 1024
-APIWorkerPoolSize: 1024
-AdapterWorkerPoolSize: 1024
-ExpressionEvalCacheSize: 1024
-APIPort: 9091
-MonitoringPort: 9093
-SingleThreaded: false
-ConfigStore2URL: fs:///usr/local/google/home/guptasu/go/src/istio.io/istio/mixer/adapter/mygrpcadapter/sampleoperatorconfig
-ConfigDefaultNamespace: istio-system
-ConfigIdentityAttribute: destination.service
-ConfigIdentityAttributeDomain: svc.cluster.local
-LoggingOptions: log.Options{OutputPaths:[]string{"stdout"}, ErrorOutputPaths:[]string{"stderr"}, RotateOutputPath:"", RotationMaxSize:104857600, RotationMaxAge:30, RotationMaxBackups:1000, JSONEncoding:false, IncludeCallerSourceLocation:false, stackTraceLevel:"none", outputLevel:"info"}
-TracingOptions: tracing.Options{ZipkinURL:"", JaegerURL:"", LogTraceSpans:false}
-
-2018-01-06T01:43:12.305995Z	info	template Kind: kubernetesenv, &InstanceParam{SourceUid:,SourceIp:,DestinationUid:,DestinationIp:,OriginUid:,OriginIp:,AttributeBindings:map[string]string{},}
-...
-```
 
 Now let's call 'report' using mixer client. This step should cause the mixer server to call your sample adapter with
 instance objects constructed using the operator configuration.
@@ -533,6 +254,14 @@ pushd $ISTIO/istio && make mixc && mixc report -s destination.service="svc.clust
 
 **If you have reached this far, congratulate yourself !!**. You have successfully created a Mixer adapter. You can
 close (ctrl + c) on your terminals that were running mixer server and gRPC adapter to shut them down.
+
+
+
+
+
+
+
+
 
 # Step 6: Write test and validate your adapter.
 
