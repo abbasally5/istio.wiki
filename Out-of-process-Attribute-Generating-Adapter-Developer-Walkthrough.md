@@ -148,60 +148,52 @@ spec:
 EOF
 ```
 
+To activate the handler, we need to supply an input instance and the output mapping. First, let us load the attribute declarations:
+```bash
+kubectl apply -f mixer/testdata/config/attributes.yaml
+```
 
-
-
-
-
-
-
-
-
-
-
-
-```yaml
-# handler for adapter mygrpcadapter
-apiVersion: "config.istio.io/v1alpha2"
-kind: handler
-metadata:
- name: h1
- namespace: istio-system
-spec:
- adapter: mygrpcadapter
- connection:
-   address: "{ADDRESS}" #replaces at runtime by the test
- params:
-   file_path: "out.txt"
----
-
-# instance for template metric
-apiVersion: "config.istio.io/v1alpha2"
+Then define the following input instance:
+```bash
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
 kind: instance
 metadata:
- name: i1metric
- namespace: istio-system
+  name: i1
+  namespace: istio-system
 spec:
- template: metric
- params:
-   value: request.size | 0
-   dimensions:
-     response_code: "200"
----
+  template: mapper
+  params:
+    key: destination.namespace
+  attribute_bindings:
+    source.namespace: output.value
+EOF
+```
 
-# rule to dispatch to handler h1
-apiVersion: "config.istio.io/v1alpha2"
+This instance sets the `key` field in the `mapper` template to the value of `destination.namespace`. After `myadapter` executes on this instance, it applies the output as the value for `source.namespace` attribute.
+
+Finally, let us add an unconditional rule to define an action application for `myadapter`:
+```bash
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
 kind: rule
 metadata:
- name: r1
- namespace: istio-system
+  name: r1
+  namespace: istio-system
 spec:
- actions:
- - handler: h1.istio-system
-   instances:
-   - i1metric
----
+  actions:
+  - handler: h1.istio-system
+    instances: ["i1"]
+EOF
 ```
+
+# Step 5: Try the new adapter!
+
+
+
+
+
+
 
 
 
