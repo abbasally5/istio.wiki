@@ -104,11 +104,11 @@ Individual templates are processed in order to produce five Go artifacts:
 * *InstanceMsg* struct: This defines the data that is passed to the adapters at request time. Mixer
 constructs objects of the `Instance` type, based on the request attributes and operator configuration.
 
-* *Output* struct (Only for ATTRIBUTE_GENERATOR templates: **NOTE**: Not implemented for gRPC adapters): This defines the data that is returned by the adapters during
+* *OutputMsg* struct (Only for ATTRIBUTE_GENERATOR templates): This defines the data that is returned by the adapters during
 the attribute generation phase (before other check, report, quota handling adapters are invoked). Based on operator
-configuration, Mixer constructs new attributes using the `Output` object.
+configuration, Mixer constructs new attributes using the `OutputMsg` object.
 
-* *Handler* service: This defines the gRPC service rpcs that Mixer uses to dispatch created `InstanceMsg` objects to the adapters at
+* *Handler* service: This defines the gRPC service RPC interface that Mixer uses to dispatch created `InstanceMsg` objects to the adapters at
 request time. Adapters must implement Handler services for all templates they support.
 
 * *Type* struct: If the datatype of a field in the `InstanceMsg` is dynamic ([`istio.policy.v1beta1.Value`](https://github.com/istio/api/blob/master/policy/v1beta1/type.proto)), the datatype of the value it will
