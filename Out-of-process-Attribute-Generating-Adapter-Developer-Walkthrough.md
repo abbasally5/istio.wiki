@@ -18,7 +18,7 @@ cd istio
 go build ./...
 ```
 
-Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobuf/releases](https://github.com/google/protobuf/releases) and add it to your PATH
+Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobuf/releases](https://github.com/google/protobuf/releases) and make it available as an executable from `$PATH`.
 
 # Step 1: Define a template
 
@@ -51,7 +51,7 @@ Note we generally recommend using pre-defined templates. Istio comes with a `kub
 
 # Step 2: Implement the adapter
 
-Save the following file as `mixer/adapter/mapper/mapper.go`:
+Let us write a simple mapper adapter that uses a fixed lookup table. Save the following file as `mixer/adapter/mapper/mapper.go`:
 
 ```golang
 package mapper
