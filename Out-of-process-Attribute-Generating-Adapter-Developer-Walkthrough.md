@@ -58,17 +58,55 @@ package mapper
 
 import context "golang.org/x/net/context"
 
-var _ HandleMapperServiceServer = myAdapter{}
+type MyAdapter struct{}
 
-type myAdapter struct{}
-
-func (myAdapter) HandleMapper(_ context.Context, req *HandleMapperRequest) (*OutputMsg, error) {
+func (MyAdapter) HandleMapper(_ context.Context, req *HandleMapperRequest) (*OutputMsg, error) {
         lookup := map[string]string{
                 "hello": "world",
         }
         return &OutputMsg{Value: lookup[req.Instance.Key]}, nil
 }
 ```
+
+We also need a main function to run the adapter as a standalone process. Save the following file as `mixer/adapter/mapper/main/main.go`:
+
+```golang
+package main
+
+import (
+        "net"
+
+        "google.golang.org/grpc"
+        "istio.io/istio/mixer/adapter/mapper"
+)
+
+func main() {
+        listener, err := net.Listen("tcp", ":9070")
+        if err != nil {
+                panic(err)
+        }
+        server := grpc.NewServer()
+        mapper.RegisterHandleMapperServiceServer(server, mapper.MyAdapter{})
+        server.Serve(listener)
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ```golang
 // Copyright 2018 Istio Authors
