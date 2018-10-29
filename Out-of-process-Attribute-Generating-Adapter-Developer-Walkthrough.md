@@ -91,195 +91,46 @@ func main() {
 }
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-```golang
-// Copyright 2018 Istio Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package mygrpcadapter
-
-import (
-	"context"
-	"fmt"
-	"net"
-
-	"google.golang.org/grpc"
-
-	"istio.io/api/mixer/adapter/model/v1beta1"
-	"istio.io/istio/mixer/template/metric"
-)
-
-type (
-	// Server is basic server interface
-	Server interface {
-		Addr() string
-		Close() error
-		Run(shutdown chan error)
-	}
-
-	// MyGrpcAdapter supports metric template.
-	MyGrpcAdapter struct {
-		listener net.Listener
-		server   *grpc.Server
-	}
-)
-
-var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
-
-// HandleMetric records metric entries
-func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
-	return nil, nil
-}
-
-// Addr returns the listening address of the server
-func (s *MyGrpcAdapter) Addr() string {
-	return s.listener.Addr().String()
-}
-
-// Run starts the server run
-func (s *MyGrpcAdapter) Run(shutdown chan error) {
-	shutdown <- s.server.Serve(s.listener)
-}
-
-// Close gracefully shuts down the server; used for testing
-func (s *MyGrpcAdapter) Close() error {
-	if s.server != nil {
-		s.server.GracefulStop()
-	}
-
-	if s.listener != nil {
-		_ = s.listener.Close()
-	}
-
-	return nil
-}
-
-// NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
-func NewMyGrpcAdapter(addr string) (Server, error) {
-	if addr == "" {
-		addr = "0"
-	}
-	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
-	if err != nil {
-		return nil, fmt.Errorf("unable to listen on socket: %v", err)
-	}
-	s := &MyGrpcAdapter{
-		listener: listener,
-	}
-	fmt.Printf("listening on \"%v\"\n", s.Addr())
-	s.server = grpc.NewServer()
-	metric.RegisterHandleMetricServiceServer(s.server, s)
-	return s, nil
-}
-```
-
-Just to ensure everything is good, let's build the code
-
+Try running this adapter:
 ```bash
-go build ./...
+go run mixer/adapter/mapper/main/main.go
 ```
 
-Now we have the basic skeleton of an adapter with empty implementation for interfaces for the 'metric' templates. Later steps adds the core code for this adapter.
+If all goes well, the adapter should be waiting to accept requests! If binding to a port fails, feel free to adjust the port number (from 9070).
 
-# Step 2: Write adapter configuration
+# Step 3: Configure the adapter
 
-Since this adapter just prints the data it receives from Mixer into a file, the adapter configuration will take the path of that file as a configuration field.
-
-Create the config proto file under the 'config' dir
-
-```bash
-mkdir config
-```
-
-Create a new config.proto file inside the config directory with the following content:
+For Mixer to accept the adapter, we also need to provide a configuration schema for the mapper adapter. We will use the following empty schema:
 
 ```proto
 syntax = "proto3";
-
-// config for mygrpcadapter
-package adapter.mygrpcadapter.config;
-
-import "gogoproto/gogo.proto";
-
-option go_package="config";
-
-// config for mygrpcadapter
-message Params {
-    // Path of the file to save the information about runtime requests.
-    string file_path = 1;
-}
+package config;
+message Params{}
 ```
 
-Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the [adapter's info](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/info.proto#L23) (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
-<pre><code>
-<b>
-// nolint:lll
-// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, 
-// supported template names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
-</b>
-package mygrpcadapter
-
-..
-..
-</code></pre>
-
-Just to ensure everything is good, let's generate the file and build the code
+Save this snippet as file `mixer/adapter/mapper/config/config.proto` and run the following command to generate the adapter configuration:
 
 ```bash
-go generate ./...
-go build ./...
+bin/mixer_codegen.sh -a mixer/adapter/mapper/config/config.proto -x "-s=false -n myadapter -t mapper"
 ```
-If nothing happens on go generate, make sure protoc is installed and is in path.
 
-Let's look at the generate files.
-`config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
+Note that this command should produce a file called `mixer/adapter/mapper/config/myadapter.yaml`. The command above requests that this adapter is called `myadapter`, it implements `mapper` template, and it is not session-based.
 
-```yaml
-# this config is created through command
-# mixgen adapter -c $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config/config.proto_descriptor -o $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config -s=false -n mygrpcadapter -t metric
-apiVersion: "config.istio.io/v1alpha2"
-kind: adapter
-metadata:
-  name: mygrpcadapter
-  namespace: istio-system
-spec:
-  description:
-  session_based: false
-  templates:
-  - metric
-  Config: .......
-```
-`Config.pb.go` is the generated go file for the configuration proto
-Adapter. `mysampleadapter.config.pb.html` is the generated documentation for the adapter.
-`Config.proto_descriptor` is an intermediate file not directly used by the adapter code.
+# Step 4: Connect Mixer to the adapter
+
+Now that we have all the pieces, we are ready to connect our new adapter to Mixer.
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Step 3: Link adapter config with adapter code and add business logic
 
