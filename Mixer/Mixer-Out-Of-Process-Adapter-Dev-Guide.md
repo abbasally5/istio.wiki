@@ -372,8 +372,8 @@ High level flow between Mixer and adapters.
 
 ![flow: mixer and no-session gRPC adapter interaction](https://cdn.rawgit.com/wiki/istio/istio/images/gRPC%20adpater%20no-session%20flow.svg)
 
-Mixer dispatches the `instanceMsg` objects to the adapter based on the routing rules configured by the operator.
-Mixer does this by invoking the Handle* rpc on the `Handle*Service` gRPC service.
+Mixer dispatches `InstanceMsg` objects to the adapter based on the rules configured by the operator.
+Mixer does this by invoking the Handle RPC on the adapter gRPC service.
 
 
 # Plug adapter into Mixer
