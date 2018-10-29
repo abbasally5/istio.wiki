@@ -189,7 +189,7 @@ EOF
 
 # Step 5: Try the new adapter!
 
-We can use `mixc` command line tool to test Mixer with the new adapter. Run the following command to test `myadapter`:
+We can use `mixc` command line tool to validate the new adapter. Run the following command to test `myadapter`:
 
 ```bash
 go run mixer/cmd/mixc/main.go report -s destination.namespace="hello"
@@ -235,3 +235,12 @@ source.namespace              : hello
 ```
 
 This points to the fact that attribute-generating adapter do not override existing values if they are already set. 
+
+# Step 6: What's next?
+
+You can follow the rest of [the adapter development guide](https://github.com/istio/istio/wiki/Mixer-Out-Of-Process-Adapter-Dev-Guide) to set up an integration test, or to package and distribute your custom adapter.
+
+To clean up, delete the directory `istio/mixer/adapter/mapper`, and remove the kubernetes resources:
+```bash
+kubectl delete rule/r1 handler/h1 instance/i1 adapter/myadapter template/mapper -n istio-system
+``` 
