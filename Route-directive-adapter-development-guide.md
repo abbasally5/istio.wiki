@@ -1,0 +1,219 @@
+> **Warning: Mixer route directives are released as an alpha feature in istio 1.1 and may change in the future**
+
+_This guide should take less than 30 minutes to follow._
+
+Route directives enable Mixer adapters to modify traffic metadata using operation templates on the request and response headers. In this guide, we develop a simple functional out-of-process check adapter that produces extra output in addition to the check result. This adapter matches a key in the request headers against an external table of users and keys, and outputs the username on successful authorization checks.
+
+You should be familiar with the core Istio concepts such as handlers, rules, and gateways, before attempting this guide. You should also have a development environment available, with an access to a docker registry.
+
+# Step 0: Deploy ingress sample
+
+In this guide, we are going to use `httpbin` sample application. Follow [the ingress task](https://istio.io/docs/tasks/traffic-management/ingress/) to install Istio into `istio-system` namespace, and deploy `httpbin` application into the default namespace.
+
+Make sure you have `/headers` exposed in the virtual service routes. You should have the following networking configuration applied:
+```yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: httpbin
+spec:
+  gateways:
+  - httpbin-gateway
+  hosts:
+  - httpbin.example.com
+  http:
+  - match:
+    - uri:
+        prefix: /status
+    - uri:
+        prefix: /delay
+    - uri:
+        prefix: /headers
+    route:
+    - destination:
+        host: httpbin
+        port:
+          number: 8000
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: httpbin-gateway
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - hosts:
+    - httpbin.example.com
+    port:
+      name: http
+      number: 80
+      protocol: HTTP
+```
+
+You can validate that the installation is successful with the following command:
+```sh
+curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
+```
+where `${INGRESS}` is the address of the `ingressgateway` service (see the ingress traffic management task). The command should return both the request headers as seen by `httpbin` application in the cluster, as well as the response headers as seen by `curl` client.
+
+You also need a development environment set-up with Go and Kubernetes per [developer Guide](https://github.com/istio/istio/wiki/Dev-Guide).
+
+Download and build a local copy of Istio:
+
+```sh
+mkdir -p $GOPATH/src/istio.io/
+cd $GOPATH/src/istio.io/ 
+git clone https://github.com/istio/istio
+cd istio
+go build ./...
+```
+
+Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobuf/releases](https://github.com/google/protobuf/releases) and make it available as an executable from `$PATH`.
+
+# Step 1: Define a template
+
+First, let us define a new template that takes an instance with a request key and a request path, and produces an instance with the user name. Save the following template proto definition as a file `userkey/template.proto` under Istio root directory:
+
+```proto
+syntax = "proto3";
+package userkey;
+import "mixer/adapter/model/v1beta1/extensions.proto";
+option (istio.mixer.adapter.model.v1beta1.template_variety) = TEMPLATE_VARIETY_CHECK_WITH_OUTPUT;
+message Template {
+  string key = 1;
+  string path = 2;
+}
+message OutputTemplate {
+  string user = 1;
+}
+```
+
+Run the following command under Istio root to generate the code stubs for the new template:
+```sh
+bin/mixer_codegen.sh -t userkey/template.proto
+```
+
+# Step 2: Implement the adapter
+
+To implement an adapter for the new template, we first need to define its configuration. Create file `userkey/config/config.proto` with the following content:
+```proto
+syntax = "proto3";
+import "google/protobuf/duration.proto";
+import "gogoproto/gogo.proto";
+package config;
+message Params {
+  google.protobuf.Duration valid_duration = 1 [(gogoproto.nullable)=false, (gogoproto.stdduration) = true];
+}
+```
+
+This adapter config consists of a single parameter that defines the validity duration of the successful check results.
+
+Run the following command to generate the adapter definition:
+```sh
+bin/mixer_codegen.sh -a userkey/config/config.proto -x "-s=false -n userkey -t userkey"
+```
+This command produces a session-less adapter called `userkey` that implements the template `userkey`. 
+
+We are now ready to implement the adapter. Save the following implementation as `userkey/userkey.go`:
+```go
+package userkey
+
+import (
+        "github.com/gogo/googleapis/google/rpc"
+        "golang.org/x/net/context"
+
+        "istio.io/api/mixer/adapter/model/v1beta1"
+        "istio.io/istio/userkey/config"
+)
+
+type Userkey struct{}
+
+var externalTable = map[string]string{"foobar": "jason"}
+
+func (Userkey) HandleUserkey(_ context.Context, req *HandleUserkeyRequest) (*HandleUserkeyResponse, error) {
+        config := &config.Params{}
+        if err := config.Unmarshal(req.AdapterConfig.Value); err != nil {
+                return nil, err
+        }
+
+        user, ok := externalTable[req.Instance.Key]
+        if ok {
+                return &HandleUserkeyResponse{
+                        Result: &v1beta1.CheckResult{ValidDuration: config.ValidDuration},
+                        Output: &OutputMsg{User: user},
+                }, nil
+        }
+
+        return &HandleUserkeyResponse{
+                Result: &v1beta1.CheckResult{
+                        Status: rpc.Status{Code: int32(rpc.PERMISSION_DENIED)},
+                },
+        }, nil
+}
+```
+
+The code above takes a key from the input instance and queries a table of users. If a match is found, it returns a successful check result together with the username from the table using the configured validity duration. Otherwise, it returns a permission denied error code.
+
+We also need to define a main file for the adapter. Save the following main function as `userkey/main/main.go`:
+```go
+package main
+
+import (
+        "net"
+
+        "google.golang.org/grpc"
+        "istio.io/istio/userkey"
+)
+
+func main() {
+        listener, err := net.Listen("tcp", ":9070")
+        if err != nil {
+                panic(err)
+        }
+        server := grpc.NewServer()
+        userkey.RegisterHandleUserkeyServiceServer(server, userkey.Userkey{})
+        server.Serve(listener)
+}
+```
+
+Check that the adapter runs successfully locally first:
+```sh
+go run userkey/main/main.go
+```
+
+If all is good, you should see no errors and a local adapter server listening on port 9070.
+
+# Step 3: Deploy the template and the adapter
+
+We are now ready to deploy our new adapter to the remote istio installation. First, we need to package it as a docker container.
+
+1. Run the following command to generate a Linux static binary:
+```sh
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -a -o userkey/userkey ./userkey/main/main.go
+```
+
+2. Create a docker image:
+```sh
+cat <<EOF > userkey/Dockerfile
+FROM scratch
+ADD userkey /userkey
+EXPOSE 9070
+ENTRYPOINT ["/userkey"]
+EOF
+
+# Step 4: Connect Mixer to the adapter
+
+# Step 5: Try request header operations
+
+# Step 6: Try response header operations
+
+# Step 7: What's next?
+
+To clean up, delete the directory istio/user, and remove the configuration resources:
+
+```sh
+kubectl delete rule/r1 handler/h1 instance/i1 adapter/userkey template/userkey -n istio-system
+```
+
+
