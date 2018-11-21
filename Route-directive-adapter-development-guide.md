@@ -370,7 +370,7 @@ Congratulations, you have successfully completed the first part of the guide, by
 
 # Step 6: Try response header operations
 
-We can also add operations on the response from the back-end application applied at the gateway. Using `kubectl`, change the rule to the following:
+We can also apply header operations on the response from the back-end application. Using `kubectl`, change the rule to the following snippet:
 ```yaml
 apiVersion: config.istio.io/v1alpha2
 kind: rule
@@ -398,19 +398,18 @@ spec:
 curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
 ```
 
-You should see the same response as before, since the adapter issues an error code:
+Observe no changes to the behavior. Requests are denied, and no operations are applied:
 ```
 PERMISSION_DENIED:h1.handler.istio-system
 ```
 
-* Try sending a request _with the header_:
+* Try sending a request _with the header `key` set to `foobar`_:
 
-Now make the same request but with the header supplied:
 ```sh
 curl -H Host:httpbin.example.com -H key:foobar -v http://${INGRESS}/headers
 ```
 
-You should see the following response:
+You should receive the following response:
 ```
 > GET /headers HTTP/1.1
 > Host:httpbin.example.com
@@ -440,7 +439,7 @@ You should see the following response:
 }
 ```
 
-Note the response header `user` received by `curl`. The back-end application headers are received as-is, the same as without the operation defined.
+Note that the response header `user` is now received by `curl` client and no changes are made to the headers as received by the back-end application. The response header operations are applied at the gateway, after the back-end application processed the request.
 
 # Step 7: What's next?
 
