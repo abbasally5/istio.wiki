@@ -224,6 +224,14 @@ _Note: you can use the image `gcr.io/istio-testing/userkey` in place of `DOCKER_
 
 The last command creates a new pod running the adapter in `istio-system` namespace and a service definition for it exposing the adapter interface on port 9070.
 
+4. Deploy template and adapter definitions to Mixer.
+
+Run the following commands to publish template and adapter configurations:
+```sh
+kubectl apply -f userkey/template.yaml
+kubectl apply -f userkey/config/userkey.yaml
+```
+
 # Step 4: Connect Mixer to the adapter
 
 1. Let us instantiate the adapter by adding a handler to Mixer:
