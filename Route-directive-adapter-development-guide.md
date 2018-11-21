@@ -265,7 +265,7 @@ spec:
 EOF
 ```
 
-To make sure everything is working correctly, let us try to access the application through the gateway. First, make a request without the key header:
+To make sure everything is working correctly, let us access the application through the gateway. First, make a request without the key header:
 ```sh
 curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
 ```
@@ -367,7 +367,77 @@ Note the absence of the header `key` and addition of the header `User` with the 
 
 # Step 6: Try response header operations
 
+We can also add operations on the response from the back-end application applied at the gateway. Using `kubectl`, change the rule to the following:
+```yaml
+apiVersion: config.istio.io/v1alpha2
+kind: rule
+metadata:
+  name: r1
+  namespace: istio-system
+spec:
+  # restrict the rule to the ingress gateway proxy workload only
+  match: context.reporter.kind == "outbound" && source.labels["istio"] == "ingressgateway"
+  actions:
+  - handler: h1.istio-system
+    instances: ["i1"]
+    # assign a name to the action
+    name: a1
+  responseHeaderOperations:
+  # set a response header
+  - name: user
+    values:
+    - a1.output.user
+```
 
+* Try sending a request without the key header:
+
+```sh
+curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
+```
+
+You should see the same response as before, since the adapter issues an error code:
+```
+PERMISSION_DENIED:h1.handler.istio-system
+```
+
+* Try sending a request _with the header_:
+
+Now make the same request but with the header supplied:
+```sh
+curl -H Host:httpbin.example.com -H key:foobar -v http://${INGRESS}/headers
+```
+
+You should see the following response:
+```
+> GET /headers HTTP/1.1
+> Host:httpbin.example.com
+> User-Agent: curl/7.58.0
+> Accept: */*
+> key:foobar
+>
+< HTTP/1.1 200 OK
+< server: istio-envoy
+< date: Wed, 21 Nov 2018 00:38:33 GMT
+< content-type: application/json
+< content-length: 339
+< access-control-allow-origin: *
+< access-control-allow-credentials: true
+< x-envoy-upstream-service-time: 8
+< user: jason
+<
+{
+  "headers": {
+    "Accept": "*/*",
+    "Content-Length": "0",
+    "Host": "httpbin.example.com",
+    "Key": "foobar",
+    "User-Agent": "curl/7.58.0",
+    ...
+  }
+}
+```
+
+Note the response header `user` received by `curl`. The back-end application headers are received as-is, the same as without the operation defined.
 
 # Step 7: What's next?
 
