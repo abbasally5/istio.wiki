@@ -6,6 +6,9 @@ Route directives enable Mixer adapters to modify traffic metadata using operatio
 
 You should be familiar with the core Istio concepts such as handlers, rules, and gateways, before attempting this guide. You should also have a development environment available, with an access to a docker registry.
 
+* [Deploy ingress sample](#step-0-deploy-ingress-sample)
+
+
 # Step 0: Deploy ingress sample
 
 In this guide, we are going to use `httpbin` sample application. Follow [the ingress task](https://istio.io/docs/tasks/traffic-management/ingress/) to install Istio into `istio-system` namespace, and deploy `httpbin` application into the default namespace.
