@@ -1,6 +1,6 @@
 > **Warning: Mixer route directives are released as an alpha feature in istio 1.1 and may change in the future**
 
-_This guide should take less than 30 minutes to follow._
+_This guide should take less than 45 minutes to follow._
 
 Route directives enable Mixer adapters to modify traffic metadata using operation templates on the request and response headers. In this guide, we develop a simple functional out-of-process check adapter that produces extra output in addition to the check result. This adapter matches a key in the request headers against an external table of users and keys, and outputs the username on successful authorization checks.
 
@@ -186,7 +186,7 @@ If all is good, you should see no errors and a local adapter server listening on
 
 # Step 3: Deploy the template and the adapter
 
-We are now ready to deploy our new adapter to the remote istio installation. First, we need to package it as a docker container.
+We are now ready to deploy our new adapter to the remote istio installation. First, we need to package it as a docker container. For this, you need to have write access to a docker registry. Export the image name (`$HUB:$TAG` combination) as `${DOCKER_IMAGE}` environment variable.
 
 1. Run the following command to generate a Linux static binary:
 ```sh
@@ -201,12 +201,164 @@ ADD userkey /userkey
 EXPOSE 9070
 ENTRYPOINT ["/userkey"]
 EOF
+docker build -t ${DOCKER_IMAGE} userkey/
+docker push ${DOCKER_IMAGE}
+```
+
+3. Run the adapter container image in the cluster:
+```sh
+kubectl run userkey --image=${DOCKER_IMAGE} --namespace istio-system --port 9070 --expose
+```
+
+_Note: you can use the image `gcr.io/istio-testing/userkey` in place `DOCKER_IMAGE` for the last step if you encounter issues in the previous steps_
+
+The last command creates a new pod running the adapter in `istio-system` namespace and a service definition for it exposing the adapter interface on port 9070.
 
 # Step 4: Connect Mixer to the adapter
 
+1. Let us instantiate the adapter by adding a handler to Mixer:
+```sh
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
+kind: handler
+metadata:
+  name: h1
+  namespace: istio-system
+spec:
+  adapter: userkey
+  connection:
+    address: userkey:9070
+  params:
+    valid_duration: 1s
+EOF
+```
+
+Note the address is the service `userkey` created in the previous step.
+
+2. Next, we provide an input instance that uses a request header named `key` to fill in the value:
+```sh
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
+kind: instance
+metadata:
+  name: i1
+  namespace: istio-system
+spec:
+  template: userkey
+  params:
+    key: request.headers["key"] | "unknown"
+EOF
+```
+
+3. Finally, we add a rule to invoke the handler on the instance:
+```sh
+cat <<EOF | kubectl create -f -
+apiVersion: config.istio.io/v1alpha2
+kind: rule
+metadata:
+  name: r1
+  namespace: istio-system
+spec:
+  actions:
+  - handler: h1.istio-system
+    instances: ["i1"]
+EOF
+```
+
+To make sure everything is working correctly, let us try to access the application through the gateway. First, make a request without the key header:
+```sh
+curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
+```
+
+You should see the following response:
+```
+PERMISSION_DENIED:h1.handler.istio-system
+```
+
+Now make the same request but with the header supplied:
+```sh
+curl -H Host:httpbin.example.com -H key:foobar -v http://${INGRESS}/headers
+```
+
+You should see a successful response:
+```
+> GET /headers HTTP/1.1
+...
+< HTTP/1.1 200 OK
+...
+{
+  "headers": {...
+```
+
 # Step 5: Try request header operations
 
+Let us modify the rule to send a request header to the back-end application. Using `kubectl edit rule/r1 -n istio-system` change it to be as follows:
+```yaml
+apiVersion: config.istio.io/v1alpha2
+kind: rule
+metadata:
+  name: r1
+  namespace: istio-system
+spec:
+  # restrict the rule to the ingress gateway proxy workload only
+  match: context.reporter.kind == "outbound" && source.labels["istio"] == "ingressgateway"
+  actions:
+  - handler: h1.istio-system
+    instances: ["i1"]
+    # assign a name to the action
+    name: a1
+  requestHeaderOperations:
+  # set "user" header to the output value of action "a1" in the request to httpbin
+  - name: user
+    values:
+    - a1.output.user
+  # remove "key" header from the request
+  - name: key
+    operation: REMOVE
+```
+
+* Try sending a request without the key header:
+
+```sh
+curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
+```
+
+You should see the same response as before, since the adapter issues an error code:
+```
+PERMISSION_DENIED:h1.handler.istio-system
+```
+
+* Try sending a request _with the header_:
+
+Now make the same request but with the header supplied:
+```sh
+curl -H Host:httpbin.example.com -H key:foobar -v http://${INGRESS}/headers
+```
+
+You should see a successful response as before, but with a different output from `httpbin` application:
+```curl
+> GET /headers HTTP/1.1
+> Host:httpbin.example.com
+>
+< HTTP/1.1 200 OK
+< server: istio-envoy
+<
+{
+  "headers": {
+    "Accept": "*/*",
+    "Content-Length": "0",
+    "Host": "httpbin.example.com",
+    "User": "jason",
+    "User-Agent": "curl/7.58.0",
+  }
+}
+```
+
+Note the absence of the header `key` and addition of the header `User` with the value `jason` in the request received by the back-end application. Congratulations, we have successfully modified the request using Mixer rules applied at the gateway!
+
 # Step 6: Try response header operations
+
+
 
 # Step 7: What's next?
 
