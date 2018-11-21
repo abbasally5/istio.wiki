@@ -439,14 +439,22 @@ You should receive the following response:
 }
 ```
 
-Note that the response header `user` is now received by `curl` client and no changes are made to the headers as received by the back-end application. The response header operations are applied at the gateway, after the back-end application processed the request.
+Note that the response header `user` is returned by the gateway, but no changes are made to the headers as received by the back-end application. The response header operations are applied at the gateway after the back-end application processed the request.
 
 # Step 7: What's next?
 
-To clean up, delete the directory istio/user, and remove the configuration resources:
+You can follow the rest of [the adapter development guide](https://github.com/istio/istio/wiki/Mixer-Out-Of-Process-Adapter-Dev-Guide) to set up an integration test, or to package and distribute your custom adapter.
+
+To clean up, delete the directory `istio/userkey`, and remove the configuration resources:
 
 ```sh
 kubectl delete rule/r1 handler/h1 instance/i1 adapter/userkey template/userkey -n istio-system
 ```
+
+Then, remove the adapter pod from the cluster:
+```sh
+kubectl delete deployment/userkey service/userkey -n istio-system
+```
+
 
 
