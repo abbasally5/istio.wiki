@@ -7,7 +7,13 @@ Route directives enable Mixer adapters to modify traffic metadata using operatio
 You should be familiar with the core Istio concepts such as handlers, rules, and gateways, before attempting this guide. You should also have a development environment available, with an access to a docker registry.
 
 * [Deploy ingress sample](#step-0-deploy-ingress-sample)
-
+* [Define a template](#step-1-define-a-template)
+* [Implement the adapter](#step-2-implement-the-adapter)
+* [Deploy to the cluster](#step-3-deploy-the-template-and-the-adapter)
+* [Connect to Mixer](#step-4-connect-mixer-to-the-adapter)
+* [Try request header operations](#step-5-try-request-header-operations)
+* [Try response header operations](#step-6-try-response-header-operations)
+* [What's next?](#step-7-whats-next)
 
 # Step 0: Deploy ingress sample
 
