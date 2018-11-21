@@ -338,14 +338,13 @@ You should see the same response as before, since the adapter issues an error co
 PERMISSION_DENIED:h1.handler.istio-system
 ```
 
-* Try sending a request _with the header_:
+* Try sending a request _with the header `key` set to `foobar`_:
 
-Now make the same request but with the header supplied:
 ```sh
 curl -H Host:httpbin.example.com -H key:foobar -v http://${INGRESS}/headers
 ```
 
-You should see a successful response as before, but with a different output from `httpbin` application:
+The requests successfully reaches the back-end application this time:
 ```curl
 > GET /headers HTTP/1.1
 > Host:httpbin.example.com
@@ -365,7 +364,9 @@ You should see a successful response as before, but with a different output from
 }
 ```
 
-Note the absence of the header `key` and addition of the header `User` with the value `jason` in the request received by the back-end application. Congratulations, we have successfully modified the request using Mixer rules applied at the gateway!
+Note the absence of the header `Key` and addition of the header `User` with the value `jason` in the request received by the back-end application. The request operations are applied at the gateway before the request reaches `httpbin`.
+
+Congratulations, you have successfully completed the first part of the guide, by implementing an adapter that modifies headers at the gateway!
 
 # Step 6: Try response header operations
 
