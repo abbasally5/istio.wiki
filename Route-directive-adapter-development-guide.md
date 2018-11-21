@@ -210,7 +210,7 @@ docker push ${DOCKER_IMAGE}
 kubectl run userkey --image=${DOCKER_IMAGE} --namespace istio-system --port 9070 --expose
 ```
 
-_Note: you can use the image `gcr.io/istio-testing/userkey` in place `DOCKER_IMAGE` for the last step if you encounter issues in the previous steps_
+_Note: you can use the image `gcr.io/istio-testing/userkey` in place of `DOCKER_IMAGE` in the last step if you encounter issues in the previous steps._
 
 The last command creates a new pod running the adapter in `istio-system` namespace and a service definition for it exposing the adapter interface on port 9070.
 
