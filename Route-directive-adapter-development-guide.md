@@ -287,7 +287,15 @@ You should see a successful response:
 < HTTP/1.1 200 OK
 ...
 {
-  "headers": {...
+  "headers": {
+    "Accept": "*/*",
+    "Content-Length": "0",
+    "Host": "httpbin.example.com",
+    "Key": "foobar",
+    "User-Agent": "curl/7.58.0",
+    ...
+  }
+}
 ```
 
 # Step 5: Try request header operations
@@ -350,6 +358,7 @@ You should see a successful response as before, but with a different output from
     "Host": "httpbin.example.com",
     "User": "jason",
     "User-Agent": "curl/7.58.0",
+    ...
   }
 }
 ```
