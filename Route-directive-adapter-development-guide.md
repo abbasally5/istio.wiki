@@ -77,6 +77,7 @@ git clone https://github.com/istio/istio
 cd istio
 go build ./...
 ```
+_Note: check out release-1.1 branch before 1.1 is released using `git checkout release-1.1`_
 
 Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobuf/releases](https://github.com/google/protobuf/releases) and make it available as an executable from `$PATH`.
 
