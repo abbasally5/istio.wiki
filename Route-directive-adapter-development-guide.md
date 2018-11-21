@@ -331,8 +331,10 @@ spec:
 curl -H Host:httpbin.example.com -v http://${INGRESS}/headers
 ```
 
-You should see the same response as before, since the adapter issues an error code:
+You should see the same response as before, since the adapter issues an error code. Request and response operations are only applied to requests that pass checks successfully:
 ```
+< HTTP/1.1 403 Forbidden
+...
 PERMISSION_DENIED:h1.handler.istio-system
 ```
 
