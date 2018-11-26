@@ -62,7 +62,7 @@ To build, you'll need a Go development environment. If you haven't set up a Go d
 environment, please follow [these instructions](https://golang.org/doc/install)
 to install the Go tools.
 
-Istio currently builds with Go 1.9
+Istio currently builds with Go 1.11
 
 ### Setting up Docker
 
@@ -454,7 +454,7 @@ ARGS="-o ./file -q"
              ^---^ SC2086: Double quote to prevent globbing and word splitting.```
 ```
 
-Above, `NAME` is intended to be a single argument while `ARGS` is intended to be multiple arguments. However, the third line expands into `./main -o ./file -q Johnny Bravo`; the `NAME` argument became multiple arguments. 
+Above, `NAME` is intended to be a single argument while `ARGS` is intended to be multiple arguments. However, the third line expands into `./main -o ./file -q Johnny Bravo`; the `NAME` argument became multiple arguments.
 
 The proper action is to add double quotes to `NAME` to make it a single argument and represent `ARGS` with an array:
 
