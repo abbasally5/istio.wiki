@@ -31,7 +31,7 @@ The best action is to add more tests to restore the coverage. If the drop is due
 The codecov job also fails if any of the tests fails. Please check the other circle test jobs and make sure your PR has not broken any test.
 
 # Do we still use codecov.io?
-We no longer upload coverage data to codecov.io in pre-submit. We do, however, continue to upload coverage in post-submit so we still have somewhat nice facade to see and drill down istio coverage. See [https://codecov.io/gh/istio/istio](https://codecov.io/gh/istio/istio).
+We no longer upload coverage data to codecov.io in pre-submit. We do, however, continue to upload coverage in post-submit so we still have somewhat nice facade to see and drill down istio coverage. See https://codecov.io/gh/istio/istio.
 
 # Can I see the historical run of these codecov jobs?
 Yes. See https://testgrid.k8s.io/istio-presubmits#circleci-codecov-tests
