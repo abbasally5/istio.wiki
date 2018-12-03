@@ -1,5 +1,10 @@
 # How does it work?
-The job runs all tests under [`istio.io/istio`](https://github.com/istio/istio/) twice, except those that are blacklisted in [`codecov.skip`](https://github.com/istio/istio/blob/master/codecov.skip). In the first pass, the tests are run at the PR head. In the second run the tests are run at the PR base (determined using an github API). A [go test](https://github.com/istio/istio/tree/master/tests/codecov) then compares the delta in these coverage results, and fails if any file coverage is dropped beyond the pre-configured [`codecov.threshold`](https://github.com/istio/istio/blob/master/codecov.threshold), which defines the default istio-wide threshold, and per package/file override. 
+The job runs all tests under [`istio.io/istio`](https://github.com/istio/istio/) twice, except those that are blacklisted in [`codecov.skip`](https://github.com/istio/istio/blob/master/codecov.skip). They include all unit tests and those using the [new integration test framework](https://github.com/istio/istio/tree/master/tests/integration2) using a local environment.
+
+In the first pass, the tests are run at the PR head. In the second run the tests are run at the PR base (determined using an github API). A [go test](https://github.com/istio/istio/tree/master/tests/codecov) then compares the delta in these coverage results, and fails if any file coverage is dropped beyond the pre-configured [`codecov.threshold`](https://github.com/istio/istio/blob/master/codecov.threshold), which defines the default istio-wide threshold, and per package/file override. 
+
+# How long does it run?
+Less than 10 minutes typically.
 
 # What signals does it give me?
 In addition to the codecov job status (pass/fa# il), the job now produces useful files in `go/out/codecov/` as artifacts.  The files generated from tests at PR head can be found at `go/out/codecov/pr` , and the files generated at the PR base can be found at `go/out/codecov/baseline`. The `codecov.skip` and `codecov.threshold` used by the job are also conveniently stored in `go/out/codecov/` for reference. See the following example:
@@ -21,4 +26,9 @@ The best action is to add more tests to restore the coverage. If the drop is due
 The codecov job also fails if any of the tests fails. Please check the other circle test job and make sure your PR has not broken any test.
 
 # Known Issues
+## Flaky Tests
+The codecov job fails if any of the test fails during the first two steps. Therefore, the job can be as flaky as the circle (unit) test job. However, some **package level retry** had been added to the codecov job, so it should be somewhat more resilient to flakes. If your codecov job fails due to a test flake, retry it.
+
+## Flaky Coverage
+There are some level of trial-and-error in istio test implementation. As a result, some error handing code may or may not be exercised due to timing or other factors. As a result, the computed coverage may vary across different runs. The best way is to add specific unit tests to make sure all error cases are specifically covered. If that can not be done easily, you can override the thresholds for those files in [codecov.threshold](https://github.com/istio/istio/blob/master/codecov.threshold) as a workaround.
 
