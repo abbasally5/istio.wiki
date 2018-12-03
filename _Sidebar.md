@@ -4,6 +4,7 @@
 - [Istio Performance oriented setup FAQ](Istio-Performance-oriented-setup-FAQ)
 - [On\-Call Playbook](On-Call%20Playbook)
 - [Vendor FAQ](Vendor-FAQ)
+- [Code Coverage FAQ](Code-Coverage-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
 - [Developing with minikube](Developing-with-minikube)
