@@ -6,6 +6,9 @@ In the first pass, the tests are run at the PR head. In the second run the tests
 # How long does it run?
 Less than 10 minutes typically.
 
+# Why is the job PR gating?
+We don't want unexpected drop of code coverage.
+
 # What signals does it give me?
 In addition to the codecov job status (pass/fa# il), the job now produces useful files in `go/out/codecov/` as artifacts.  The files generated from tests at PR head can be found at `go/out/codecov/pr` , and the files generated at the PR base can be found at `go/out/codecov/baseline`. The `codecov.skip` and `codecov.threshold` used by the job are also conveniently stored in `go/out/codecov/` for reference. See the following example:
 ![](https://raw.githubusercontent.com/hklai/istio/istio_wiki/wiki/codecov_artifacts.png)
@@ -24,6 +27,9 @@ Look at the test log. If you see something like the following, coverage is dropp
 The best action is to add more tests to restore the coverage. If the drop is due to running tests in non production packages, you can skip it by updating [`codecov.skip`](https://github.com/istio/istio/blob/master/codecov.skip). And if you believe the drop is expected, or if the failure is due to flaky coverage (see known issues below), you can update [`codecov.threshold`](https://github.com/istio/istio/blob/master/codecov.threshold) to relax tolerate of the file or package. Both these files are in the root directory on purpose, and changing them requires top level approval.
 
 The codecov job also fails if any of the tests fails. Please check the other circle test job and make sure your PR has not broken any test.
+
+# Do we still use codecov.io?
+We no longer upload coverage data to codecov.io in pre-submit. We do, however, continue to upload coverage in post-submit so we still have somewhat nice facade to see and drill down istio coverage. See [https://codecov.io/gh/istio/istio](https://codecov.io/gh/istio/istio).
 
 # Known Issues
 ## Flaky Tests
