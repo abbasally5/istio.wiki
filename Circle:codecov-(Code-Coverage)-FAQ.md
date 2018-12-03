@@ -33,6 +33,9 @@ The codecov job also fails if any of the tests fails. Please check the other cir
 # Do we still use codecov.io?
 We no longer upload coverage data to codecov.io in pre-submit. We do, however, continue to upload coverage in post-submit so we still have somewhat nice facade to see and drill down istio coverage. See [https://codecov.io/gh/istio/istio](https://codecov.io/gh/istio/istio).
 
+# Can I see the historical run of these codecov jobs?
+Yes. See https://testgrid.k8s.io/istio-presubmits#circleci-codecov-tests
+
 # Known Issues
 ## Flaky Tests
 The codecov job fails if any of the test fails during the first two steps. Therefore, the job can be as flaky as the circle (unit) test job. However, some **package level retry** had been added to the codecov job, so it should be somewhat more resilient to flakes. If your codecov job fails due to a test flake, retry it.
