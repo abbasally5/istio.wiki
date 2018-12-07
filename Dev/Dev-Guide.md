@@ -21,6 +21,7 @@ a few minutes to update this page.
   - [Cleaning outputs](#cleaning-outputs)
   - [Debug an Istio container with Delve](#debug-an-istio-container-with-delve)
   - [Running tests](#running-tests)
+  - [Health of tests](#health-of-tests)
   - [Getting coverage numbers](#getting-coverage-numbers)
   - [Auto-formatting source code](#auto-formatting-source-code)
   - [Running the linters](#running-the-linters)
@@ -350,6 +351,10 @@ artifacts if you pass a special environment variable:
 ```bash
 env REFRESH_GOLDEN=true make pilot-test
 ```
+
+### Health of tests
+
+You can watch the health of different tests at https://testgrid.k8s.io/istio-daily. 
 
 ### Getting coverage numbers
 
