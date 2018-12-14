@@ -44,9 +44,9 @@ The codecov job fails if any of the test fails during the first two steps. There
 There are some level of trial-and-error in istio test implementation. As a result, some error handing code may or may not be exercised due to timing or other factors. As a result, the computed coverage may vary across different runs. The best way is to add specific unit tests to make sure all error cases are specifically covered. If that can not be done easily, you can override the thresholds for those files in [codecov.threshold](https://github.com/istio/istio/blob/master/codecov.threshold) as a workaround.
 
 ## Github Weirdness
-Occasionally, recently added files are missing in github tree at a later SHA for unknown reason. This may cause an unexpected coverage drop to 0%, since the files exist in the base SHA but not the HEAD sha. This can typically be resolved by rebasing your PR.
+Occasionally, recently added files are missing in github tree at a later SHA for unknown reason. This may cause an unexpected coverage drop to 0%, since the files exist in the base SHA but not the HEAD sha. This can typically be resolved by rebasing your PR. This should be fixed by https://github.com/istio/istio/pull/10436. 
 
 ## Refactoring
-Coverage will drop to 0% for the files that are deleted, or moved away. Until the codecov tool is made smarter to accommodate it, please ping @hkai for a manual merge.
+Coverage will drop to 0% for the files that are deleted, or moved away. Until the codecov tool is made smarter to accommodate it, please ping @hkai for a manual merge. This should be fixed by https://github.com/istio/istio/pull/10436. 
 
 
