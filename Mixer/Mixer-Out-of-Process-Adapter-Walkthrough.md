@@ -214,10 +214,11 @@ go generate ./...
 go build ./...
 ```
 If nothing happens on go generate, make sure protoc is installed and is in path.
-Note: The protoc command is executed inside a Docker container during the `go generate` command. If you will be running `go generate` within a container during your build process, ensure the file system matches the host and that the `docker.sock` file is mounted inside your container. For example:
-```
+
+_Note: The protoc command is executed inside a Docker container during the `go generate` command. If you will be running `go generate` within a container during your build process, ensure the file system matches the host and that the `docker.sock` file is mounted inside your container. For example:_
+`
 docker run -v ${HOME}:${HOME} -v /var/run/docker.sock:/var/run/docker.sock -e GOPATH=${HOME}/go -w ${HOME}/workspace/youradapter -it --rm yourcontainer:tag go generate ./...
-```
+`
 
 Let's look at the generate files.
 `config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
