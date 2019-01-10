@@ -101,7 +101,7 @@ communicated to users.
 
 #### Disclosure of a forthcoming fix to users
 
-- Disclosure Lead will email [istio-announce@googlegroups.com](https://groups.google.com/forum/#!forum/istio-announce)
+- Disclosure Lead will post to [announcements](https://discuss.istio.io/c/announcements)
 informing users that a security vulnerability has been disclosed and that a fix will be made
 available at `YYYY-MM-DD HH:MM UTC` in the future. This time is the release date
 of the fix and it will be a new release on
@@ -126,7 +126,7 @@ commits even for a typo in the CHANGELOG as this will change the git SHA of the 
 and commits, leading to confusion and potentially conflicts as the fix is cherry-picked around branches.
 - Disclosure Lead will request a CVE from [DWF](https://github.com/distributedweaknessfiling/DWF-Documentation)
 and include the CVSS and release details.
-- Disclosure Lead will email [istio-announce@googlegroups.com](https://groups.google.com/forum/#!forum/istio-announce)
+- Disclosure Lead will post to [announcements](https://discuss.istio.io/c/announcements)
 that the fix has been released, including the CVE number, and the location of the patched binaries,
 to get wide distribution and user action. As much as possible this email should be actionable and include
 instructions on applying the fix to user environments.
@@ -138,9 +138,9 @@ These steps should be completed 1-5 days after releasing a fix for critical
 security vulnerabilities.
 The retrospective process [should be blameless](https://landing.google.com/sre/book/chapters/postmortem-culture.html).
 
-- Fix Lead will send a retrospective of the process to istio-dev@googlegroups.com, including details
+- Fix Lead will post a retrospective of the process to [contributors](https://discuss.istio.io/c/contributors), including details
 on everyone involved, the timeline of the process, links to relevant PRs that introduced the issue,
 if relevant, and any critiques of the response and release process.
-- Release Lead and the fix team are also encouraged to send their own feedback on the process to
-istio-dev@googlegroups.com. Honest critique is the only way we are going to get good at this as
+- Release Lead and the fix team are also encouraged to post their own feedback on the process to
+[contributors](https://discuss.istio.io/c/contributors). Honest critique is the only way we are going to get good at this as
 a community.
