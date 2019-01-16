@@ -12,6 +12,8 @@ Scale is split across several axes
     * HTTP / HTTP2
         * request per second
         * payload size        
+        * connections per second
+        * active connections
     * TCP
         * connections per second
         * active connections
