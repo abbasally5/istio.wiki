@@ -1,4 +1,5 @@
 When deploying Istio in production it is important to know the scale of the deployment.
+It is useful to have answers to the following questions when talking about scale.
 
 Scale is split across several axes
 
