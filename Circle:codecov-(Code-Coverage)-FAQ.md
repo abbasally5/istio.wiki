@@ -44,8 +44,6 @@ The codecov job fails if any of the test fails during the first two steps. There
 There are some level of trial-and-error in istio test implementation. As a result, some error handing code may or may not be exercised due to timing or other factors. As a result, the computed coverage may vary across different runs. The best way is to add specific unit tests to make sure all error cases are specifically covered. If that can not be done easily, you can override the thresholds for those files in [codecov.threshold](https://github.com/istio/istio/blob/master/codecov.threshold) as a workaround.
 
 ## Refactoring
-Coverage will drop to 0% for the files that are deleted, or moved away. The codecov tool had been fixed to address this in  https://github.com/istio/istio/pull/10436. Please rebase to include the fix.
-
-In case a go implementation file is refactored to pure interface, coverage will also to 0% as well. The only workaround is to add the go file to [codecov.threshold](https://github.com/istio/istio/blob/master/codecov.threshold) and set the threshold to 100.
+In case a go implementation file is refactored to pure interface, coverage will drop to 0%. The only workaround is to add the go file to [codecov.threshold](https://github.com/istio/istio/blob/master/codecov.threshold) and set the threshold to 100.
 
 
