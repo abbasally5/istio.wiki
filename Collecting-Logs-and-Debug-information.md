@@ -10,7 +10,7 @@ curl https://raw.githubusercontent.com/istio/istio/c80033/bin/dump_kubernetes.sh
 Or run the script locally from the root of this repository:
 
 ```sh
-bin/dump_kubernetes.sh -z
+tools/dump_kubernetes.sh -z
 ```
 
 Then send the produced "istio-dump.tar.gz" along with your reported problem.
