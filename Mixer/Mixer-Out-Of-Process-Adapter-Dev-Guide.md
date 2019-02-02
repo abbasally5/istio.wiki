@@ -33,7 +33,7 @@ this template-specific data is constructed and dispatched to adapters.
 
 Out of the box, Mixer provides a suite of [default templates](#built-in-templates).
 We strongly recommend that, when implementing adapters, you use Mixer's
-default templates. Though if they are not suitable for your particular needs you can also [create your own templates](./templates.md)
+default templates. Though if they are not suitable for your particular needs you can also [create your own templates](https://github.com/istio/istio/wiki/Mixer-Template-Dev-Guide)
 along with adapters to consume the relevant data. Mixer also includes some (TODO point this to production gRPC adapters) [built-in sample gRPC adapters](https://github.com/istio/istio/tree/master/mixer/test/prometheus)
 by default, but users may need to implement their own to let Mixer send data to their chosen backend.
 
