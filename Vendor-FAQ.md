@@ -16,6 +16,17 @@ Commit any changes to your local branch and then run `make depend.diff`
 
 This will generate a diff file under `${ISTIO_OUT}/dep.diff`. This target, will re-run `dep ensure` and verify that there are no changes from your current branch HEAD. This file should be empty, since you just committed your local changes. The CI linter fails when this file is non-empty.
 
+## How do I update istio/api sha ?
+
+1. Make sure you have the latest `dep` tool by running `go get -u github.com/golang/dep/cmd/dep`.
+2. Run `dep ensure -update istio/api` from the command line.
+3. Create a PR
+
+### Troubleshooting
+
+1. If getting the new version of dep is failing, you can try removing the old dep install folder under $GOPATH/src/github.com/golang.
+2. If dep ensure is failing, you can try removing failing pkg from $GOPATH/pkg/dep directory.
+
 ## Historical FAQ
 
 We tried vendor as a submodule and while it has a lot of benefits it also proved too much complexity ([#4746](https://github.com/istio/istio/issues/4746)) so we switched to fully checked-in vendor.
