@@ -19,7 +19,7 @@ This will generate a diff file under `${ISTIO_OUT}/dep.diff`. This target, will 
 ## How do I update istio/api sha ?
 
 1. Make sure you have the latest `dep` tool by running `go get -u github.com/golang/dep/cmd/dep`.
-2. Run `dep ensure -update istio/api` from the command line.
+2. Run `dep ensure -update istio.io/api` from the command line.
 3. Create a PR
 
 ### Troubleshooting
