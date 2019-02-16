@@ -1,5 +1,8 @@
 This Wiki page is here to accumulate release notes for Istio 1.1. Please add significant things in here that we want to communicate to our users.
 
+## Security
+
+* We support Kubernetes HTTP readiness/liveness probers when mTLS is turned on.
 
 ## Policy and Telemetry
 
