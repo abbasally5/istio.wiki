@@ -23,7 +23,7 @@ This Wiki page is here to accumulate release notes for Istio 1.1. Please add sig
 * Allow all outbound traffic by default now.   To enforce no outbound traffic at mesh wide, configure ```global.outboundTrafficPolicy.mode``` to ```REGISTRY_ONLY```
 * Egress gateway is disabled by default now.  To enable it, configure gateways.istio-egressgateway.enabled to ```true```
 * TODO: note about sidecar and export_to API.
-* Service entry resources are greatly simplified by reducing the. need to bind virtual services to them.
+* Service entry resources are greatly simplified by reducing the need to bind virtual services to them.
 
 ## Configuration
 
