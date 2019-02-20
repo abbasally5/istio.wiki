@@ -17,7 +17,7 @@ This Wiki page is here to accumulate release notes for Istio 1.1. Please add sig
 
 * Added [`istioctl experimental verify-install`](/docs/reference/commands/istioctl/#istioctl-experimental-verify-install). This experimental command verifies the installation status of Istio given a specified install YAML file.
 
-* Short commands for gateways, virtual services, destination rules and service entries are available now via kubectl.
+* Short commands for gateways, virtual services, destination rules and service entries are available now via `kubectl`.
 
 ## Traffic Control
 * Allow all outbound traffic by default now.   To enforce no outbound traffic at mesh wide, configure ```global.outboundTrafficPolicy.mode``` to ```REGISTRY_ONLY```
