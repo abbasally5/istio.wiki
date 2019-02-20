@@ -8,14 +8,22 @@ This Wiki page is here to accumulate release notes for Istio 1.1. Please add sig
   Refer to our guide on [Migrating the `RbacConfig` to `ClusterRbacConfig`](/docs/setup/kubernetes/upgrading-istio#migrating-the-rbacconfig-to-clusterrbacconfig)
   for migration instructions.
 
-## `istioctl`
+## `istioctl` and `kubectl`
 
-- Deprecated `istioctl create`, `istioctl replace`, `istioctl get`, and `istioctl delete`. Use `kubectl` instead (see <https://kubernetes.io/docs/tasks/tools/install-kubectl>). The next release (1.2) removes the deprecated commands.
-- Deprecated `istioctl gen-deploy`. Use a [`helm template`](/docs/setup/kubernetes/helm-install/#option-1-install-with-helm-via-helm-template) instead. The next release (1.2) removes this command.
+* Deprecated `istioctl create`, `istioctl replace`, `istioctl get`, and `istioctl delete`. Use `kubectl` instead (see <https://kubernetes.io/docs/tasks/tools/install-kubectl>). The next release (1.2) removes the deprecated commands.
+* Deprecated `istioctl gen-deploy`. Use a [`helm template`](/docs/setup/kubernetes/helm-install/#option-1-install-with-helm-via-helm-template) instead. The next release (1.2) removes this command.
 
-- Added [`istioctl validate`](/docs/reference/commands/istioctl/#istioctl-validate) for offline validation of Istio Kubernetes resources. The intent is to replace the existing use of the deprecated `istioctl create` command.
+* Added [`istioctl validate`](/docs/reference/commands/istioctl/#istioctl-validate) for offline validation of Istio Kubernetes resources. The intent is to replace the existing use of the deprecated `istioctl create` command.
 
-- Added [`istioctl experimental verify-install`](/docs/reference/commands/istioctl/#istioctl-experimental-verify-install). This experimental command verifies the installation status of Istio given a specified install YAML file.
+* Added [`istioctl experimental verify-install`](/docs/reference/commands/istioctl/#istioctl-experimental-verify-install). This experimental command verifies the installation status of Istio given a specified install YAML file.
+
+* Short commands for gateways, virtual services, destination rules and service entries are available now via kubectl.
+
+## Traffic Control
+* Allow all outbound traffic by default now.   To enforce no outbound traffic at mesh wide, configure ```global.outboundTrafficPolicy.mode``` to ```REGISTRY_ONLY```
+* Egress gateway is disabled by default now.  To enable it, configure gateways.istio-egressgateway.enabled to ```true```
+* TODO: note about sidecar and export_to API.
+* Service entry resources are greatly simplified by reducing the. need to bind virtual services to them.
 
 ## Configuration
 
@@ -43,3 +51,10 @@ _in no particular order_
    * Updates to client libraries to address identified performance bottlenecks
 * Added new out-of-the-box metrics for tracking TCP connections
 
+## Multiclusters
+* Single Istio control plane multicluster over non routable L3 network is now supported.
+* Multiple Istio control plane multicluster is now supported.
+
+## Upgrades
+* Various Istio Helm configuration changes, TODO: refer a link here.
+* Control plane and data plane requested resource changes
