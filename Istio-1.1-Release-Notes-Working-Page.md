@@ -28,6 +28,7 @@ This Wiki page is here to accumulate release notes for Istio 1.1. Please add sig
 ## Configuration
 
 - You can now use Galley to serve as the Kubernetes touch point between Kubernetes and the other Istio components: Pilot and Mixer. This feature is in [alpha](https://preliminary.istio.io/about/feature-stages/#feature-phase-definitions). Subsequent Istio releases will make Galley Istio's default configuration management mechanism.
+- Update the default monitoring port from 9093 to 15014.
 
 ## Policy and Telemetry
 
