@@ -7,8 +7,7 @@
 - [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
-- [Developing with minikube](Developing-with-minikube)
-- [Security Release Process](Security-Release-Process)
+- [Developing with Minikube](Developing-with-minikube)
 
 <details open>
   <summary>Dev</summary>
