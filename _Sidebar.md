@@ -13,11 +13,11 @@
 <details open>
   <summary>Dev</summary>
 
-- [Conventions](Dev-Conventions)
 - [Guide](Dev-Guide)
-- [Troubleshooting](Dev-Troubleshooting)
+- [Conventions](Dev-Conventions)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
-- [Collecting logs](Collecting-Logs-and-Debug-Information)
+- [Collecting Logs](Collecting-Logs-and-Debug-Information)
+- [Troubleshooting](Dev-Troubleshooting)
 
 </details>
 
