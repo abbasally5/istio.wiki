@@ -10,7 +10,7 @@
 - [Conventions](Dev-Conventions)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
 - [Collecting Logs](Collecting-Logs-and-Debug-Information)
-- [Istio Performance-Oriented Setup FAQ](Istio-Performance-oriented-setup-FAQ)
+- [Performance-Oriented Setup FAQ](Istio-Performance-oriented-setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
 - [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
