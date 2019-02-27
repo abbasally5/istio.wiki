@@ -1,7 +1,7 @@
 
 - [Welcome](Home)
 - [Daily Builds](Daily%20Builds)
-- [On\-Call Playbook](On-Call%20Playbook)
+- [On-Call Playbook](On-Call%20Playbook)
 
 <details open>
   <summary>Dev</summary>
@@ -10,7 +10,7 @@
 - [Conventions](Dev-Conventions)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
 - [Collecting Logs](Collecting-Logs-and-Debug-Information)
-- [Performance-Oriented Setup FAQ](Istio-Performance-oriented-setup-FAQ)
+- [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
 - [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
