@@ -9,7 +9,7 @@
 - [Guide](Dev-Guide)
 - [Conventions](Dev-Conventions)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
-- [Collecting Logs](Collecting-Logs-and-Debug-Information)
+- [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
 - [Code Coverage FAQ](Code-Coverage-FAQ)
