@@ -17,20 +17,20 @@
 - [Guide](Dev-Guide)
 - [Troubleshooting](Dev-Troubleshooting)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
-- [Collecting logs](Dev-Collecting-Logs)
+- [Collecting logs](Collecting-Logs-and-Debug-Information)
 
 </details>
 
 <details>
   <summary>Mixer</summary>
 
-- [Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
-- [Compiled-in Adapter Walkthrough](Mixer-Compiled-In-Adapter-Walkthrough)
-- [Out Of Process Adapter Dev Guide](Mixer-Out-Of-Process-Adapter-Dev-Guide)
-- [Out of Process Adapter Walkthrough](Mixer-Out-Of-Process-Adapter-Walkthrough)
-- [Out of Process Attribute Generating Adapter Walkthrough](Out-of-process-Attribute-Generating-Adapter-Developer-Walkthrough)
+- [Adapter Dev Guide](Mixer-Out-Of-Process-Adapter-Dev-Guide)
+- [Adapter Walkthrough](Mixer-Out-Of-Process-Adapter-Walkthrough)
+- [Attribute Generating Adapter Walkthrough](Out-of-process-Attribute-Generating-Adapter-Developer-Walkthrough)
 - [Route Directive Adapter Development Guide](Route-directive-adapter-development-guide)
 - [Out of Tree Adapter Walkthrough](Mixer-Out-of-Tree-Adapter-Walkthrough)
+- [Legacy Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
+- [Legacy Compiled-in Adapter Walkthrough](Mixer-Compiled-In-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
