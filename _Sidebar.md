@@ -16,7 +16,6 @@
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
 - [Developing with Minikube](Developing-with-minikube)
-- [Troubleshooting](Dev-Troubleshooting)
 
 </details>
 
