@@ -1,13 +1,7 @@
 
 - [Welcome](Home)
 - [Daily Builds](Daily%20Builds)
-- [Istio Performance oriented setup FAQ](Istio-Performance-oriented-setup-FAQ)
 - [On\-Call Playbook](On-Call%20Playbook)
-- [Vendor FAQ](Vendor-FAQ)
-- [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
-- [Working with CircleCI](Working-with-CircleCI)
-- [Working with Prow](Working-with-Prow)
-- [Developing with Minikube](Developing-with-minikube)
 
 <details open>
   <summary>Dev</summary>
@@ -16,6 +10,12 @@
 - [Conventions](Dev-Conventions)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
 - [Collecting Logs](Collecting-Logs-and-Debug-Information)
+- [Istio Performance-Oriented Setup FAQ](Istio-Performance-oriented-setup-FAQ)
+- [Vendor FAQ](Vendor-FAQ)
+- [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
+- [Working with CircleCI](Working-with-CircleCI)
+- [Working with Prow](Working-with-Prow)
+- [Developing with Minikube](Developing-with-minikube)
 - [Troubleshooting](Dev-Troubleshooting)
 
 </details>
