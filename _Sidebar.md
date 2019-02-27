@@ -12,7 +12,7 @@
 - [Collecting Logs](Collecting-Logs-and-Debug-Information)
 - [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
-- [Code Coverage FAQ](Circle%3Acodecov-(Code-Coverage)-FAQ)
+- [Code Coverage FAQ](Code-Coverage-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
 - [Developing with Minikube](Developing-with-minikube)
