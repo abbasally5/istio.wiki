@@ -21,7 +21,8 @@ This adapter:
 * [Step 4: Write sample operator config](#step-4-write-sample-operator-config)
 * [Step 5: Start Mixer and validate the adapter](#step-5-start-mixer-and-validate-the-adapter)
 * [Step 6: Write test and validate your adapter](#step-6-write-test-and-validate-your-adapter)
-* [Step 7: Cleanup](#step-7-cleanup)
+* [Step 7: Encrypt connection between Mixer and GRPC adapter](#step-7-encrypt-connection-between-mixer-and-grpc-adapter)
+* [Step 8: Cleanup](#step-8-cleanup)
 
 # Before you start
 
@@ -79,17 +80,32 @@ _It defines the adapter as a gRPC service that implements the service interface 
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// nolint:lll
+// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
+// names (metric in this case), and whether it is session or no-session based.
+//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
+
 package mygrpcadapter
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"fmt"
+	"io/ioutil"
 	"net"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
+
+	"bytes"
+	"os"
 
 	"istio.io/api/mixer/adapter/model/v1beta1"
+	policy "istio.io/api/policy/v1beta1"
+	"istio.io/istio/mixer/adapter/mygrpcadapter/config"
 	"istio.io/istio/mixer/template/metric"
+	"istio.io/istio/pkg/log"
 )
 
 type (
@@ -111,7 +127,76 @@ var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
 
 // HandleMetric records metric entries
 func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
-	return nil, nil
+
+	log.Infof("received request %v\n", *r)
+	var b bytes.Buffer
+	cfg := &config.Params{}
+
+	if r.AdapterConfig != nil {
+		if err := cfg.Unmarshal(r.AdapterConfig.Value); err != nil {
+			log.Errorf("error unmarshalling adapter config: %v", err)
+			return nil, err
+		}
+	}
+
+	b.WriteString(fmt.Sprintf("HandleMetric invoked with:\n  Adapter config: %s\n  Instances: %s\n",
+		cfg.String(), instances(r.Instances)))
+
+	if cfg.FilePath == "" {
+		fmt.Println(b.String())
+	} else {
+		_, err := os.OpenFile("out.txt", os.O_RDONLY|os.O_CREATE, 0666)
+		if err != nil {
+			log.Errorf("error creating file: %v", err)
+		}
+		f, err := os.OpenFile(cfg.FilePath, os.O_APPEND|os.O_WRONLY, 0600)
+		if err != nil {
+			log.Errorf("error opening file for append: %v", err)
+		}
+
+		defer f.Close()
+
+		log.Infof("writing instances to file %s", f.Name())
+		if _, err = f.Write(b.Bytes()); err != nil {
+			log.Errorf("error writing to file: %v", err)
+		}
+	}
+
+	log.Infof("success!!")
+	return &v1beta1.ReportResult{}, nil
+}
+
+func decodeDimensions(in map[string]*policy.Value) map[string]interface{} {
+	out := make(map[string]interface{}, len(in))
+	for k, v := range in {
+		out[k] = decodeValue(v.GetValue())
+	}
+	return out
+}
+
+func decodeValue(in interface{}) interface{} {
+	switch t := in.(type) {
+	case *policy.Value_StringValue:
+		return t.StringValue
+	case *policy.Value_Int64Value:
+		return t.Int64Value
+	case *policy.Value_DoubleValue:
+		return t.DoubleValue
+	default:
+		return fmt.Sprintf("%v", in)
+	}
+}
+
+func instances(in []*metric.InstanceMsg) string {
+	var b bytes.Buffer
+	for _, inst := range in {
+		b.WriteString(fmt.Sprintf("'%s':\n"+
+			"  {\n"+
+			"		Value = %v\n"+
+			"		Dimensions = %v\n"+
+			"  }", inst.Name, decodeValue(inst.Value.GetValue()), decodeDimensions(inst.Dimensions)))
+	}
+	return b.String()
 }
 
 // Addr returns the listening address of the server
@@ -137,6 +222,34 @@ func (s *MyGrpcAdapter) Close() error {
 	return nil
 }
 
+func getServerTLSOption(credential, privateKey, caCertificate string) (grpc.ServerOption, error) {
+	certificate, err := tls.LoadX509KeyPair(
+		credential,
+		privateKey,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load key cert pair")
+	}
+	certPool := x509.NewCertPool()
+	bs, err := ioutil.ReadFile(caCertificate)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read client ca cert: %s", err)
+	}
+
+	ok := certPool.AppendCertsFromPEM(bs)
+	if !ok {
+		return nil, fmt.Errorf("failed to append client certs")
+	}
+
+	tlsConfig := &tls.Config{
+		Certificates: []tls.Certificate{certificate},
+		ClientCAs:    certPool,
+	}
+	tlsConfig.ClientAuth = tls.RequireAndVerifyClientCert
+
+	return grpc.Creds(credentials.NewTLS(tlsConfig)), nil
+}
+
 // NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
 func NewMyGrpcAdapter(addr string) (Server, error) {
 	if addr == "" {
@@ -150,7 +263,19 @@ func NewMyGrpcAdapter(addr string) (Server, error) {
 		listener: listener,
 	}
 	fmt.Printf("listening on \"%v\"\n", s.Addr())
-	s.server = grpc.NewServer()
+
+	credential := os.Getenv("GRPC_ADAPTER_CREDENTIAL")
+	privateKey := os.Getenv("GRPC_ADAPTER_PRIVATE_KEY")
+	certificate := os.Getenv("GRPC_ADAPTER_CERTIFICATE")
+	if credential != "" {
+		so, err := getServerTLSOption(credential, privateKey, certificate)
+		if err != nil {
+			return nil, err
+		}
+		s.server = grpc.NewServer(so)
+	} else {
+		s.server = grpc.NewServer()
+	}
 	metric.RegisterHandleMetricServiceServer(s.server, s)
 	return s, nil
 }
@@ -783,6 +908,74 @@ cd $MIXER_REPO/adapter/mygrpcadapter && go build ./... && go test *.go
 
 The test starts a inproc mixer, provides it with all the configuration to route metrics to the `mygrpcadapter` and invoke it via mixer client.
 
-# Step 7: Cleanup
+# Step 7: Encrypt connection between Mixer and GRPC adapter
+
+This is an optional step. Istio provides Mutual TLS feature to secure connection between workloads, which is also supported by Mixer for connections to GRPC adpater. mygrpcadapter code already supports MTLS. It loads key/cert from files passed in by environment variables and requires Mixer to present certificate if credential is provided. To test it out, we need some sample key cert. Mixer code base already has some test key certs and we will reuse them in this step.
+```bash
+export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
+mkdir /tmp/grpc-test-key-cert
+cp -R $MIXER_REPO/pkg/protobuf/yaml/testdata/auth/. /tmp/grpc-test-key-cert
+```
+Then export environment variables that are used by GRPC adapter
+```bash
+export GRPC_ADAPTER_CREDENTIAL=/tmp/grpc-test-key-cert/adapter.crt
+export GRPC_ADAPTER_PRIVATE_KEY=/tmp/grpc-test-key-cert/adapter.key
+export GRPC_ADAPTER_CERTIFICATE=/tmp/grpc-test-key-cert/ca.pem
+```
+After exporting those environment variables, restart the adapter in the same terminal and adjust address in handler config accordingly
+```base
+go run cmd/main.go
+```
+Mixer also needs to load key certs, which could be configured via adapter handler config, replace your test operator config `$MIXER_REPO/adapter/mygrpcadapter/testdata/sample_operator_cfg.yaml` with the following
+```yaml
+# handler for adapter mygrpcadapter
+apiVersion: "config.istio.io/v1alpha2"
+kind: handler
+metadata:
+ name: h1
+ namespace: istio-system
+spec:
+ adapter: mygrpcadapter
+ connection:
+  address: "{ADDRESS}" #replaces at runtime by the test
+  authentication:
+    mutual:
+      private_key: "/tmp/grpc-test-key-cert/mixer.key"
+      client_certificate: "/tmp/grpc-test-key-cert/mixer.crt"
+      ca_certificates: "/tmp/grpc-test-key-cert/ca.pem"
+ params:
+   file_path: "out.txt"
+---
+# instance for template metric
+apiVersion: "config.istio.io/v1alpha2"
+kind: instance
+metadata:
+ name: i1metric
+ namespace: istio-system
+spec:
+ template: metric
+ params:
+   value: request.size | 0
+   dimensions:
+     response_code: "200"
+---
+# rule to dispatch to handler h1
+apiVersion: "config.istio.io/v1alpha2"
+kind: rule
+metadata:
+ name: r1
+ namespace: istio-system
+spec:
+ actions:
+ - handler: h1.istio-system
+   instances:
+   - i1metric
+---
+```
+Then restart Mixer with the new config, and now communication between Mixer and adapter should be MTLS encrypted. Send sample report traffic with mixc as former step to verify that the connection works.
+
+_Note: within Istio installation, Mixer mounts a key/cert pair by default, which is generated by citadel and uses SAN/SPIFFE base on Mixer service account as identity. In release-1.1, Mixer enforces that certificate from the adapter must be of the same identity as Mixer, which could be achieved by running adapter with Mixer service account. You can load key/cert in adapter either via manual volume mount or sidecar injection. Besides MTLS, TLS is also supported if your GRPC adpater runs outside of mesh or if you are using adapter services provided by vendor. See [here](https://github.com/istio/api/blob/f0270aec284b4b5faaea4322023c249949d5a277/policy/v1beta1/cfg.proto#L448) for more detail on TLS related config._
+
+# Step 8: Cleanup
 
 Delete the `adapter/mygrpcadapter` directory
