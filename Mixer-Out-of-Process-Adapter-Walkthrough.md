@@ -831,7 +831,7 @@ The test starts a inproc mixer, provides it with all the configuration to route 
 
 # Step 7: Encrypt connection between Mixer and GRPC adapter
 
-This is an optional step. Istio provides Mutual TLS feature to secure connection between workloads, which is also supported by Mixer for connections to GRPC adpater. mygrpcadapter code already supports MTLS. It loads key/cert from files passed in by environment variables and requires Mixer to present certificate if credential is provided. To test it out, we need some sample key cert. Mixer code base already has some test key certs and we will reuse them in this step.
+This is an optional step and this feature is introduced in release 1.1. Istio provides Mutual TLS feature to secure connection between workloads, which is also supported by Mixer for connections to GRPC adpater. mygrpcadapter code already supports MTLS. It loads key/cert from files passed in by environment variables and requires Mixer to present certificate if credential is provided. To test it out, we need some sample key cert. Mixer code base already has some test key certs and we will reuse them in this step.
 ```bash
 export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
 mkdir /tmp/grpc-test-key-cert
