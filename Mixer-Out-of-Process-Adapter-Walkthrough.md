@@ -80,6 +80,189 @@ _It defines the adapter as a gRPC service that implements the service interface 
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package mygrpcadapter
+
+import (
+	"context"
+	"fmt"
+	"net"
+
+	"google.golang.org/grpc"
+
+	"istio.io/api/mixer/adapter/model/v1beta1"
+	"istio.io/istio/mixer/template/metric"
+)
+
+type (
+	// Server is basic server interface
+	Server interface {
+		Addr() string
+		Close() error
+		Run(shutdown chan error)
+	}
+
+	// MyGrpcAdapter supports metric template.
+	MyGrpcAdapter struct {
+		listener net.Listener
+		server   *grpc.Server
+	}
+)
+
+var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
+
+// HandleMetric records metric entries
+func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
+	return nil, nil
+}
+
+// Addr returns the listening address of the server
+func (s *MyGrpcAdapter) Addr() string {
+	return s.listener.Addr().String()
+}
+
+// Run starts the server run
+func (s *MyGrpcAdapter) Run(shutdown chan error) {
+	shutdown <- s.server.Serve(s.listener)
+}
+
+// Close gracefully shuts down the server; used for testing
+func (s *MyGrpcAdapter) Close() error {
+	if s.server != nil {
+		s.server.GracefulStop()
+	}
+
+	if s.listener != nil {
+		_ = s.listener.Close()
+	}
+
+	return nil
+}
+
+// NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
+func NewMyGrpcAdapter(addr string) (Server, error) {
+	if addr == "" {
+		addr = "0"
+	}
+	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
+	if err != nil {
+		return nil, fmt.Errorf("unable to listen on socket: %v", err)
+	}
+	s := &MyGrpcAdapter{
+		listener: listener,
+	}
+	fmt.Printf("listening on \"%v\"\n", s.Addr())
+	s.server = grpc.NewServer()
+	metric.RegisterHandleMetricServiceServer(s.server, s)
+	return s, nil
+}
+```
+
+Just to ensure everything is good, let's build the code
+
+```bash
+go build ./...
+```
+
+Now we have the basic skeleton of an adapter with empty implementation for interfaces for the 'metric' templates. Later steps adds the core code for this adapter.
+
+# Step 2: Write adapter configuration
+
+Since this adapter just prints the data it receives from Mixer into a file, the adapter configuration will take the path of that file as a configuration field.
+
+Create the config proto file under the 'config' dir
+
+```bash
+mkdir config
+```
+
+Create a new config.proto file inside the config directory with the following content:
+
+```proto
+syntax = "proto3";
+
+// config for mygrpcadapter
+package adapter.mygrpcadapter.config;
+
+import "gogoproto/gogo.proto";
+
+option go_package="config";
+
+// config for mygrpcadapter
+message Params {
+    // Path of the file to save the information about runtime requests.
+    string file_path = 1;
+}
+```
+
+Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the [adapter's info](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/info.proto#L23) (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
+<pre><code>
+<b>
+// nolint:lll
+// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, 
+// supported template names (metric in this case), and whether it is session or no-session based.
+//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
+</b>
+package mygrpcadapter
+
+..
+..
+</code></pre>
+
+Just to ensure everything is good, let's generate the file and build the code
+
+```bash
+go generate ./...
+go build ./...
+```
+If nothing happens on go generate, make sure protoc is installed and is in path.
+
+_Note: The protoc command is executed inside a Docker container during the `go generate` command. If you will be running `go generate` within a container during your build process, ensure the file system matches the host and that the `docker.sock` file is mounted inside your container. For example:_
+`
+docker run -v ${HOME}:${HOME} -v /var/run/docker.sock:/var/run/docker.sock -e GOPATH=${HOME}/go -w ${HOME}/workspace/youradapter -it --rm yourcontainer:tag go generate ./...
+`
+
+Let's look at the generate files.
+`config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
+
+```yaml
+# this config is created through command
+# mixgen adapter -c $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config/config.proto_descriptor -o $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config -s=false -n mygrpcadapter -t metric
+apiVersion: "config.istio.io/v1alpha2"
+kind: adapter
+metadata:
+  name: mygrpcadapter
+  namespace: istio-system
+spec:
+  description:
+  session_based: false
+  templates:
+  - metric
+  Config: .......
+```
+`Config.pb.go` is the generated go file for the configuration proto
+Adapter. `mysampleadapter.config.pb.html` is the generated documentation for the adapter.
+`Config.proto_descriptor` is an intermediate file not directly used by the adapter code.
+
+# Step 3: Link adapter config with adapter code and add business logic
+
+Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configuration
+(defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration and includes auth related code which is covered by [step 7](#step-7-encrypt-connection-between-mixer-and-grpc-adapter). `HandleMetric` contains the new changes.
+
+```golang
+// Copyright 2018 Istio Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 // nolint:lll
 // Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
 // names (metric in this case), and whether it is session or no-session based.
@@ -276,268 +459,6 @@ func NewMyGrpcAdapter(addr string) (Server, error) {
 	} else {
 		s.server = grpc.NewServer()
 	}
-	metric.RegisterHandleMetricServiceServer(s.server, s)
-	return s, nil
-}
-```
-
-Just to ensure everything is good, let's build the code
-
-```bash
-go build ./...
-```
-
-Now we have the basic skeleton of an adapter with empty implementation for interfaces for the 'metric' templates. Later steps adds the core code for this adapter.
-
-# Step 2: Write adapter configuration
-
-Since this adapter just prints the data it receives from Mixer into a file, the adapter configuration will take the path of that file as a configuration field.
-
-Create the config proto file under the 'config' dir
-
-```bash
-mkdir config
-```
-
-Create a new config.proto file inside the config directory with the following content:
-
-```proto
-syntax = "proto3";
-
-// config for mygrpcadapter
-package adapter.mygrpcadapter.config;
-
-import "gogoproto/gogo.proto";
-
-option go_package="config";
-
-// config for mygrpcadapter
-message Params {
-    // Path of the file to save the information about runtime requests.
-    string file_path = 1;
-}
-```
-
-Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the [adapter's info](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/info.proto#L23) (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
-<pre><code>
-<b>
-// nolint:lll
-// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, 
-// supported template names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
-</b>
-package mygrpcadapter
-
-..
-..
-</code></pre>
-
-Just to ensure everything is good, let's generate the file and build the code
-
-```bash
-go generate ./...
-go build ./...
-```
-If nothing happens on go generate, make sure protoc is installed and is in path.
-
-_Note: The protoc command is executed inside a Docker container during the `go generate` command. If you will be running `go generate` within a container during your build process, ensure the file system matches the host and that the `docker.sock` file is mounted inside your container. For example:_
-`
-docker run -v ${HOME}:${HOME} -v /var/run/docker.sock:/var/run/docker.sock -e GOPATH=${HOME}/go -w ${HOME}/workspace/youradapter -it --rm yourcontainer:tag go generate ./...
-`
-
-Let's look at the generate files.
-`config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
-
-```yaml
-# this config is created through command
-# mixgen adapter -c $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config/config.proto_descriptor -o $GOPATH/src/istio.io/istio/mixer/adapter/mygrpcadapter/config -s=false -n mygrpcadapter -t metric
-apiVersion: "config.istio.io/v1alpha2"
-kind: adapter
-metadata:
-  name: mygrpcadapter
-  namespace: istio-system
-spec:
-  description:
-  session_based: false
-  templates:
-  - metric
-  Config: .......
-```
-`Config.pb.go` is the generated go file for the configuration proto
-Adapter. `mysampleadapter.config.pb.html` is the generated documentation for the adapter.
-`Config.proto_descriptor` is an intermediate file not directly used by the adapter code.
-
-# Step 3: Link adapter config with adapter code and add business logic
-
-Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configuration
-(defined in `mygrpcadapter/config/config.proto`) to instantiate the file to write to. The code also prints Instances in the file configured via handler configuration. Func `HandleMetric` contains the new changes.
-
-```golang
-// Copyright 2018 Istio Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// nolint:lll
-// Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
-// names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
-
-package mygrpcadapter
-
-import (
-	"context"
-	"fmt"
-	"net"
-
-	"google.golang.org/grpc"
-
-	"bytes"
-	"istio.io/api/mixer/adapter/model/v1beta1"
-	policy "istio.io/api/policy/v1beta1"
-	"istio.io/istio/mixer/adapter/mygrpcadapter/config"
-	"istio.io/istio/mixer/template/metric"
-	"istio.io/istio/pkg/log"
-	"os"
-)
-
-type (
-	// Server is basic server interface
-	Server interface {
-		Addr() string
-		Close() error
-		Run(shutdown chan error)
-	}
-
-	// MyGrpcAdapter supports metric template.
-	MyGrpcAdapter struct {
-		listener net.Listener
-		server   *grpc.Server
-	}
-)
-
-var _ metric.HandleMetricServiceServer = &MyGrpcAdapter{}
-
-// HandleMetric records metric entries
-func (s *MyGrpcAdapter) HandleMetric(ctx context.Context, r *metric.HandleMetricRequest) (*v1beta1.ReportResult, error) {
-
-	log.Infof("received request %v\n", *r)
-	var b bytes.Buffer
-	cfg := &config.Params{}
-
-	if r.AdapterConfig != nil {
-		if err := cfg.Unmarshal(r.AdapterConfig.Value); err != nil {
-			log.Errorf("error unmarshalling adapter config: %v", err)
-			return nil, err
-		}
-	}
-
-	b.WriteString(fmt.Sprintf("HandleMetric invoked with:\n  Adapter config: %s\n  Instances: %s\n",
-		cfg.String(), instances(r.Instances)))
-
-	if cfg.FilePath == "" {
-		fmt.Println(b.String())
-	} else {
-		_, err := os.OpenFile("out.txt", os.O_RDONLY|os.O_CREATE, 0666)
-		if err != nil {
-			log.Errorf("error creating file: %v", err)
-		}
-		f, err := os.OpenFile(cfg.FilePath, os.O_APPEND|os.O_WRONLY, 0600)
-		if err != nil {
-			log.Errorf("error opening file for append: %v", err)
-		}
-
-		defer f.Close()
-
-		log.Infof("writing instances to file %s", f.Name())
-		if _, err = f.Write(b.Bytes()); err != nil {
-			log.Errorf("error writing to file: %v", err)
-		}
-	}
-
-	log.Infof("success!!")
-	return &v1beta1.ReportResult{}, nil
-}
-
-func decodeDimensions(in map[string]*policy.Value) map[string]interface{} {
-	out := make(map[string]interface{}, len(in))
-	for k, v := range in {
-		out[k] = decodeValue(v.GetValue())
-	}
-	return out
-}
-
-func decodeValue(in interface{}) interface{} {
-	switch t := in.(type) {
-	case *policy.Value_StringValue:
-		return t.StringValue
-	case *policy.Value_Int64Value:
-		return t.Int64Value
-	case *policy.Value_DoubleValue:
-		return t.DoubleValue
-	default:
-		return fmt.Sprintf("%v", in)
-	}
-}
-
-func instances(in []*metric.InstanceMsg) string {
-	var b bytes.Buffer
-	for _, inst := range in {
-		b.WriteString(fmt.Sprintf("'%s':\n"+
-			"  {\n"+
-			"		Value = %v\n"+
-			"		Dimensions = %v\n"+
-			"  }", inst.Name, decodeValue(inst.Value.GetValue()), decodeDimensions(inst.Dimensions)))
-	}
-	return b.String()
-}
-
-// Addr returns the listening address of the server
-func (s *MyGrpcAdapter) Addr() string {
-	return s.listener.Addr().String()
-}
-
-// Run starts the server run
-func (s *MyGrpcAdapter) Run(shutdown chan error) {
-	shutdown <- s.server.Serve(s.listener)
-}
-
-// Close gracefully shuts down the server; used for testing
-func (s *MyGrpcAdapter) Close() error {
-	if s.server != nil {
-		s.server.GracefulStop()
-	}
-
-	if s.listener != nil {
-		_ = s.listener.Close()
-	}
-
-	return nil
-}
-
-// NewMyGrpcAdapter creates a new IBP adapter that listens at provided port.
-func NewMyGrpcAdapter(addr string) (Server, error) {
-	if addr == "" {
-		addr = "0"
-	}
-	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", addr))
-	if err != nil {
-		return nil, fmt.Errorf("unable to listen on socket: %v", err)
-	}
-	s := &MyGrpcAdapter{
-		listener: listener,
-	}
-	fmt.Printf("listening on \"%v\"\n", s.Addr())
-	s.server = grpc.NewServer()
 	metric.RegisterHandleMetricServiceServer(s.server, s)
 	return s, nil
 }
