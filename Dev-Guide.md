@@ -433,7 +433,7 @@ docker run -tv "$PWD:/mnt" koalaman/shellcheck-alpine:v0.5.0 /mnt/tools/run_shel
 Or [install](https://github.com/koalaman/shellcheck#installing) ShellCheck (__v0.5.0__) and run it against all shell scripts:
 
 ```bash
-tools/run_shellcheck.sh
+bin/check_shell_scripts.sh
 ```
 
 #### Dealing with spaces and arrays
