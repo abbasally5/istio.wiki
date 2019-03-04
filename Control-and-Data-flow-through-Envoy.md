@@ -2,19 +2,12 @@ This article uses Istio's official [bookinfo example](https://preliminary.istio.
 
 The following is a request flow diagram for bookinfo officially provided by Istio, assuming that the DestinationRule is not configured in all services of the bookinfo application.
 
-<div class="gallery">
-    <a href="https://ws1.sinaimg.cn/large/006tNbRwgy1fvlwjd3302j31bo0ro0x5.jpg" title="Bookinfo sample">
-    <img src="https://ws1.sinaimg.cn/large/006tNbRwgy1fvlwjd3302j31bo0ro0x5.jpg">
-    </a>
-</div>
+![Bookinfo sample](https://ws1.sinaimg.cn/large/006tNbRwgy1fvlwjd3302j31bo0ro0x5.jpg)
 
 Below is a connection diagram between Istio's own components and the Bookinfo example. We can see that all HTTP connections are listening on port 9080.
 
-<div class="gallery">
-    <a href="https://ws4.sinaimg.cn/large/006tNbRwly1fyitp0jsghj31o70u0x6p.jpg" title="Bookinfo sample and Istio components connections">
-    <img src="https://ws4.sinaimg.cn/large/006tNbRwly1fyitp0jsghj31o70u0x6p.jpg">
-    </a>
-</div>
+![Bookinfo sample and Istio components connections](https://ws4.sinaimg.cn/large/006tNbRwly1fyitp0jsghj31o70u0x6p.jpg)
+
 The original image can be downloaded on [Google Drive](https://drive.google.com/open?id=19ed3_tkjf6RgGboxllMdt_Ytd5_cocib) .
 
 ## Overview of Sidecar Injection and Traffic Interception Steps
@@ -51,11 +44,8 @@ Below is an overview of the steps from Sidecar injection, Pod startup to Sidecar
 
 The following figure shows a `productpage`service access request `http://reviews.default.svc.cluster.local:9080/`, when traffic enters `reviews` the internal services, `reviews` internal services Envoy Sidecar is how to do traffic blocked the route forward. The original image can be downloaded on [Google Drive](https://drive.google.com/file/d/1n-h235tm8DnL_RqxTTA95rgGtrLkBsyr/view?usp=sharing) .
 
-<div class="gallery">
-    <a href="https://ws2.sinaimg.cn/large/006tNbRwly1fyl39icd27j31c70u04gc.jpg" title="How Envoy Proxy Working As Sidecar Proxies to Intercept and Route Traffic in Istio Service Mesh">
-    <img src="https://ws2.sinaimg.cn/large/006tNbRwly1fyl39icd27j31c70u04gc.jpg" alt="How Envoy Proxy Working As Sidecar Proxies to Intercept and Route Traffic in Istio Service Mesh by Jimmy Song">
-    </a>
-</div>
+![How Envoy Proxy Working As Sidecar Proxies to Intercept and Route Traffic in Istio Service Mesh by Jimmy Song](https://ws1.sinaimg.cn/large/00704eQkly1g0qpva0fk3j32bg1fyqkt.jpg)
+
 Before the first step, `productpage` Envoy Sidecar Pod has been selected by EDS of a request to `reviews` a Pod service of its IP address, it sends a TCP connection request.
 
 The [Envoy configuration](https://preliminary.istio.io/zh/help/ops/traffic-management/proxy-cmd/#envoy-%E9%85%8D%E7%BD%AE%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90) in the official website of Istio is to describe the process of Envoy doing traffic forwarding. The party considering the traffic of the downstream is to receive the request sent by the downstream. You need to request additional services, such as `reviews` service requests need Pod `ratings` service.
