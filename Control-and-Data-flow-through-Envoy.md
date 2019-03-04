@@ -368,7 +368,7 @@ The Endpoint can be one or more, and Envoy will route it according to certain ru
 
 **Note** : Istio 1.1 will support the `istioctl pc endpoint` command to query Endpoint.
 
-## reference
+## Reference
 
 - [Debug Envoy and Pilot - istio.io](https://preliminary.istio.io/zh/help/ops/traffic-management/proxy-cmd/)
 - [Understanding Envoy Agent Sidecar Injection and Traffic Interception in Istio Service Mesh - jimmysong.io](https://jimmysong.io/posts/envoy-sidecar-injection-in-istio-service-mesh-deep-dive/)
