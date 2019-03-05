@@ -18,7 +18,7 @@ Istio performance is measured in several different ways.
 twopod test baseline: {p90 1.2ms,  p99 2.1ms}, full istio: {p90 9.6ms, p99 13.8ms}
 Istio adds 8ms at p90 and 11ms at p99.  
 
-4. Pilot performance 1.1-RC2
+## Pilot performance 1.1-RC2 ##
 
 Pilot: 1
 Sidecars: 1600
