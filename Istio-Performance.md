@@ -32,8 +32,17 @@ Namespace Isolation: On, Sidecar resource
 * 1 VCPU peak
 * 1.4GB Memory
 
-* Proxy Memory: 60Mi
+* Proxy Memory: 70Mi
 
+Namespace Isolation: off
+* 5 VCPU peak
+* 4GB Memory
+* Proxy memory: 170Mi
+
+When NS isolation is off
+1. Pilot needs to broadcast changes to all pods and namespaces
+2. Every proxy gets more configuration. All clusters and all listeners are delivered to all sidecars.
+   That explains the difference between memory consumption.
 
 Time to get ready. < 5s
 
