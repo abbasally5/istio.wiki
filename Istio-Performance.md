@@ -20,6 +20,20 @@ Istio adds 8ms at p90 and 11ms at p99.
 
 ## Pilot performance 1.1-RC2 ##
 
+| Var | experiment 1 | experiment 2 | experiment 3| experiment 4|
+|-----|--------------|--------------|-------------|-------------|
+|Pilots| 1 | 1 | 2 | 2 | 1
+|Sidecars| 1600 | 2000 | 3000 | 1600
+|Services| 800 | 1000 | 1500 | 800
+|VirtualServices| 80 | 100 | 150 | 80
+|Gateways| 44 | 54 | 81 | 44 
+|Namespaces| 40 | 50 | 75 | 40 
+|Config Change Rate| 10/m | 12/m | 18/m| 10 /m
+| Pilot VCPU peak| 1 | 1 | 1.5 | 5 |
+| Pilot Mem| 1.4GB | 1.4GB | 1.8GB | 4GB
+| Sidecar Mem | 70MB | 80MB | 85MB | 170MB
+| Namespace Isolation | True | True | True | False | 
+
 * Pilot: 1
 * Sidecars: 1600
 * Services: 800
