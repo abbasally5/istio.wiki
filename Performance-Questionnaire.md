@@ -8,7 +8,9 @@ Scale is split across several axes
     * Number of endpoints
     * Number of services
     * Number of nodes in the cluster
-2. Amount of traffic flowing through the system
+2. Amount of ingress traffic
+2. Amount of egress traffic
+3. Amount of traffic flowing through the system
     * HTTP / HTTP2
         * request per second
         * payload size        
