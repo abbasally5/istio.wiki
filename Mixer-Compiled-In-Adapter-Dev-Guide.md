@@ -1,4 +1,4 @@
-_Note: please follow the [out-of-process adapter developer guide](https://github.com/istio/istio/wiki/Mixer-Out-Of-Process-Adapter-Dev-Guide) instead, since Mixer team is strongly suggesting out-of-process adapter architecture_
+_Note: In-process adapters have been deprecated. Please follow the [out-of-process adapter developer guide](https://github.com/istio/istio/wiki/Mixer-Out-Of-Process-Adapter-Dev-Guide) instead._
 
 This document is for developers looking to build an [adapter](https://istio.io/docs/concepts/policies-and-telemetry/#adapters)
 for Istio's Mixer. Adapters integrate Mixer with different infrastructure backends that deliver core functionality, such
