@@ -18,7 +18,7 @@ Features:
 
 Summary:
 
-This test validates that, for telemetry generated from FI, the destination workload information is all unknown. This was added in response to an issue in which the mixer Report protocol implementation was not properly accounting for attribute deletion in batches. The setup and execution mirror the reproduction detailed in https://github.com/istio/istio/issues/11151.
+This test validates that (a) telemetry is generated for injected faults and (b) that the destination workload information is all `unknown` for that telemetry (correctly reported). This was added in response to an issue in which the mixer Report protocol implementation was not properly accounting for attribute deletion in batches. The setup and execution mirror the reproduction detailed in https://github.com/istio/istio/issues/11151.
 
 Associated Issue(s):
 - https://github.com/istio/istio/issues/11151
