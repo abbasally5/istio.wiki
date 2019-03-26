@@ -23,6 +23,10 @@ This test validates that (a) telemetry is generated for injected faults and (b) 
 Associated Issue(s):
 - https://github.com/istio/istio/issues/11151
 
+Associated istio.io Task(s):
+
+None.
+
 Test Method:
 - Install Bookinfo sample
 - Configure VirtualService and Destination Rule to abort 100% of calls to `details` service, returning http status of `555`
