@@ -345,7 +345,7 @@ make pilot-test
 
 ### Health of tests
 
-You can watch the health of different tests at https://testgrid.k8s.io/istio-daily. 
+You can watch the health of different tests at https://testgrid.k8s.io/istio-postsubmits. 
 
 ### Getting coverage numbers
 
