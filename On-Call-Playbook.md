@@ -12,9 +12,10 @@ and is performed during regular working hours for your time zone.
 ## Prerequisites
 * Follow the [Istio dev guide](https://github.com/istio/istio/wiki/Dev-Guide) to set up your environment
 * Join google group [istio-users](https://groups.google.com/forum/#!forum/istio-users)
-* Join google groups [istio-on-call](https://groups.google.com/forum/#!forum/istio-oncall)
+* Join google group [istio-on-call](https://groups.google.com/forum/#!forum/istio-oncall)
 * Join the `oncall` Slack channel
 * Join the github on-call team at https://github.com/orgs/istio/teams/oncall.
+* Enable [ZenHub](https://github.com/marketplace/zenhub) on GitHub to access ZenHub U/Is.
 
 ## Responsibilities
 
@@ -33,7 +34,19 @@ and is performed during regular working hours for your time zone.
     * Race test: http://k8s-testgrid.appspot.com/istio-presubmits#circleci-racetest
     * Code coverage
 * Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
-* Help PRs be merged
+
+#### Triage Incoming Issues
+* As the on-call, it is your responsibility to do a first-line triage of issues.
+* Go to [Istio ZenHub Panel](https://github.com/istio/istio#workspaces/istio-58d18fe71b06cdd27338c362/board?notFullScreen=false&repos=74175805&showPRs=false&showClosed=false&showPipelineDescriptions=false)
+* Scroll down to the end of the "New Issues List" and start triaging new issues, from bottom to top.
+* At a minimum, assign area labels to issues, based on the potential problem area.
+  * For example, if the issue seems to be about validation web-hook or Galley, then area/config should be applied.
+* If the assignee of the bug is obvious (e.g. a failing test that was recently added by a particular author) then assign the issue directly. Otherwise leave assignee field empty (or unchanged if the assignee is already set).
+* For non-urgent issues, **Leave the milestone and priority empty**. This allows the workgroup leads to do the next level of triage.
+* If the issue is obviously urgent (i.e. a customer production outage), set its priority as P0 and assign it to the corresponding area lead or the appropriate assignee.
+  * Don't wait for people to respond to the bug. Reach out to the assignees/leads directly through Slack.
+
+#### Help PRs be merged
   * View the [Submit-Queue](http://35.197.104.17:8080/#/queue) to see what current pull-request is queued for merging and [Submit Queue Info](http://35.197.104.17:8080/#/info) for details on prioritizing test-failure fixes
   * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
 
