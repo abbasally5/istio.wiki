@@ -46,7 +46,8 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
   * Don't wait for people to respond to the bug. Reach out to the assignees/leads directly through Slack.
 
 #### Help PRs be merged
-  * View the [Submit-Queue](http://35.197.104.17:8080/#/queue) to see what current pull-request is queued for merging and [Submit Queue Info](http://35.197.104.17:8080/#/info) for details on prioritizing test-failure fixes
+  * View the [Tide Page](http://prow.istio.io/tide) to see what current pull-request is queued for merging in Tide.
+  * You can also see the Prow test status for batched PRs: [http://prow.istio.io/?repo=istio%2Fistio&type=batch](http://prow.istio.io/?repo=istio%2Fistio&type=batch).
   * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
 
 #### Monitor Communications
