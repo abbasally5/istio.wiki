@@ -6,8 +6,7 @@ for helping out users and other developers. The on-call person should prioritize
 ## Schedule
 The on-call schedule can be found [here](https://docs.google.com/spreadsheets/d/1FaHwPpad3F3hva2suJweNeTnocjKtLnbgLkyMRPzgUY/edit#gid=1475801904).
 
-On-call duty starts on Tuesday at noon PST your time zone, ends the following week on Tuesday at noon PST your time zone,
-and is performed during regular working hours for your time zone.
+On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week on Tuesday at noon PST (20:00 UTC), and is performed during regular working hours for your time zone.
 
 ## Prerequisites
 * Follow the [Istio dev guide](https://github.com/istio/istio/wiki/Dev-Guide) to set up your environment
