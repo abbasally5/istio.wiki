@@ -42,7 +42,7 @@ Keep your PRs as short as possible. If there are refactorings that you've decide
 ## Organize Into Check-Ins
 If you must check-in large changes, all in one go, then consider splitting your changes into multiple check-ins within the same pull request. This allows the reviewer to compartmentalize your changes and review them in isolation.
 
-When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly ensure spot that his feedback is being incorporated.
+When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly spot that his feedback is being incorporated.
 
 ## Add Tests! (i.e. Does it actually work?)
 Whatever the issue you're fixing, add tests! Adding tests are the best way to convince the reviewer that what you're doing actually works. It also makes sure that you the product will not regress and the issue will not occur again.
