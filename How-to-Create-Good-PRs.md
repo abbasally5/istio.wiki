@@ -45,7 +45,7 @@ If you must check-in large changes, all in one go, then consider splitting your 
 When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly spot that his feedback is being incorporated.
 
 ## Add Tests! (i.e. Does it actually work?)
-Whatever the issue you're fixing, add tests! Adding tests are the best way to convince the reviewer that what you're doing actually works. It also makes sure that you the product will not regress and the issue will not occur again.
+Whatever the issue you're fixing, add tests! Adding tests are the best way to convince the reviewer that what you're doing actually works. It also makes sure that the product will not regress and the issue will not occur again.
 
 It is crucial to add the right type of tests. If the issue you are fixing is due to a particular library (e.g. cache library race condition causing cache poisoning), it is perfectly reasonable to write a small unit-test to avoid the regression.
 
