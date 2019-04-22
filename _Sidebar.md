@@ -8,8 +8,8 @@
 
 - [Guide](Dev-Guide)
 - [Conventions](Dev-Conventions)
-- [Writing Good Pull Requests](How-to-Create-Good-PRs)
-- [Reviewing and Merging Pull Requests](Reviewing-and-Merging-Pull-Requests)
+- [Writing Good Pull Requests](Writing-Good-Pull-Requests)
+- [Reviewing Pull Requests](Reviewing-Pull-Requests)
 - [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
