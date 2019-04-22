@@ -1,7 +1,7 @@
 One of the biggest bottlenecks we have in Istio is PR reviews. By creating good PRs, you can help the reviewers go through your PR easily and get it checked-in quickly. This is a set of guidelines for creating good pull requests.
 
 ## Communicate Before Hand (i.e. Why are you doing this?)
-It sucks when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafter and authored PR and start over.
+It sucks when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafted and authored PR and start over.
 
 If you communicate your intent for the change to the reviewer beforehand and agree on the design, there is much less of a chance for outright rejection of PRs, or substantial change requests. It also gives an opportunity for the reviewer to think about the problem and think about how the system behavior would change, before they start reviewing the code.
 
