@@ -10,11 +10,10 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
 
 ## Prerequisites
 * Follow the [Istio dev guide](https://github.com/istio/istio/wiki/Dev-Guide) to set up your environment
-* Join the Discuss Istio Board [istio-users](https://discuss.istio.io/)
-* Join google group [istio-on-call](https://groups.google.com/forum/#!forum/istio-oncall)
+* Join [discuss.istio.io](https://discuss.istio.io/)
+* Join [istio-on-call@](https://groups.google.com/forum/#!forum/istio-oncall) Google group.
 * Join the `oncall` Slack channel
-* ~~Join the github on-call team at https://github.com/orgs/istio/teams/oncall.~~ (I don't think this is used).
-* Enable [ZenHub](https://github.com/marketplace/zenhub) on GitHub to access ZenHub U/Is.
+* Enable [ZenHub](https://github.com/marketplace/zenhub) on GitHub to access ZenHub UIs.
 
 ## Responsibilities
 
