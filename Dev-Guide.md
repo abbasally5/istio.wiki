@@ -85,9 +85,8 @@ The Istio GitHub repository contains an up-to-date `vendor` directory, which con
 ### Setting up Kubernetes
 
 If you are working on Istio in a Kubernetes environment, we require
-Kubernetes version 1.7.3 or higher. Follow the steps outlined in the
-_prerequisites_ section in the
-[Istio Quick Start](https://istio.io/docs/setup/kubernetes/quick-start.html)
+Kubernetes version 1.7.3 or higher. Follow the steps outlined 
+[here](https://istio.io/docs/setup/kubernetes/prepare/)
 to setup a Kubernetes cluster with Minikube, or launch a cluster in IBM
 Cloud Container Service, Google Kubernetes Engine or OpenShift.
 
@@ -422,7 +421,7 @@ Follow [Google's shell style guide](https://google.github.io/styleguide/shell.xm
 
 [ShellCheck](https://www.shellcheck.net) is a static analysis tool for shell scripts.
 
-CircleCI is configured to [run the tool against all shell scripts](https://github.com/istio/istio/blob/master/tools/run_shellcheck.sh) in the istio/istio repository.
+CircleCI is configured to [run the tool against all shell scripts](https://github.com/istio/istio/blob/master/bin/check_shell_scripts.sh) in the istio/istio repository.
 
 Locally, you can run via docker:
 

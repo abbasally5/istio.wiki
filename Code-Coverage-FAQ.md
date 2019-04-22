@@ -1,5 +1,5 @@
 # How does it work?
-The job runs all tests under [`istio.io/istio`](https://github.com/istio/istio/) twice, except those that are blacklisted in [`codecov.skip`](https://github.com/istio/istio/blob/master/codecov.skip). They include all unit tests and those using the [new integration test framework](https://github.com/istio/istio/tree/master/tests/integration2) using a local environment.
+The job runs all tests under [`istio.io/istio`](https://github.com/istio/istio/) twice, except those that are blacklisted in [`codecov.skip`](https://github.com/istio/istio/blob/master/codecov.skip). They include all unit tests and those using the [integration test framework](https://github.com/istio/istio/tree/master/tests/integration) using a local environment.
 
 In the first pass, the tests are run at the PR head. In the second run the tests are run at the PR base (determined using an github API). A [go test](https://github.com/istio/istio/tree/master/tests/codecov) then compares the delta of these coverage results, and fails if any file coverage is dropped beyond the pre-configured [`codecov.threshold`](https://github.com/istio/istio/blob/master/codecov.threshold), which defines the default istio-wide threshold, and per package/file override. 
 

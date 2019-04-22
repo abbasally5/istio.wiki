@@ -10,7 +10,7 @@ $ kubectl edit deployment -n istio-system istio-mixer
 - Setup multiple pilot, mixers
 - Tweak/tune the istio config map to only use what you need
 
-### [Automatic proxy injection](https://istio.io/docs/setup/kubernetes/sidecar-injection.html#automatic-sidecar-injection)
+### [Automatic proxy injection](https://istio.io/docs/setup/kubernetes/additional-setup/sidecar-injection/#automatic-sidecar-injection)
 
 Automatic proxy injection is implemented as a webhook using Kubernetes MutatingWebhook. Its stateless, depending only on the injection template and mesh configuration configmaps as well as the to-be-injected pod object. As such, it can be easily horizontally scaled, either manually via the [deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#scaling-a-deployment) object, or automatically via a [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 

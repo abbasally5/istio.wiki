@@ -54,7 +54,7 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
 * Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
 
 #### Improve Istio and Learn
-* Work with the subject matter experts and contribute to the troubleshooting guides on [istio.io](https://istio.io/help/troubleshooting.html).
+* Work with the subject matter experts and contribute to the ops guide on [istio.io](https://istio.io/help/ops).
 * If you find something lacking in the on-call process, create a PR to update this document, send it to the [leads of the Test & Release working group](https://github.com/istio/community/blob/master/WORKING-GROUPS.md#test-and-release).
 
 
