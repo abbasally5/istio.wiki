@@ -12,8 +12,8 @@
 
 Writing Code
 
-- [Development Conventions](Dev-Conventions)
-- [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
+- [Development Conventions](Development-Conventions)
+- [Writing Fast and Lean Code](Writing-Fast-and-Lean-Code)
 - [Writing Reference Docs](Writing-Reference-Docs)
 
 Pull Requests
