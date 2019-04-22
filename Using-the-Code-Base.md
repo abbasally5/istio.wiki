@@ -1,0 +1,223 @@
+This document helps you get starting using the Istio code base.
+If you follow this guide and find some problem, please take
+a few minutes to update this page.
+
+- [Building the code](#building-the-code)
+- [Building and pushing the containers](#building-and-pushing-the-containers)
+- [Building and pushing a specific container](#building-and-pushing-a-container)
+- [Building the Istio manifests](#building-the-istio-manifests)
+- [Cleaning outputs](#cleaning-outputs)
+- [Debug an Istio container with Delve](#debug-an-istio-container-with-delve)
+- [Running tests](#running-tests)
+- [Health of tests](#health-of-tests)
+- [Getting coverage numbers](#getting-coverage-numbers)
+- [Auto-formatting source code](#auto-formatting-source-code)
+- [Running the linters](#running-the-linters)
+- [Running race detection tests](#running-race-detection-tests)
+- [Adding dependencies](#adding-dependencies)
+- [About testing](#about-testing)
+
+## Building the code
+
+To build Pilot, Mixer, and Citadel and Galley for your host architecture, run
+
+```bash
+make
+```
+
+This build command figures out what it needs to do and does not need any
+input from you.
+
+To build those components with debugger information so that a debugger such as
+[Delve](https://github.com/derekparker/delve) can be used to debug them, run
+
+
+```bash
+make DEBUG=1
+```
+
+*TIP*: To speed up consecutive builds of the project, run the following
+command instead:
+
+```bash
+GOBUILDFLAGS=-i make
+```
+
+`GOBUILDFLAGS=-i` causes our build system to build with `go build -i`, that
+results in significant improvements of the overall build time. Note that
+the use of `-i` flag causes Go to cache intermediate results in
+`$GOPATH/pkg/`. Depending on the situation, this behaviour may be
+undesirable as Golang may not erase out of date artifacts from the
+cache. In such a situation, erase the contents of `$GOPATH/pkg/` manually
+before rebuilding the code.
+
+## Building and pushing the containers
+
+Build the containers in your local docker cache:
+
+```bash
+make docker
+```
+
+To build the containers with the debugger information so that they can be
+debugged with a debugger such as [Delve](https://github.com/derekparker), run
+
+```bash
+make DEBUG=1 docker
+```
+
+Push the containers to your registry:
+
+```bash
+make push
+```
+
+## Building and pushing a specific container.
+
+If you want to make a local change and test some component, say citadel, you
+could do:
+
+Under istio/istio repo
+
+```bash
+pwd
+```
+The path should be
+
+```bash
+.../src/istio.io/istio
+```
+
+Set up environment variables HUB and TAG by
+```bash
+export HUB=docker.io/yourrepo
+export TAG=citadel
+```
+
+Make some local change of CA code, then build citadel
+
+```bash
+bin/gobuild.sh istio_ca istio.io/istio/pkg/version ./security/cmd/istio_ca
+```
+
+Note: for other images, check Makefile for more info.
+
+And move this file to docker_temp repo
+```bash
+cp istio_ca $GOPATH/out/linux_amd64/release/docker_temp
+```
+
+Push docker image
+```bash
+make push.docker.citadel
+```
+
+## Building the Istio manifests
+
+Use the following command to build the yaml files:
+
+```bash
+make generate_yaml
+```
+
+## Cleaning outputs
+
+You can delete any build artifacts with:
+
+```bash
+make clean
+```
+
+## Debug an Istio container with Delve
+
+To debug an Istio container with Delve in a Kubernetes environment:
+
+* Locate the Kubernetes node on which your container is running.
+* Make sure that the node has Go tool installed as described in above.
+* Make sure the node has [Delve installed](https://github.com/derekparker/delve/tree/master/Documentation/installation).
+* Clone the Istio repo from which your debuggable executables
+   have been built onto the node.
+* Log on to the node and find out the process id that you'd like to debug. For
+   example, if you want to debug Pilot, the process name is pilot-discovery.
+   Issue command ```ps -ef | grep pilot-discovery``` to find the process id.
+* Issue the command ```sudo dlv attach <pilot-pid>``` to start the debug
+   session.
+
+You may find this [Delve tutorial](http://blog.ralch.com/tutorial/golang-debug-with-delve/) is useful.
+
+Alternatively, you can use [Squash](https://github.com/solo-io/squash) with
+Delve to debug your container. You may need to modify the Istio Dockerfile to
+use a base image such as alpine (versus scratch in Pilot Dockerfiles). One of
+the benefits of using Squash is that you don't need to install Go tool and Delve
+on every Kubernetes nodes.
+
+## Running tests
+
+You can run all the available tests with:
+
+```bash
+make test
+```
+
+*Note on Pilot unit tests:* The envoy related tests may fail on MacOS due to envoy binary being out of date.
+
+```bash
+make pilot-test
+```
+
+## Health of tests
+
+You can watch the health of different tests at https://testgrid.k8s.io/istio-postsubmits. 
+
+## Getting coverage numbers
+
+You can get the current unit test coverage numbers on your local repo by going to the top of the repo and entering:
+
+```bash
+make coverage
+```
+
+## Auto-formatting source code
+
+You can automatically format the source code to follow our conventions by going to the
+top of the repo and entering:
+
+```bash
+make format
+```
+
+## Running the linters
+
+You can run all the linters we require on your local repo by going to the top of the repo and entering:
+
+```bash
+make lint
+# To run only on your local changes
+bin/linters.sh -s HEAD^
+```
+
+## Race detection tests
+
+You can run the test suite using the Go race detection tools using:
+
+```bash
+make racetest
+```
+
+## Adding dependencies
+
+Please see [the Vendor FAQ](https://github.com/istio/istio/wiki/Vendor-FAQ#how-do-i-add--change-a-dependency)
+
+## About testing
+
+Before sending pull requests you should at least make sure your changes have
+passed both unit and integration tests. We only merge pull requests when
+**all** tests are passing.
+
+- Unit tests should be fully hermetic
+  - Only access resources in the test binary.
+- All packages and any significant files require unit tests.
+- Unit tests are written using the standard Go testing package.
+- The preferred method of testing multiple scenarios or input is
+  [table driven testing](https://github.com/golang/go/wiki/TableDrivenTests)
+- Concurrent unit test runs must pass.

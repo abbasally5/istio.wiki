@@ -25,7 +25,7 @@ If you've written a great new Mixer adapter and you'd like to make it available 
 
 3. **Build your component**. Building your component should result in a `.pb.html` file which holds the documentation for your component. You need to commit that `.pb.html` file to a public Git repo so that the Istio documentation machinery can find it. 
 
-3. **Register your adapter or template**. Once you have checked in the `.pb.html` file to your public Git repo, you need to head over to [istio/istio.io](https://github.com/istio.io) and create a PR that adds your repo's address to the REPOS variable in the `scripts/grab_reference_docs.sh` script. Once your PR is committed, the Istio documentation machinery will eventually run, discover your repo, then find your `.pb.html` file, and publish it to istio.io alongside all the other adapters.
+3. **Register your adapter or template**. Once you have checked in the `.pb.html` file to your public Git repo, you need to head over to [istio/istio.io](https://github.com/istio/istio.io) and create a PR that adds your repo's address to the REPOS variable in the `scripts/grab_reference_docs.sh` script. Once your PR is committed, the Istio documentation machinery will eventually run, discover your repo, then find your `.pb.html` file, and publish it to istio.io alongside all the other adapters.
 
 Here's [an example](https://preliminary.istio.io/docs/reference/config/policy-and-telemetry/adapters/wavefront/)
 of what all these annotations end up looking like once the docs are published.

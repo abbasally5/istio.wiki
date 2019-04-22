@@ -4,13 +4,25 @@
 - [On-Call Playbook](On-Call%20Playbook)
 
 <details open>
-  <summary>Dev</summary>
+  <summary>Dev Guide</summary>
 
-- [Guide](Dev-Guide)
-- [Conventions](Dev-Conventions)
+- [Preparing for Development](Preparing-for-Development)
+- [GitHub Workflow](GitHub-Workflow)
+- [Using the Code Base](Using-the-Code-Base)
+
+Writing Code
+
+- [Development Conventions](Dev-Conventions)
+- [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
+- [Writing Reference Docs](Writing-Reference-Docs)
+
+Pull Requests
+
 - [Writing Good Pull Requests](Writing-Good-Pull-Requests)
 - [Reviewing Pull Requests](Reviewing-Pull-Requests)
-- [Writing Fast and Lean Code](Dev-Writing-Fast-and-Lean-Code)
+
+Misc
+
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
