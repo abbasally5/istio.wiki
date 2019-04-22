@@ -1,0 +1,54 @@
+# How to Create Good PRs 
+
+One of the biggest bottlenecks we have in Istio is PR reviews. By creating good PRs, you can help the reviewers go through your PR easily and get it checked-in quickly. This is a set of guidelines for creating good pull requests.
+
+## Communicate Before Hand (i.e. Why are you doing this?)
+It sucks when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafter and authored PR and start over.
+
+If you communicate your intent for the change to the reviewer beforehand and agree on the design, there is much less of a chance for outright rejection of PRs, or substantial change requests. It also gives an opportunity for the reviewer to think about the problem and think about how the system behavior would change, before they start reviewing the code.
+
+A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR to understand that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
+
+## Open A Bug To Track
+Unless the PR is trivial, it is a good idea to open a bug to track the issue first. Especially if this is for fixing a bug. This allows capturing more detailed analysis (and repro steps if this is a bug) separately. It can also be used to track multiple PRs against the same problem.
+
+
+## Add A Good Explanation (i.e. What exactly are you doing?)
+If you just write a cryptic title and nothing else, there is not much to go with for the reviewer. He will need to reconstruct what you're trying to accomplish from your code, which is not an easy task.
+
+Writing good, short, to the point explanation of what is going in your PR is extremely useful for the reviewer. If there are multiple things going on (i.e. a needed refactoring, a trivial bug fix you happened to catch along the way, an issue that you found for which you're adding a TODO for), add these as bullet-points in your PR description.
+
+This not only helps the reviewer, but also people that are looking at the repo history, trying to figure out what has changed in a particular pull request.
+
+**Do:**
+```
+Subject: Fix bug(#449) that causes Foo component to crash when flag is not set.
+Description:
++ This is caused by an off-by-one failure during iteration of nukes to launch.
++ Also fixed a race condition by adding a lock on the trigger mechanism that caused concurrent launches that caused a crash in the silo.
++ Adding a TODO for refactoring the code as well, as the cold war is over and we don't need this particular
+defense mechanism anymore.
+```
+
+**Don't**
+```
+Subject: Fix minor bug.
+Description:
+```
+
+## Keep It Short
+The shorter the PR, the easier to review. Reviewing a PR requires the reviewer to understand how the system behavior is being changed. With bigger PRs, this becomes harder to understand, especially with the diff based nature of the review tools.
+
+Keep your PRs as short as possible. If there are refactorings that you've decided to do along the way, move them to a separate PR.
+
+## Organize Into Check-Ins
+If you must check-in large changes, all in one go, then consider splitting your changes into multiple check-ins within the same pull request. This allows the reviewer to compartmentalize your changes and review them in isolation.
+
+When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly ensure spot that his feedback is being incorporated.
+
+## Add Tests! (i.e. Does it actually work?)
+Whatever the issue you're fixing, add tests! Adding tests are the best way to convince the reviewer that what you're doing actually works. It also makes sure that you the product will not regress and the issue will not occur again.
+
+It is crucial to add the right type of tests. If the issue you are fixing is due to a particular library (e.g. cache library race condition causing cache poisoning), it is perfectly reasonable to write a small unit-test to avoid the regression.
+
+However, if the issue is larger scoped (e.g. change in product behavior), then it is important to add the right integration or end-to-end test to verify the behavior.
