@@ -2,6 +2,7 @@ One of the biggest bottlenecks we have in Istio is PR reviews. By creating good 
 
 - [Communicate beforehand](#communicate-beforehand-ie-why-are-you-doing-this)
 - [Open a tracking issue](#open-a-tracking-issue)
+- [Use Work-in-progress PRs for early feedback](#use-work-in-progress-prs-for-early-feedback)
 - [Add a good explanation](#add-a-good-explanation-ie-what-exactly-are-you-doing)
 - [Keep it short](#keep-it-short)
 - [Organize into checkins](#organize-into-checkins)
@@ -13,17 +14,19 @@ It's awful when a reviewer rejects your PR, or objects to your design. You now h
 
 If you communicate your intent for the change to the reviewer beforehand and agree on the design, there is much less of a chance of outright rejection of PRs, or substantial change requests. It also gives an opportunity for the reviewer to think about the problem and think about how the system behavior would change, before they start reviewing the code.
 
-A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
-
 ## Open a tracking issue
 
 Unless the PR is trivial, it is a good idea to open a bug to track the issue first. Especially if this is for fixing a bug. This allows capturing more detailed analysis (and repro steps if this is a bug) separately. It can also be used to track multiple PRs against the same problem.
+
+## Use Work-in-progress PRs for early feedback
+
+A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
 
 ## Add a good explanation (i.e. what exactly are you doing?)
 
 If you just write a cryptic title and nothing else, there is not much to go with for the reviewer. The reviewer will need to reconstruct what you're trying to accomplish from your code, which is not an easy task.
 
-Writing a good, short, to the point explanation of what is going in your PR is extremely useful for the reviewer. If there are multiple things going on (i.e. a needed refactoring, a trivial bug fix you happened to catch along the way, an issue that you found for which you're adding a TODO for), add these as bullet-points in your PR description.
+Writing a good, short, to the point explanation of what is going in your commits is extremely useful for the reviewer. If there are multiple things going on (i.e. a needed refactoring, a trivial bug fix you happened to catch along the way, an issue that you found for which you're adding a TODO for), add these as bullet-points in your PR description.
 
 This not only helps the reviewer, but also people that are looking at the repo history, trying to figure out what has changed in a particular pull request.
 
