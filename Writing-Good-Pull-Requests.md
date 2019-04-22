@@ -6,7 +6,7 @@ One of the biggest bottlenecks we have in Istio is PR reviews. By creating good 
 - [Add a good explanation](#add-a-good-explanation-ie-what-exactly-are-you-doing)
 - [Keep it short](#keep-it-short)
 - [Organize into checkins](#organize-into-checkins)
-- [Add tests](#add-tests-ie-does-it-actually-work)
+- [Add tests!](#add-tests-ie-does-it-actually-work)
 
 ## Communicate beforehand (i.e. why are you doing this?)
 
