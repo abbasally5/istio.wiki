@@ -1,10 +1,13 @@
 One of the biggest bottlenecks we have in Istio is PR reviews. By creating good PRs, you can help the reviewers go through your PR easily and get it checked-in quickly. This is a set of guidelines for creating good pull requests.
 
-- [Communicate beforehand](#communicate-beforehand)
-- [Open a tracking issue](#open-issue)
-- [Add a good explanation](#add-explanation)
+- [Communicate beforehand](#communicate-beforehand-ie-why-are-you-doing-this)
+- [Open a tracking issue](#open-a-tracking-issue)
+- [Add a good explanation](#add-a-good-explanation-ie-what-exactly-are-you-doing)
+- [Keep it short](#keep-it-short)
+- [Organize into checkins](#organize-into-checkins)
+- [Add tests](#add-tests-ie-does-it-actually-work)
 
-## Communicate beforehand (i.e. why are you doing this?) {#communicate-beforehand}
+## Communicate beforehand (i.e. why are you doing this?)
 
 It's awful when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafted and authored PR and start over.
 
@@ -12,11 +15,11 @@ If you communicate your intent for the change to the reviewer beforehand and agr
 
 A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
 
-## Open a tracking issue {#open-issue}
+## Open a tracking issue
 
 Unless the PR is trivial, it is a good idea to open a bug to track the issue first. Especially if this is for fixing a bug. This allows capturing more detailed analysis (and repro steps if this is a bug) separately. It can also be used to track multiple PRs against the same problem.
 
-## Add a good explanation (i.e. what exactly are you doing?) {#add-explanation}
+## Add a good explanation (i.e. what exactly are you doing?)
 
 If you just write a cryptic title and nothing else, there is not much to go with for the reviewer. The reviewer will need to reconstruct what you're trying to accomplish from your code, which is not an easy task.
 
@@ -40,17 +43,20 @@ Subject: Fix minor bug.
 Description:
 ```
 
-## Keep It Short
+## Keep it short
+
 The shorter the PR, the easier to review. Reviewing a PR requires the reviewer to understand how the system behavior is being changed. With bigger PRs, this becomes harder to understand, especially with the diff based nature of the review tools.
 
 Keep your PRs as short as possible. If there are refactorings that you've decided to do along the way, move them to a separate PR.
 
-## Organize Into Check-Ins
+## Organize into checkins
+
 If you must check-in large changes, all in one go, then consider splitting your changes into multiple check-ins within the same pull request. This allows the reviewer to compartmentalize your changes and review them in isolation.
 
 When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly spot that his feedback is being incorporated.
 
-## Add Tests! (i.e. Does it actually work?)
+## Add tests! (i.e. does it actually work?)
+
 Whatever the issue you're fixing, add tests! Adding tests are the best way to convince the reviewer that what you're doing actually works. It also makes sure that the product will not regress and the issue will not occur again.
 
 It is crucial to add the right type of tests. If the issue you are fixing is due to a particular library (e.g. cache library race condition causing cache poisoning), it is perfectly reasonable to write a small unit-test to avoid the regression.
