@@ -1,6 +1,10 @@
 One of the biggest bottlenecks we have in Istio is PR reviews. By creating good PRs, you can help the reviewers go through your PR easily and get it checked-in quickly. This is a set of guidelines for creating good pull requests.
 
-## Communicate Beforehand (i.e. Why are you doing this?)
+- [Communicate beforehand](#communicate-beforehand)
+- [Open a tracking issue](#open-issue)
+- [Add a good explanation](#add-explanation)
+
+## Communicate beforehand (i.e. why are you doing this?) {#communicate-beforehand}
 
 It's awful when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafted and authored PR and start over.
 
@@ -8,15 +12,15 @@ If you communicate your intent for the change to the reviewer beforehand and agr
 
 A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
 
-## Open A Bug To Track
+## Open a tracking issue {#open-issue}
 
 Unless the PR is trivial, it is a good idea to open a bug to track the issue first. Especially if this is for fixing a bug. This allows capturing more detailed analysis (and repro steps if this is a bug) separately. It can also be used to track multiple PRs against the same problem.
 
-## Add A Good Explanation (i.e. What exactly are you doing?)
+## Add a good explanation (i.e. what exactly are you doing?) {#add-explanation}
 
 If you just write a cryptic title and nothing else, there is not much to go with for the reviewer. The reviewer will need to reconstruct what you're trying to accomplish from your code, which is not an easy task.
 
-Writing good, short, to the point explanation of what is going in your PR is extremely useful for the reviewer. If there are multiple things going on (i.e. a needed refactoring, a trivial bug fix you happened to catch along the way, an issue that you found for which you're adding a TODO for), add these as bullet-points in your PR description.
+Writing a good, short, to the point explanation of what is going in your PR is extremely useful for the reviewer. If there are multiple things going on (i.e. a needed refactoring, a trivial bug fix you happened to catch along the way, an issue that you found for which you're adding a TODO for), add these as bullet-points in your PR description.
 
 This not only helps the reviewer, but also people that are looking at the repo history, trying to figure out what has changed in a particular pull request.
 
