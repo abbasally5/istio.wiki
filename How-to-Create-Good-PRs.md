@@ -3,7 +3,7 @@ One of the biggest bottlenecks we have in Istio is PR reviews. By creating good 
 ## Communicate Before Hand (i.e. Why are you doing this?)
 It sucks when a reviewer rejects your PR, or objects to your design. You now have to throw away your carefully crafted and authored PR and start over.
 
-If you communicate your intent for the change to the reviewer beforehand and agree on the design, there is much less of a chance for outright rejection of PRs, or substantial change requests. It also gives an opportunity for the reviewer to think about the problem and think about how the system behavior would change, before they start reviewing the code.
+If you communicate your intent for the change to the reviewer beforehand and agree on the design, there is much less of a chance of outright rejection of PRs, or substantial change requests. It also gives an opportunity for the reviewer to think about the problem and think about how the system behavior would change, before they start reviewing the code.
 
 A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR to understand that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
 
