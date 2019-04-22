@@ -1,5 +1,3 @@
-# How to Create Good PRs 
-
 One of the biggest bottlenecks we have in Istio is PR reviews. By creating good PRs, you can help the reviewers go through your PR easily and get it checked-in quickly. This is a set of guidelines for creating good pull requests.
 
 ## Communicate Before Hand (i.e. Why are you doing this?)
