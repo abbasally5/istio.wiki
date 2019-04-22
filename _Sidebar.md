@@ -10,25 +10,26 @@
 - [GitHub Workflow](GitHub-Workflow)
 - [Using the Code Base](Using-the-Code-Base)
 
-- Writing Code
-    - [Development Conventions](Development-Conventions)
-    - [Writing Fast and Lean Code](Writing-Fast-and-Lean-Code)
-    - [Writing Reference Docs](Writing-Reference-Docs)
+    **Writing Code**
 
-- Pull Requests
+- [Development Conventions](Development-Conventions)
+- [Writing Fast and Lean Code](Writing-Fast-and-Lean-Code)
+- [Writing Reference Docs](Writing-Reference-Docs)
 
-    - [Writing Good Pull Requests](Writing-Good-Pull-Requests)
-    - [Reviewing Pull Requests](Reviewing-Pull-Requests)
+    **Pull Requests**
 
-- Misc
+- [Writing Good Pull Requests](Writing-Good-Pull-Requests)
+- [Reviewing Pull Requests](Reviewing-Pull-Requests)
 
-    - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
-    - [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
-    - [Vendor FAQ](Vendor-FAQ)
-    - [Code Coverage FAQ](Code-Coverage-FAQ)
-    - [Working with CircleCI](Working-with-CircleCI)
-    - [Working with Prow](Working-with-Prow)
-    - [Developing with Minikube](Developing-with-minikube)
+    **Misc**
+
+- [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
+- [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
+- [Vendor FAQ](Vendor-FAQ)
+- [Code Coverage FAQ](Code-Coverage-FAQ)
+- [Working with CircleCI](Working-with-CircleCI)
+- [Working with Prow](Working-with-Prow)
+- [Developing with Minikube](Developing-with-minikube)
 
 </details>
 
