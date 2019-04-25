@@ -5,7 +5,7 @@ One of the biggest bottlenecks we have in Istio is PR reviews. By creating good 
     - [Use work-in-progress PRs for early feedback](#use-work-in-progress-prs-for-early-feedback)
 - [Add a good explanation](#add-a-good-explanation-ie-what-exactly-are-you-doing)
 - [Keep it short](#keep-it-short)
-- [Organize into checkins](#organize-into-checkins)
+- [Organize into commits](#organize-into-commits)
 - [Add tests!](#add-tests-ie-does-it-actually-work)
 
 ## Communicate beforehand (i.e. why are you doing this?)
@@ -20,7 +20,7 @@ Unless the PR is trivial, it is a good idea to open a bug to track the issue fir
 
 ### Use work-in-progress PRs for early feedback
 
-A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for check-in yet, and will not allow accidental merging.
+A good way to communicate before investing too much time is to create a "Work-in-progress" PR and share it with your reviewers. The standard way of doing this is to add a "WIP:" prefix in your PR's title. This will let people looking at your PR know that it is not well baked yet. Our infrastructure also understands that the PR is not ready for merging yet, and will not allow accidental merging.
 
 ## Add a good explanation (i.e. what exactly are you doing?)
 
@@ -52,11 +52,11 @@ The shorter the PR, the easier to review. Reviewing a PR requires the reviewer t
 
 Keep your PRs as short as possible. If there are refactorings that you've decided to do along the way, move them to a separate PR.
 
-## Organize into checkins
+## Organize into commits
 
-If you must check-in large changes, all in one go, then consider splitting your changes into multiple check-ins within the same pull request. This allows the reviewer to compartmentalize your changes and review them in isolation.
+If you must merge large changes, all in one go, then consider splitting your changes into multiple commits within the same pull request. This allows the reviewer to compartmentalize your changes and review them in isolation.
 
-When making changes that are requested by your reviewers, add them as additional check-ins, instead of squashing it into the original. This allows the reviewer to quickly spot that his feedback is being incorporated.
+When making changes that are requested by your reviewers, add them as additional commits, instead of squashing it into the original. This allows the reviewer to quickly spot that his feedback is being incorporated.
 
 ## Add tests! (i.e. does it actually work?)
 
