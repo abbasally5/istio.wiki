@@ -2,7 +2,7 @@
 - [Welcome](Home)
 - [Daily Builds](Daily%20Builds)
 - [On-Call Playbook](On-Call%20Playbook)
-- [CNCF Dashboards](CNCF%20Dashboards)
+- [Project Dashboards](Project%20Dashboards)
 
 *Dev Environment*
 
@@ -39,8 +39,6 @@
 - [Attribute Generating Adapter Walkthrough](Out-of-process-Attribute-Generating-Adapter-Developer-Walkthrough)
 - [Route Directive Adapter Development Guide](Route-directive-adapter-development-guide)
 - [Out of Tree Adapter Walkthrough](Mixer-Out-of-Tree-Adapter-Walkthrough)
-- [Legacy Compiled-in Adapter Dev Guide](Mixer-Compiled-In-Adapter-Dev-Guide)
-- [Legacy Compiled-in Adapter Walkthrough](Mixer-Compiled-In-Adapter-Walkthrough)
 - [Running a Local Instance](Mixer-Running-a-Local-Instance)
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
