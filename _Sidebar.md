@@ -10,6 +10,7 @@
 - [Preparing for Development](Preparing-for-Development)
 - [GitHub Workflow](GitHub-Workflow)
 - [Using the Code Base](Using-the-Code-Base)
+- [Developing with Minikube](Developing-with-minikube)
 
 *Writing Code*
 
@@ -22,15 +23,19 @@
 - [Writing Good Pull Requests](Writing-Good-Pull-Requests)
 - [Reviewing Pull Requests](Reviewing-Pull-Requests)
 
+*Performance*
+
+- [Istio Performance](Istio-Performance)
+- [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
+- [Performance Questionnaire](Performance-Questionnaire)
+
 *Misc*
 
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
-- [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Vendor FAQ](Vendor-FAQ)
 - [Code Coverage FAQ](Code-Coverage-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
-- [Developing with Minikube](Developing-with-minikube)
 
 <details>
   <summary>Mixer</summary>
