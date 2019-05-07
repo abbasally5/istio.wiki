@@ -2,9 +2,9 @@
 - [Welcome](Home)
 - [Daily Builds](Daily%20Builds)
 - [On-Call Playbook](On-Call%20Playbook)
+- [CNCF Dashboards](CNCF%20Dashboards)
 
-<details open>
-  <summary>Dev Guide</summary>
+*Dev Environment*
 
 - [Preparing for Development](Preparing-for-Development)
 - [GitHub Workflow](GitHub-Workflow)
@@ -30,8 +30,6 @@
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
 - [Developing with Minikube](Developing-with-minikube)
-
-</details>
 
 <details>
   <summary>Mixer</summary>
