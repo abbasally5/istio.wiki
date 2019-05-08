@@ -36,6 +36,7 @@
 - [Code Coverage FAQ](Code-Coverage-FAQ)
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
+- [Working with discuss.istio.io](Working-with-discuss.istio.io)
 
 <details>
   <summary>Mixer</summary>
