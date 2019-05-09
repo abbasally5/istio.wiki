@@ -24,7 +24,10 @@
 
 *Testing*
 - [Istio Test Framework](Istio-Test-Framework)
+- [Working with CircleCI](Working-with-CircleCI)
+- [Working with Prow](Working-with-Prow)
 - [Test Grid](The-Test-Grid)
+- [Code Coverage FAQ](Code-Coverage-FAQ)
 
 *Performance*
 
@@ -36,9 +39,6 @@
 
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Vendor FAQ](Vendor-FAQ)
-- [Code Coverage FAQ](Code-Coverage-FAQ)
-- [Working with CircleCI](Working-with-CircleCI)
-- [Working with Prow](Working-with-Prow)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
 
 <details>
