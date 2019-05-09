@@ -3,7 +3,6 @@
 - [Daily Builds](Daily%20Builds)
 - [On-Call Playbook](On-Call%20Playbook)
 - [Project Dashboards](Project%20Dashboards)
-- [Test Grid](The%20Test%20Grid)
 
 *Dev Environment*
 
@@ -22,6 +21,10 @@
 
 - [Writing Good Pull Requests](Writing-Good-Pull-Requests)
 - [Reviewing Pull Requests](Reviewing-Pull-Requests)
+
+*Testing*
+- [Istio Test Framework](Istio-Test-Framework)
+- [Test Grid](The-Test-Grid)
 
 *Performance*
 
