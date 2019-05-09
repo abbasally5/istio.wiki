@@ -117,7 +117,7 @@ make push.docker.citadel
 Use the following command to build the yaml files:
 
 ```bash
-make generate_yaml
+make installgen
 ```
 
 ## Cleaning outputs
