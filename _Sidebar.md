@@ -7,6 +7,7 @@
 *Dev Environment*
 
 - [Preparing for Development](Preparing-for-Development)
+- [Repository Map](Repository-Map)
 - [GitHub Workflow](GitHub-Workflow)
 - [Using the Code Base](Using-the-Code-Base)
 - [Developing with Minikube](Developing-with-minikube)
