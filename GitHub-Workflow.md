@@ -2,7 +2,7 @@ This document helps you get started using GitHub for Istio.
 Below, we outline one of the more common Git workflows that core developers use,
 although other workflows are also valid.
 
-- [Fork the main repository](#fork-the-main-repository)
+- [Fork a repository](#fork-a-repository)
 - [Clone your fork](#clone-your-fork)
 - [Enable pre commit hook](#enable-pre-commit-hook)
 - [Create a branch and make changes](#create-a-branch-and-make-changes)
@@ -12,9 +12,9 @@ although other workflows are also valid.
 - [Getting a code review](#getting-a-code-review)
 - [When to retain commits and when to squash](#when-to-retain-commits-and-when-to-squash)
 
-## Fork the main repository
+## Fork a repository
 
-1. Go to https://github.com/istio/istio
+1. Go to https://github.com/istio and select a repository. The rest of this document assumes you're forking the main `istio` repo.
 1. Click the "Fork" button (at the top right)
 
 ## Clone your fork
