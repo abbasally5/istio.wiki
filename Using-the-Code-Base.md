@@ -1,4 +1,4 @@
-This document helps you get starting using the Istio code base.
+This document helps you get started using the Istio code base.
 If you follow this guide and find some problem, please take
 a few minutes to update this page.
 
@@ -19,7 +19,8 @@ a few minutes to update this page.
 
 ## Building the code
 
-To build Pilot, Mixer, and Citadel and Galley for your host architecture, run
+To build Pilot, Mixer, and Citadel and Galley for your host architecture, clone the 
+main `istio` repo and run:
 
 ```bash
 make
