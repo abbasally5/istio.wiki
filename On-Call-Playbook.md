@@ -25,12 +25,19 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
 ### Every Day
 
 #### Check Repo Health
+* **This is your most important job**.
 * Familiarize yourself with the current open issues affecting automated tests: https://github.com/istio/istio/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22kind%2Ftest+failure%22+.
 * Monitor the dashboard and triage failures: http://k8s-testgrid.appspot.com/istio#Summary.
-  * If there are new failures, open issues and label them with kind/test-failure, with the appropriate area label, with "prow" or "circleci" label, and assign them either directly to an engineer or to the area lead. The issue must contain a link to the failed test log. Add a comment in GitHub cc-ing the assignees and explaining this must be fixed or reverted with highest priority. Nag people when needed.
-  * **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
-    * Race test: http://k8s-testgrid.appspot.com/istio-presubmits#circleci-racetest
-    * Code coverage
+* If there are new test failures, open a GitHub issue.
+  * **Mark it as P0**.
+  * Label them with kind/test-failure.
+  * Add appropriate area label (i.e. area/config, area/networking etc.).
+  * Assign them either directly to an engineer or to the area lead. **Test Failure Bugs Must Be Assigned to Someone**.
+  * Add a link to the failed test log to the bug. [Example](https://github.com/istio/istio/issues/13895)
+* If the failure is blocking checkins (i.e. required gate, consistent failure etc.), feel free to rollback offending changes.
+* **Nag people** that have kind/test-failure issues assigned. These are flakes or test failures that needs to be investigated. **These issues affect everyone's productivity!**
+* If issue owners are not responsive, **escalate**. Notify Test WorkGroup leads, or Technical Oversight Committee Members.
+* **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
 * Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
 
 #### Triage Incoming Issues
