@@ -1,7 +1,20 @@
 
-## Who
 Every week, one Istio developer is on-call and is responsible for maintaining the Istio build process and
 for helping out users and other developers. The on-call person should prioritize on-call duties on top of their daily work.
+
+- [Schedule](#schedule)
+- [Prerequisites](#prerequisites)
+- [Responsibilities](#responsibilities)
+    - [First Day](#first-day)
+    - [Every Day](#every-day)
+        - [Check Repo Health](#check-repo-health)
+        - [Triage Incoming Issues](#triage-incoming-issues)
+        - [Help PRs be merged](#help-prs-be-merged)
+        - [Monitor Communications](#monitor-communications)
+        - [Improve Istio and Learn](#improve-istio-and-learn)
+    - [On Friday](#on-friday)
+    - [On Tuesday](#on-tuesday)
+- [Instructions for temporarily disabling required tests in GitHub](#instructions-for-temporarily-disabling-required-tests-in-github)
 
 ## Schedule
 The on-call schedule can be found [here](https://docs.google.com/spreadsheets/d/1FaHwPpad3F3hva2suJweNeTnocjKtLnbgLkyMRPzgUY/edit#gid=1475801904).
