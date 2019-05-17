@@ -5,8 +5,8 @@ Istio uses Go modules to manage its dependencies. After enabling modules, use th
 Before you commit, make sure to update the vendor directory:
 
 ```sh
-go mod tidy
-go mod vendor
+GO111MODULE=on go mod tidy
+GO111MODULE=on go mod vendor
 ```
 
 The CI system is configured to only rely on vendor directory currently.
