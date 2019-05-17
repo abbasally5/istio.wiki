@@ -48,7 +48,7 @@ Others docs you should look at:
 
 ## Logging conventions
 
-Istio code is expected to use the standard [Istio logging package](https://godoc.org/istio.io/istio/pkg/log).
+Istio code is expected to use the standard [Istio logging package](https://godoc.org/istio.io/pkg/log).
 When importing external package to Istio, if these packages send logs to the standard Go "log" package or
 to the global [zap logger](https://godoc.org/go.uber.org/zap), the log data will automatically be captured
 by the Istio log package and merged into the primary log stream(s) produced for the component. If
@@ -67,19 +67,19 @@ when a component is started with particular options.
 
 The Istio logging package is built on top of the Zap logger and thus inherits its efficiency and
 flexibility. In any high performance paths, prefer to use the
-[Error](https://godoc.org/istio.io/istio/pkg/log#Error),
-[Warn](https://godoc.org/istio.io/istio/pkg/log#Warn),
-[Info](https://godoc.org/istio.io/istio/pkg/log#Info), and
-[Debug](https://godoc.org/istio.io/istio/pkg/log#Debug) methods,
+[Error](https://godoc.org/istio.io/pkg/log#Error),
+[Warn](https://godoc.org/istio.io/pkg/log#Warn),
+[Info](https://godoc.org/istio.io/pkg/log#Info), and
+[Debug](https://godoc.org/istio.io/pkg/log#Debug) methods,
 as these are the most efficient. All other variations of these four calls end up triggering some memory allocations and have a
 considerably higher execution time.
 
 If you need to do a fair bit of computation in order to produce data for logging, you should protect that code
 using the
-[ErrorEnabled](https://godoc.org/istio.io/istio/pkg/log#ErrorEnabled),
-[WarnEnabled](https://godoc.org/istio.io/istio/pkg/log#WarnEnabled),
-[InfoEnabled](https://godoc.org/istio.io/istio/pkg/log#InfoEnabled), and
-[DebugEnabled](https://godoc.org/istio.io/istio/pkg/log#DebugEnabled) methods.
+[ErrorEnabled](https://godoc.org/istio.io/pkg/log#ErrorEnabled),
+[WarnEnabled](https://godoc.org/istio.io/pkg/log#WarnEnabled),
+[InfoEnabled](https://godoc.org/istio.io/pkg/log#InfoEnabled), and
+[DebugEnabled](https://godoc.org/istio.io/pkg/log#DebugEnabled) methods.
 
 Be careful not to introduce expensive computations as part of the evaluation of a log statement. For example:
 

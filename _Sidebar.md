@@ -14,6 +14,7 @@
 
 *Writing Code*
 
+- [Common Packages](Common-Packages)
 - [Development Conventions](Development-Conventions)
 - [Writing Fast and Lean Code](Writing-Fast-and-Lean-Code)
 - [Writing Reference Docs](Writing-Reference-Docs)

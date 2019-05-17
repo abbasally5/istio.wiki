@@ -5,16 +5,16 @@ for helping out users and other developers. The on-call person should prioritize
 - [Schedule](#schedule)
 - [Prerequisites](#prerequisites)
 - [Responsibilities](#responsibilities)
-    - [First Day](#first-day)
-    - [Every Day](#every-day)
-        - [Check Repo Health](#check-repo-health)
-        - [Triage Incoming Issues](#triage-incoming-issues)
+    - [First day](#first-day)
+    - [Every day](#every-day)
+        - [Check repo health](#check-repo-health)
+        - [Triage incoming issues](#triage-incoming-issues)
         - [Help PRs be merged](#help-prs-be-merged)
-        - [Monitor Communications](#monitor-communications)
-        - [Improve Istio and Learn](#improve-istio-and-learn)
+        - [Monitor communications](#monitor-communications)
+        - [Improve Istio and learn](#improve-istio-and-learn)
     - [On Friday](#on-friday)
     - [On Tuesday](#on-tuesday)
-- [Instructions for temporarily disabling required tests in GitHub](#instructions-for-temporarily-disabling-required-tests-in-github)
+- [Disabling required tests in GitHub](#instructions-for-temporarily-disabling-required-tests-in-github)
 
 ## Schedule
 
@@ -24,22 +24,24 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
 
 ## Prerequisites
 
-* Follow the [Istio dev guide](https://github.com/istio/istio/wiki/Dev-Guide) to set up your environment
 * Join [discuss.istio.io](https://discuss.istio.io/)
 * Join [istio-on-call@](https://groups.google.com/forum/#!forum/istio-oncall) Google group.
-* Join the `oncall` Slack channel
+* Join the `#oncall` Slack channel
 * Enable [ZenHub](https://github.com/marketplace/zenhub) on GitHub to access ZenHub UIs.
 
 ## Responsibilities
 
-### First Day
-* Check the schedule sheet to make sure the next on call is defined. If not defined, create new on-call entries:
+### First day
+
+* Check the [schedule sheet](https://docs.google.com/spreadsheets/d/1FaHwPpad3F3hva2suJweNeTnocjKtLnbgLkyMRPzgUY/edit#gid=1475801904) to make sure the
+next on call is defined. If not defined, create new on-call entries:
   * Copy-paste entries from a previous rotation loop. Ensure names in the rotation are unique.
   * Add a comment to the spreadsheet, and cc everyone on the rotation loop (i.e. write ```+<user>@<email>```) so that they can be notified of the schedule.
 
-### Every Day
+### Every day
 
-#### Check Repo Health
+#### Check repo health
+
 * **This is your most important job**.
 * Familiarize yourself with the current open issues affecting automated tests: https://github.com/istio/istio/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22kind%2Ftest+failure%22+.
 * Monitor the dashboard and triage failures: http://k8s-testgrid.appspot.com/istio#Summary.
@@ -55,7 +57,8 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
 * **Pay extra attention to non-required jobs**. Most developers will not pay attention to failing non-required jobs. 
 * Monitor daily build status: https://prow.istio.io/?author=istio-release-robot.
 
-#### Triage Incoming Issues
+#### Triage incoming issues
+
 * As the on-call, it is your responsibility to do a first-line triage of issues.
 * Go to [Istio ZenHub Panel](https://github.com/istio/istio#workspaces/istio-58d18fe71b06cdd27338c362/board?notFullScreen=false&repos=74175805&showPRs=false&showClosed=false&showPipelineDescriptions=false)
 * Scroll down to the end of the "New Issues List" and start triaging new issues, from bottom to top.
@@ -67,28 +70,33 @@ On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week 
   * Don't wait for people to respond to the bug. Reach out to the assignees/leads directly through Slack.
 
 #### Help PRs be merged
-  * View the [Tide Page](http://prow.istio.io/tide) to see what current pull-request is queued for merging in Tide.
-  * You can also see the Prow test status for batched PRs: [http://prow.istio.io/?repo=istio%2Fistio&type=batch](http://prow.istio.io/?repo=istio%2Fistio&type=batch).
-  * Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
+
+* View the [Tide Page](http://prow.istio.io/tide) to see what current pull-request is queued for merging in Tide.
+* You can also see the Prow test status for batched PRs: [http://prow.istio.io/?repo=istio%2Fistio&type=batch](http://prow.istio.io/?repo=istio%2Fistio&type=batch).
+* Merge PRs that fail tests with known failures, but document the failure with link to the known issue: "Failure in e2e-... test is due to unrelated issue #"
 
 #### Monitor Communications
-* Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
-* Istio-users mailing list: monitor, and reply or dispatch to the subject matter experts or to the leads.
 
-#### Improve Istio and Learn
+* Slack: monitor #oncall channel; Update the topic of the channel, so that everyone can see who is on-call.
+* discuss.istio.io: monitor, and reply or dispatch to the subject matter experts or to the leads.
+
+#### Improve Istio and learn
+
 * Work with the subject matter experts and contribute to the ops guide on [istio.io](https://istio.io/help/ops).
 * If you find something lacking in the on-call process, create a PR to update this document, send it to the [leads of the Test & Release working group](https://github.com/istio/community/blob/master/WORKING-GROUPS.md#test-and-release).
 
-
 ### On Friday
+
 * Notify the next on-call. Give them a heads-up.
 
-### On Tuesday (your last day as on-call)
-* Handoff to next on-call and send a summary to istio-oncall and istio-dev. Include brief summary of on-going issues. Make the next on-call's life easier.
+### On Tuesday
+ 
+This is the last day of the on-call rotation.
+
+* Handoff to next on-call and send a summary to istio-oncall@. Include brief summary of on-going issues. Make the next on-call's life easier.
 * Update the slack on-call channel topic with the user id of the next on-call.
 
-
-## Instructions for temporarily disabling required tests in GitHub
+## Temporarily disabling required tests in GitHub
 
 You must update the list of required checks by creating a PR on test-infra like [so](https://github.com/istio/test-infra/pull/865/commits/8444bad5b84ef6c2fb603dd2b41dec06aeb4c6ff). More information [here](https://github.com/istio/istio/wiki/Working-with-Prow)
 
@@ -101,6 +109,7 @@ you can disable that tests temporarily, but only after filing a kind/test-failur
 This would make these tests as "not mandatory" to pass before a PR is merged.
 
 In istio/istio repo:
+
 * Go to Settings
 * Click branches (see settings-branches-master.png)
 * Click on the Edit button next to master
