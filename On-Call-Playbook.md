@@ -17,11 +17,13 @@ for helping out users and other developers. The on-call person should prioritize
 - [Instructions for temporarily disabling required tests in GitHub](#instructions-for-temporarily-disabling-required-tests-in-github)
 
 ## Schedule
-The on-call schedule can be found [here](https://docs.google.com/spreadsheets/d/1FaHwPpad3F3hva2suJweNeTnocjKtLnbgLkyMRPzgUY/edit#gid=1475801904).
+
+The [on-call schedule](https://docs.google.com/spreadsheets/d/1FaHwPpad3F3hva2suJweNeTnocjKtLnbgLkyMRPzgUY/edit#gid=1475801904) tracks who is on-call.
 
 On-call duty starts on Tuesday at noon PST (20:00 UTC), ends the following week on Tuesday at noon PST (20:00 UTC), and is performed during regular working hours for your time zone.
 
 ## Prerequisites
+
 * Follow the [Istio dev guide](https://github.com/istio/istio/wiki/Dev-Guide) to set up your environment
 * Join [discuss.istio.io](https://discuss.istio.io/)
 * Join [istio-on-call@](https://groups.google.com/forum/#!forum/istio-oncall) Google group.
