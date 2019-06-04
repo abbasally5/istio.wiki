@@ -7,6 +7,7 @@ One of the biggest bottlenecks we have in Istio is PR reviews. By creating good 
 - [Keep it short](#keep-it-short)
 - [Organize into commits](#organize-into-commits)
 - [Add tests!](#add-tests-ie-does-it-actually-work)
+- [Tracking future work](#tracking-future-work)
 
 ## Communicate beforehand (i.e. why are you doing this?)
 
