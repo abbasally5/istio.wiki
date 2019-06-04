@@ -17,10 +17,16 @@ a few minutes to update this page.
 - [Adding dependencies](#adding-dependencies)
 - [About testing](#about-testing)
 
+
+## Cloning the code
+
+You will need to clone the main `istio` repo to `$GOPATH/src/istio.io/istio` for
+the below commands to work correctly.
+
 ## Building the code
 
-To build Pilot, Mixer, and Citadel and Galley for your host architecture, clone the 
-main `istio` repo and run:
+To build Pilot, Mixer, and Citadel and Galley for your host architecture, go to
+the source root and run:
 
 ```bash
 make

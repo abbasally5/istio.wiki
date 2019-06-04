@@ -153,3 +153,9 @@ you must setup a personal access token to enable push via HTTPS. Please follow
 [these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
 for how to create a token.
 Alternatively you can [add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+
+### What's next?
+
+Once you've set up the prerequisites, continue with [Using the Code Base](https://github.com/istio/istio/wiki/Using-the-Code-Base)
+for more details about how to build & test Istio. You can also check out the
+wiki sidebar for lots of other useful resources.
