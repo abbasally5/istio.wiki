@@ -14,7 +14,7 @@ The original image can be downloaded on [Google Drive](https://drive.google.com/
 
 Below is an overview of the steps from Sidecar injection, Pod startup to Sidecar proxy interception traffic and Envoy processing routing.
 
-**1.** Kubernetes automatically injected through Admission Controller, or the user run `istioctl` command to manually inject sidecar container.
+**1.** Sidecar(s) automatically injected through Admission Controller, or the user run `istioctl` command to manually inject sidecar container.
 
 **2.** Apply the YAML configuration deployment application. At this time, the service creation configuration file received by the Kubernetes API server already includes the Init container and the sidecar proxy.
 
