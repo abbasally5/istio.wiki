@@ -69,3 +69,12 @@ Whatever the issue you're fixing, add tests! Adding tests are the best way to co
 It is crucial to add the right type of tests. If the issue you are fixing is due to a particular library (e.g. cache library race condition causing cache poisoning), it is perfectly reasonable to write a small unit-test to avoid the regression.
 
 However, if the issue is larger scoped (e.g. change in product behavior), then it is important to add the right integration or end-to-end test to verify the behavior.
+
+## Tracking future work
+
+Sometimes in the course of a PR review, a reviewer will point out more work that 
+should be done as part of the change. When this happens, it is common for the 
+author of the PR to say "Good idea, I'll do that in a follow-up PR". As part of this,
+it's generally desirable for the author to open a new issue (assuming there isn't one
+already) to track this extra work. The issue # should be included in the original PR
+so that the reviewer can rest assured that the work will not be forgotten.
