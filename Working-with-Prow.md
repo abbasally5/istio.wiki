@@ -45,3 +45,7 @@ Tide configuration is stored in [config.yaml](https://github.com/istio/test-infr
 In Istio we store Github Branch Protection in Prow config, so Tide will use this information to understand if a PR can be merged or not.
 
 More updated information about [tide](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/tide).
+
+## Boskos
+
+Boskos is the system that manages resources for Prow. Occasionally, tests will fail with errors "failed to acquire resource from Boskos". This may happen when resources are fully utilized. Resource usage can be found on the [boskos dashboard](https://velodrome.istio.io/dashboard/db/boskos-dashboard?orgId=1).
