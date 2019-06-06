@@ -52,21 +52,15 @@ Cloud Container Service, Google Kubernetes Engine or OpenShift.
 
 ### Additional steps for GKE
 
-- Add `--no-enable-legacy-authorization` to the list of gcloud flags to fully
-enable RBAC in GKE.
+- For GKE clusters running 1.6 or 1.7, add `--no-enable-legacy-authorization`
+to the list of gcloud flags to fully enable RBAC in GKE. (This is the default
+in 1.8 or later).
 
 - Update your kubeconfig file with appropriate credentials to point kubectl
 to the cluster created in GKE.
 
     ```bash
     gcloud container clusters get-credentials NAME --zone=ZONE
-    ```
-
-- Make sure you are using static client certificates before fetching cluster
-credentials:
-
-    ```bash
-    gcloud config set container/use_client_certificate True
     ```
 
 #### Additional notes for Minikube
@@ -108,6 +102,9 @@ typically added to your ~/.profile:
 export GOPATH=~/go
 export PATH=$PATH:$GOPATH/bin
 export ISTIO=$GOPATH/src/istio.io # eg. ~/go/src/istio.io
+
+# Note that you can also set many variables used by the project Makefiles in
+# $ISTIO/.istiorc.mk, which in some circumstances may be more convenient.
 
 # Please change HUB to the desired HUB for custom docker container
 # builds.

@@ -76,7 +76,7 @@ make DEBUG=1 docker
 Push the containers to your registry:
 
 ```bash
-make push
+make docker.push
 ```
 
 ## Building and pushing a specific container.
