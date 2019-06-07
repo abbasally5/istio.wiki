@@ -12,6 +12,7 @@ These release notes describe what’s different between Istio 1.1.8 and Istio 1.
 
 **Istioctl and Kubectl**:
 - verify-install has graduated out of experimental.  It also checks if a given Kubernetes environment meets Istio prerequisites.
+- istioctl auto completion.
 
 **Traffic Management**:
 
