@@ -16,7 +16,7 @@ These release notes describe what’s different between Istio 1.1.8 and Istio 1.
 
 **Traffic Management**:
 
-- traffic.sidecar.istio.io/includeInboundPorts annotation is introduced to eliminate the need for service owner to declare containerPort in his/her pod port.
+- traffic.sidecar.istio.io/includeInboundPorts annotation is introduced to eliminate the need for service owner to declare containerPort in the deployment yaml.
 **Security**:
 
 **Telemetry**:
