@@ -11,17 +11,48 @@ These release notes describe what’s different between Istio 1.1.8 and Istio 1.
 **Installation**:
 
 **Istioctl and Kubectl**:
-- verify-install has graduated out of experimental.  It also checks if a given Kubernetes environment meets Istio prerequisites.
-- istioctl auto completion.
+
+1. **Graduated** verify-install out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
+1. **Added** auto-completion support to istioctl.
 
 **Traffic Management**:
 
-- traffic.sidecar.istio.io/includeInboundPorts annotation is introduced to eliminate the need for service owner to declare containerPort in the deployment yaml.
+Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
+1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
+1. **Removed** deprecated fields of the networking API.
+1. **Improved** sidecar performance to reduce memory requirements.
+
+1. **Introduced** traffic.sidecar.istio.io/includeInboundPorts annotation so service owners do not have to declare containerPort in the deployment yaml.
 
 **Security**:
 
+Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
+1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
+1. **Removed** deprecated fields of the networking API.
+1. **Improved** sidecar performance to reduce memory requirements.
+
 **Telemetry**:
+
+Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
+1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
+1. **Removed** deprecated fields of the networking API.
+1. **Improved** sidecar performance to reduce memory requirements.
 
 **Policy**:
 
+Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
+1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
+1. **Removed** deprecated fields of the networking API.
+1. **Improved** sidecar performance to reduce memory requirements.
+
 **Configuration Management**:
+
+Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
+1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
+1. **Removed** deprecated fields of the networking API.
+1. **Improved** sidecar performance to reduce memory requirements.
