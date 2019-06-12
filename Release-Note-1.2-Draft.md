@@ -6,9 +6,15 @@ These release notes describe what’s different between Istio 1.1.8 and Istio 1.
 
 **Incompatible changes from 1.1**:
 
+Please fill in.
+
 **Upgrades**:
 
+Please fill in.
+
 **Installation**:
+
+Please fill in.
 
 **Istioctl and Kubectl**:
 
