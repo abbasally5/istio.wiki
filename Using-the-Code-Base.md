@@ -160,7 +160,7 @@ on every Kubernetes nodes.
 
 ## Running tests
 
-You can run all the available tests with:
+You can run all the available unit tests with:
 
 ```bash
 make test
@@ -171,6 +171,11 @@ make test
 ```bash
 make pilot-test
 ```
+
+For information about running non-unit tests, see:
+* [Running integration tests](https://github.com/istio/istio/blob/master/tests/integration/README.md#running-tests)
+* [Running end-to-end (E2E) tests](https://github.com/istio/istio/blob/master/tests/e2e/README.md)
+
 
 ## Health of tests
 
