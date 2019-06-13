@@ -61,12 +61,12 @@ Please fill in.  Start every release note with a bolded verb in the past tense. 
 
 
 
-Changed Galley File System reader code to be require explicit reload signal, instead of automatic detection. The reload can be triggered via SIGUSR1 or through Ctrlz (https://github.com/istio/istio/pull/11617).
-Made legacy Mixer CRDs optional for Galley startup precondition checks.(https://github.com/istio/istio/pull/12822)
-Fixed a race condition that could cause a deadlock during graceful shutdown of Galley. (https://github.com/istio/istio/pull/13004)
-Added Ctrlz support to visualize the state of the MCP Server in Galley. (https://github.com/istio/istio/pull/12980)
-Enabled validation of more Mixer CRDs in Galley validation webhook (https://github.com/istio/istio/pull/13379)
-Added support for specifying connection metadata for MCP dial-out mode in Galley (https://github.com/istio/istio/pull/13734)
-Added an explicit command-line flag to control the service discovery module in Galley (https://github.com/istio/istio/pull/14188)
-Introduced environment variable and config file support for configuring Galley, in addition to command-line flags. (https://github.com/istio/istio/pull/13594)
-Added InitialWindowSize and InitialConnWindowSize parameters to Galley and Pilot to allow fine-tuning of MCP (gRPC) connection settings. (https://github.com/istio/istio/pull/13973)
+1. Changed Galley File System reader code to be require explicit reload signal, instead of automatic detection. The reload can be triggered via SIGUSR1 or through Ctrlz (https://github.com/istio/istio/pull/11617).
+1. Made legacy Mixer CRDs optional for Galley startup precondition checks.(https://github.com/istio/istio/pull/12822)
+1. Fixed a race condition that could cause a deadlock during graceful shutdown of Galley. (https://github.com/istio/istio/pull/13004)
+1. Added Ctrlz support to visualize the state of the MCP Server in Galley. (https://github.com/istio/istio/pull/12980)
+1. Enabled validation of more Mixer CRDs in Galley validation webhook (https://github.com/istio/istio/pull/13379)
+1. Added support for specifying connection metadata for MCP dial-out mode in Galley (https://github.com/istio/istio/pull/13734)
+1. Added an explicit command-line flag to control the service discovery module in Galley (https://github.com/istio/istio/pull/14188)
+1. Introduced environment variable and config file support for configuring Galley, in addition to command-line flags. (https://github.com/istio/istio/pull/13594)
+1. Added InitialWindowSize and InitialConnWindowSize parameters to Galley and Pilot to allow fine-tuning of MCP (gRPC) connection settings. (https://github.com/istio/istio/pull/13973)
