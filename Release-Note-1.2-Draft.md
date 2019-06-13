@@ -25,7 +25,7 @@ Please fill in.
 
 Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
 1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
-1. **Fixed** performance bug in Galley, yielding a 1% reduction in CPU consumption.
+1. **Fixed** a performance bug in Galley, yielding a 1% reduction in CPU consumption.
 1. **Removed** deprecated fields of the networking API.
 1. **Improved** sidecar performance to reduce memory requirements.
 
