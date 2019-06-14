@@ -24,13 +24,14 @@ Please fill in.
 
 **Traffic Management**:
 
-Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
-1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
-1. **Fixed** a performance bug in Galley, yielding a 1% reduction in CPU consumption.
-1. **Removed** deprecated fields of the networking API.
-1. **Improved** sidecar performance to reduce memory requirements.
-
-1. **Introduced** traffic.sidecar.istio.io/includeInboundPorts annotation so service owners do not have to declare containerPort in the deployment yaml.
+There are no major features in Istio 1.2. Istio 1.2 stabilizes the features delivered in 1.1 with assorted bug fixes and performance improvements across the board. The following are some salient changes in this release:
+1. **Improved** locality based routing in multicluster environments.
+1. **Improved** outbound traffic policy in ALLOW_ANY mode. Traffic for unknown HTTP/HTTPS hosts on an existing port will be forwarded as is. Unknown traffic will be logged in Envoy access logs.
+1. **Added** support for sending traces to Datadog.
+1. **Added** support for setting HTTP idle timeouts to upstream services.
+1. **Improved** Sidecar support for NONE mode (without iptables).
+1. **Added** support for configuring the paths for Istio mTLS certificates. 
+1. **Added** ability to configure the DNS refresh rate for sidecar Envoys, to reduce the load on the DNS servers. 
 
 **Security**:
 
