@@ -21,6 +21,7 @@ Please fill in.
 1. **Graduated** verify-install out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
 1. **Added** auto-completion support to istioctl.
 1. **Added** experimental dashboard to istioctl, making it easy to open the web UI of your Istio add-ons.
+1. **Deprecated**
 
 **Traffic Management**:
 
@@ -32,6 +33,7 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 1. **Improved** Sidecar support for NONE mode (without iptables).
 1. **Added** support for configuring the paths for Istio mTLS certificates. 
 1. **Added** ability to configure the DNS refresh rate for sidecar Envoys, to reduce the load on the DNS servers. 
+1. **Deprecated**
 
 **Security**:
 
@@ -40,6 +42,7 @@ Please fill in.  Start every release note with a bolded verb in the past tense. 
 1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
 1. **Removed** deprecated fields of the networking API.
 1. **Improved** sidecar performance to reduce memory requirements.
+1. **Deprecated**
 
 **Telemetry**:
 
@@ -48,6 +51,7 @@ Please fill in.  Start every release note with a bolded verb in the past tense. 
 1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
 1. **Removed** deprecated fields of the networking API.
 1. **Improved** sidecar performance to reduce memory requirements.
+1. **Deprecated**
 
 **Policy**:
 
@@ -56,6 +60,7 @@ Please fill in.  Start every release note with a bolded verb in the past tense. 
 1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
 1. **Removed** deprecated fields of the networking API.
 1. **Improved** sidecar performance to reduce memory requirements.
+1. **Deprecated**
 
 **Configuration Management**:
 
