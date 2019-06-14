@@ -38,7 +38,7 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 **Security**:
 
 Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
-1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
+1. **Added** [Kubernetes health check prober rewrite](https://istio.io/help/ops/setup/app-health-check/#probe-rewrite) now supports per deployment annotation to opt-in via `sidecar.istio.io/rewriteAppHTTPProbers: "true"` in PodSpec annotation.
 1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
 1. **Removed** deprecated fields of the networking API.
 1. **Improved** sidecar performance to reduce memory requirements.
