@@ -24,6 +24,7 @@ Please fill in.
 1. **Added** `istioctl x` alias to quickly run `istioctl experimental` command.
 1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
 1. **Improved** `istioctl version` to report both Istio control plane and istioctl version info by default.
+1. **Added** `istioctl validate` can validate Mixer config and supports deep validation with referential integrity.
 
 **Traffic Management**:
 
@@ -53,6 +54,7 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 
 1. **Added** Envoy metrics support to include metrics by prefixes, suffixes and regexes.
 1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
+1. **Changed** Prometheus generated traffic is excluded from metrics.
 
 **Policy**:
 
