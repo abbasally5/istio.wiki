@@ -47,9 +47,6 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 1. **Improved** Added Jitter to Citadel Agent for sending CSR requests
 1. **Improved** Extend the lifetime of self-signed certificates to 10 years
 1. **Improved** JWT public key fetching logic to make it more resilient to network failure
-1. **Improved** Improved code quality of Citadel Agent
-1. **Improved** Improved code quality of Ingress Gateway
-1. **Improved** Integration and performance test on Citadel and Secret Discovery Service
 
 **Telemetry**:
 
