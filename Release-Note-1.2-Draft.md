@@ -39,11 +39,19 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 
 **Security**:
 
-Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
-1. **Added** [Kubernetes health check prober rewrite](https://istio.io/help/ops/setup/app-health-check/#probe-rewrite) now supports per deployment annotation to opt-in via `sidecar.istio.io/rewriteAppHTTPProbers: "true"` in PodSpec annotation.
-1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
-1. **Removed** deprecated fields of the networking API.
-1. **Improved** sidecar performance to reduce memory requirements.
+There are no major features in Istio 1.2. Istio 1.2 stabilizes the features delivered in 1.1 with assorted bug fixes and performance improvements across the board. The following are some salient changes in this release:
+1. **Added**
+Support PKCS#8 private keys for workloads, enabled by the field `pkcs8-keys`.
+1. **Fixed**
+SAN field in workload certificates is set as critical.
+1. **Removed** 
+1. **Improved**
+Added Jitter to Citadel Agent for sending CSR requests
+Extend the lifetime of self-signed certificates to 10 years
+JWT public key fetching logic to make it more resilient to network failure
+Improved code quality of Citadel Agent
+Improved code quality of Ingress Gateway
+Integration and performance test on Citadel and Secret Discovery Service
 1. **Deprecated**
 
 **Telemetry**:
