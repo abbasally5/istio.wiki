@@ -21,6 +21,7 @@ Please fill in.
 1. **Graduated** `istioctl verify-install` out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
 1. **Added** auto-completion support to istioctl.
 1. **Added** `istioctl experimental dashboard` to allow users to easily open the web UI of your Istio add-ons.
+1. **Added** `istioctl x` alias to quickly run `istioctl experimental` command.
 1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
 1. **Improved** `istioctl version` to report both Istio control plane and istioctl version info by default.
 
