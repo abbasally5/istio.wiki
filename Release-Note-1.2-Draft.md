@@ -18,12 +18,11 @@ Please fill in.
 
 **Istioctl and Kubectl**:
 
-1. **Graduated** verify-install out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
+1. **Graduated** `istioctl verify-install` out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
 1. **Added** auto-completion support to istioctl.
-1. **Added** experimental dashboard to istioctl, making it easy to open the web UI of your Istio add-ons.
-1. **Improved** validate for istio pre-req.
-1. **Improved** version to report both Istio control plane and istioctl version info by default.
-1. **Deprecated**
+1. **Added** `istioctl experimental dashboard` to allow users to easily open the web UI of your Istio add-ons.
+1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
+1. **Improved** `istioctl version` to report both Istio control plane and istioctl version info by default.
 
 **Traffic Management**:
 
