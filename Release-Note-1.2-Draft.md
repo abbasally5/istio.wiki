@@ -6,7 +6,9 @@ These release notes describe what’s different between Istio 1.1.9 and Istio 1.
 
 **Incompatible changes from 1.1**:
 
-Please fill in.
+**Policy & Telemetry**:
+
+1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 
 **Upgrades**:
 
