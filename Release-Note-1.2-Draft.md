@@ -51,26 +51,15 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 
 **Telemetry**:
 
-Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
-1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
-1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
-1. **Removed** deprecated fields of the networking API.
-1. **Improved** sidecar performance to reduce memory requirements.
-1. **Deprecated**
+1. **Added** Envoy metrics support to include metrics by prefixes, suffixes and regexes.
+1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 
 **Policy**:
 
-Please fill in.  Start every release note with a bolded verb in the past tense. Follow the verb immediately with the component or feature impacted.  Best practice, include why the action was needed or its impact.  Example:
-1. **Added** mTLS support for egress gateways to enable secure control of egress traffic.
-1. **Fixed** performance bug in Galley reducing CPU consumption by 1%.
-1. **Removed** deprecated fields of the networking API.
-1. **Improved** sidecar performance to reduce memory requirements.
-1. **Deprecated**
+1. **Fixed** TCP Policy enforcement.
+1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 
 **Configuration Management**:
-
-
-
 
 1. **Changed** Galley File System reader code to be require explicit reload signal, instead of automatic detection. The reload can be triggered via SIGUSR1 or through Ctrlz.
 1. **Made** legacy Mixer CRDs optional for Galley startup precondition checks
