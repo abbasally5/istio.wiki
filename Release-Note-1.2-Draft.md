@@ -22,6 +22,7 @@ Please fill in.
 1. **Added** auto-completion support to istioctl.
 1. **Added** experimental dashboard to istioctl, making it easy to open the web UI of your Istio add-ons.
 1. **Improved** validate for istio pre-req.
+1. **Improved** version to report both Istio control plane and istioctl version info by default.
 1. **Deprecated**
 
 **Traffic Management**:
