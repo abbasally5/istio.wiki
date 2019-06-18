@@ -4,16 +4,6 @@ We’ve spent the last 3 months making some significant improvements to the over
 
 These release notes describe what’s different between Istio 1.1.9 and Istio 1.2.
 
-**Incompatible changes from 1.1**:
-
-**Policy & Telemetry**:
-
-1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
-
-**Upgrades**:
-
-Please fill in.
-
 **Installation**:
 
 1. Added `global.proxy.resources.limits.memory` to limit the memory of sidecar proxies.
@@ -23,6 +13,9 @@ Please fill in.
 1. Added support to configure the Datadog location via `global.tracer.datadog.address`
 
 Refer to the [installation option change page](https://preliminary.istio.io/docs/reference/config/installation-options-changes/) to view the complete list of changes.
+
+**Upgrades**:
+1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 
 **Istioctl and Kubectl**:
 
