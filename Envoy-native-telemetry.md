@@ -27,7 +27,7 @@ Since ingress gateway does not use the sidecar injector, you have to configure i
       - env:
         - name: ISTIO_METAJSON_STATS
           value: |
-            {\"sidecar.istio.io/statsInclusionSuffixes\": \"upstream_rq_1xx,upstream_rq_2xx,upstream_rq_3xx,upstream_rq_4xx,upstream_rq_5xx,upstream_rq_time,upstream_cx_tx_bytes_total,upstream_cx_rx_bytes_total,upstream_cx_total,downstream_rq_1xx,downstream_rq_2xx,downstream_rq_3xx,downstream_rq_4xx,downstream_rq_5xx,downstream_rq_time,downstream_cx_tx_bytes_total,downstream_cx_rx_bytes_total,downstream_cx_total\"}
+            {"sidecar.istio.io/statsInclusionSuffixes": "upstream_rq_1xx,upstream_rq_2xx,upstream_rq_3xx,upstream_rq_4xx,upstream_rq_5xx,upstream_rq_time,upstream_cx_tx_bytes_total,upstream_cx_rx_bytes_total,upstream_cx_total,downstream_rq_1xx,downstream_rq_2xx,downstream_rq_3xx,downstream_rq_4xx,downstream_rq_5xx,downstream_rq_time,downstream_cx_tx_bytes_total,downstream_cx_rx_bytes_total,downstream_cx_total"}
 ```
 
 You can import [a sample dashboard](https://gist.github.com/mandarjog/22bbcdd5984a9177a3583d3afd0c8442) based on the above configuration, it should look like [this](https://snapshot.raintank.io/dashboard/snapshot/1oy4xZhlV7315kX0bM0kgCW04UPbBPnh?orgId=2)
