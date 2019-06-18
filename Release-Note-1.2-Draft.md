@@ -22,6 +22,8 @@ Please fill in.
 1. Added `global.logging.level` and `global.proxy.logLevel` to configure logs for control plane and data plane components globally.
 1. Added support to configure the Datadog location via `global.tracer.datadog.address`
 
+Refer to the [installation option change page](https://preliminary.istio.io/docs/reference/config/installation-options-changes/) to view the complete list of changes.
+
 **Istioctl and Kubectl**:
 
 1. **Graduated** `istioctl verify-install` out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
