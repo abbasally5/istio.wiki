@@ -37,7 +37,7 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 1. **Improved** Sidecar support for NONE mode (without iptables).
 1. **Added** support for configuring the paths for Istio mTLS certificates. 
 1. **Added** ability to configure the DNS refresh rate for sidecar Envoys, to reduce the load on the DNS servers. 
-
+1. **Added** traffic.sidecar.istio.io/includeInboundPorts annotation to eliminate the need for service owner to declare containerPort in the deployment yaml.
 **Security**:
 
 Istio 1.2 provides improved  feature stability, bug fixes and performance improvements of security features. The following are the salient security related changes in this release:
