@@ -41,11 +41,11 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 
 **Security**:
 
-There are no major features in Istio 1.2. Istio 1.2 stabilizes the features delivered in 1.1 with assorted bug fixes and performance improvements across the board. The following are some salient changes in this release:
-1. **Added** Support PKCS#8 private keys for workloads, enabled by the field `pkcs8-keys`.
-1. **Fixed** SAN field in workload certificates is set as critical.
+Istio 1.2 provides improved  feature stability, bug fixes and performance improvements of security features. The following are the salient security related changes in this release:
+1. **Added** Support for PKCS#8 private keys for workloads, enabled by the field `pkcs8-keys` on Citadel.
+1. **Fixed** SAN field in workload certificates is set as `critical`.
 1. **Improved** Added Jitter to Citadel Agent for sending CSR requests
-1. **Improved** Extend the lifetime of self-signed certificates to 10 years
+1. **Improved** Extended the lifetime of self-signed Citadel root certificates to 10 years
 1. **Improved** JWT public key fetching logic to make it more resilient to network failure
 
 **Telemetry**:
