@@ -16,7 +16,11 @@ Please fill in.
 
 **Installation**:
 
-Please fill in.
+1. Added `global.proxy.resources.limits.memory` to limit the memory of sidecar proxies.
+1. Added pod AntiAffinity and toleration support to all of our control plane components.
+1. Added `sidecarInjectorWebhook.neverInjectSelector` and `sidecarInjectorWebhook.alwaysInjectSelector` to further define workloads that have automatic sidecar injected or not based on label selectors.
+1. Added `global.logging.level` and `global.proxy.logLevel` to configure logs for control plane and data plane components globally.
+1. Added support to configure the Datadog location via `global.tracer.datadog.address`
 
 **Istioctl and Kubectl**:
 
