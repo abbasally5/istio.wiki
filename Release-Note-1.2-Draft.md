@@ -19,11 +19,11 @@ Refer to the [installation option change page](https://preliminary.istio.io/docs
 
 **Istioctl and Kubectl**:
 
-1. **Graduated** `istioctl verify-install` out of experimental.  verify-install now also checks if a given Kubernetes environment meets Istio prerequisites.
+1. **Graduated** `istioctl verify-install` out of experimental.  
+1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
 1. **Added** auto-completion support to istioctl.
 1. **Added** `istioctl experimental dashboard` to allow users to easily open the web UI of your Istio add-ons.
 1. **Added** `istioctl x` alias to quickly run `istioctl experimental` command.
-1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
 1. **Improved** `istioctl version` to report both Istio control plane and istioctl version info by default.
 1. **Improved** `istioctl validate` to validate Mixer config and supports deep validation with referential integrity.
 
@@ -38,6 +38,7 @@ There are no major features in Istio 1.2. Istio 1.2 stabilizes the features deli
 1. **Added** support for configuring the paths for Istio mTLS certificates. 
 1. **Added** ability to configure the DNS refresh rate for sidecar Envoys, to reduce the load on the DNS servers. 
 1. **Added** traffic.sidecar.istio.io/includeInboundPorts annotation to eliminate the need for service owner to declare containerPort in the deployment yaml.
+
 **Security**:
 
 Istio 1.2 provides improved  feature stability, bug fixes and performance improvements of security features. The following are the salient security related changes in this release:
