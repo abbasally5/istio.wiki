@@ -25,7 +25,7 @@ Refer to the [installation option change page](https://preliminary.istio.io/docs
 1. **Added** `istioctl x` alias to quickly run `istioctl experimental` command.
 1. **Improved** `istioctl verify-install` to validate if a given Kubernetes environment meets Istio prerequisites.
 1. **Improved** `istioctl version` to report both Istio control plane and istioctl version info by default.
-1. **Added** `istioctl validate` can validate Mixer config and supports deep validation with referential integrity.
+1. **Improved** `istioctl validate` to validate Mixer config and supports deep validation with referential integrity.
 
 **Traffic Management**:
 
