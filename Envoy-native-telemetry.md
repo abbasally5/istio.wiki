@@ -33,7 +33,7 @@ Since ingress gateway does not use the sidecar injector, you have to configure i
 You can import [a sample dashboard](https://gist.github.com/mandarjog/22bbcdd5984a9177a3583d3afd0c8442) based on the above configuration, it should look like [this](https://snapshot.raintank.io/dashboard/snapshot/1oy4xZhlV7315kX0bM0kgCW04UPbBPnh?orgId=2)
 
 ## Sidecar
-For a sidecar, only remote downstream metrics are usually of interest. You can configure them as follows thru an annotation.
+For a sidecar we collect the full set of upstream metrics. However, only remote downstream metrics are usually of interest. You can configure them as follows thru an annotation.
 ```yaml
     "sidecar.istio.io/statsInclusionSuffixes": "upstream_rq_1xx,upstream_rq_2xx,upstream_rq_3xx,upstream_rq_4xx,upstream_rq_5xx,upstream_rq_time,upstream_cx_tx_bytes_total,upstream_cx_rx_bytes_total,upstream_cx_total"
     "sidecar.istio.io/statsInclusionPrefixes": "http.{pod_ip}_"
