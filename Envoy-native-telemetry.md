@@ -1,7 +1,7 @@
 It is possible to get a subset of the full istio telemetry thru envoy only metrics.
 Note: by Istio 1.3/1.4 the proxy *will* emit full istio telemetry.
 
-Envoy native telemetry has the following feature gap compared to Istio standard metrics.
+Envoy native telemetry has the following feature gaps compared to Istio standard metrics.
  * Configurability
  * mTLS indicator
  * Peer service account
