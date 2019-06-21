@@ -42,6 +42,7 @@
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Vendor FAQ](Vendor-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
+- [1.3 Release Notes Draft](Release-Note-1.3-Draft)
 
 <details>
   <summary>Mixer</summary>
