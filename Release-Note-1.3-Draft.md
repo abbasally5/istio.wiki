@@ -9,16 +9,20 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Added** 
 1. **Removed** 
 1. **Updated**
+* TODO(ramaraochavali): Redis - default to maglev, behind feature flag
+* TODO(howardjohn): Proxy readiness check now checks Envoy status to ensure it is ready
 
 **Security**:
 
 1. **Added** 
+* TODO(JimmyCYJ): better logging, controlz
 1. **Removed** 
 1. **Updated**
 
 **Telemetry**:
 
 1. **Added** 
+* TODO(hanahmily): Enabling Envoy gRPC Access Log Service (ALS) (#13638)
 1. **Removed** 
 1. **Updated**
 
@@ -47,5 +51,6 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 **Others**:
 1. **Added** 
+* TODO(kramerul,jsPlachetka,jkbschmid,c0d1ngm0nk3y,phil9909): Distroless
 1. **Removed** 
 1. **Updated**
