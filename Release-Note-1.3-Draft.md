@@ -52,5 +52,6 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Others**:
 1. **Added** 
 * TODO(kramerul,jsPlachetka,jkbschmid,c0d1ngm0nk3y,phil9909): Distroless
+* Implement `/quitquitquit` handler to process POST method in pilot-agentstatus server, which allows Kubernetes job/cronjob to notify sidecar exit.
 1. **Removed** 
 1. **Updated**
