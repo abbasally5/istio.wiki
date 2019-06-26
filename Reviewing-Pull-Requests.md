@@ -9,7 +9,7 @@ issues and merge pull requests (PRs).
 - [Code reviewers](#code-reviewers)
 - [Reviewing changes](#reviewing-changes)
   - [Holds](#holds)
-- [Approvers](#approvers)
+- [Maintainers](#maintainers)
 - [Merging PRs](#merging-prs)
 
 ## Pull requests welcome
@@ -71,12 +71,12 @@ and offering an ETA measured in single-digit days at most. Any PR that has a
 hold shall not be merged until the person who requested the hold acks the
 review, withdraws their hold, or is overruled by a preponderance of maintainers.
 
-## Approvers
+## Maintainers
 
-Merging of PRs is done by [approvers](ROLES.md#approver) or by robots triggered by approvers.
+Merging of PRs is executed by robots which are triggered by [maintainer](https://github.com/istio/community/blob/master/ROLES.md#maintainer) peer review.
 
-Like many open source projects, becoming an approver is based on contributions
-to the project. Please see our [community roles](ROLES.md)
+Like many open source projects, becoming a maintainer is based on contributions
+to the project. Please see our [community roles](https://github.com/istio/community/blob/master/ROLES.md)
 document for information on how this is done.
 
 ## Merging PRs
