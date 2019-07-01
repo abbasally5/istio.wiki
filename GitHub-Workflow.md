@@ -9,6 +9,7 @@ although other workflows are also valid.
 - [Keeping your fork in sync](#keeping-your-fork-in-sync)
 - [Committing changes to your fork](#committing-changes-to-your-fork)
 - [Creating a pull request](#creating-a-pull-request)
+- [Branching strategy](#branching-strategy)
 - [Getting a code review](#getting-a-code-review)
 - [When to retain commits and when to squash](#when-to-retain-commits-and-when-to-squash)
 
@@ -95,6 +96,14 @@ git push origin my-feature
 
 1. Visit https://github.com/$GITHUB_USER/istio if you created a fork in your own github repository, or https://github.com/istio/istio and navigate to your branch (e.g. "my-feature").
 1. Click the "Compare" button to compare the change, and then the "Pull request" button next to your "my-feature" branch.
+
+## Branching strategy
+
+For each release, a branch will be created to lock down changes to the release. For example, the 1.2.x releases will be built from the `release-1.2` branch.
+
+All pull requests should be sent to `master` first. Once merged, it can be cherry-picked to the release branch if required. This can be done automatically by adding the `action/merge-to-release-branch` label to the PR.
+
+Changes to the release branch must be approved by the release managers for the release. Generally, only bug fixes are accepted.
 
 ## Getting a code review
 
