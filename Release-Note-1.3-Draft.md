@@ -23,6 +23,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Added** 
 * TODO(hanahmily): Enabling Envoy gRPC Access Log Service (ALS) (#13638)
+* Added default Grafana dashboard for Citadel metrics
 1. **Removed** 
 1. **Updated**
 
