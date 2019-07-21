@@ -26,6 +26,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * Added default Grafana dashboard for Citadel metrics
 1. **Removed** 
 1. **Updated**
+* TODO: Improved Pilot dashboard
 
 **Policy**:
 
