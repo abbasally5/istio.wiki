@@ -7,17 +7,24 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Traffic Management**:
 
 1. **Added** 
+* TODO(crazyxy): Protocol sniffing
+* TODO(silentdai): split listener -- is this user facing change?
 1. **Removed** 
 1. **Updated**
 * TODO(ramaraochavali): Redis - default to maglev, behind feature flag
 * TODO(howardjohn): Proxy readiness check now checks Envoy status to ensure it is ready
 * TODO(howardjohn): Locality LB on by default -- how to configure it
 * TODO: Turned on any marshalling, making pilot use up to 10x less CPU. Also selectively push using Sidecar to minimize redundant pushes.
+* TODO(rshriram): new EnvoyFilter functionality
+* TODO(howardjohn): New hostname resolution for ServiceEntries
+
 
 **Security**:
 
 1. **Added** 
 * TODO(JimmyCYJ): better logging, controlz
+* TODO(clyang82): support running all (?) control plane components as non-root
+* TODO(yangminzhu): Use Envoy JWT filter 
 1. **Removed** 
 1. **Updated**
 
@@ -26,9 +33,10 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Added** 
 * TODO(hanahmily): Enabling Envoy gRPC Access Log Service (ALS) (#13638)
 * Added default Grafana dashboard for Citadel metrics
+* TODO(mandarjog): stackdriver tracing
 1. **Removed** 
 1. **Updated**
-* TODO: Improved Pilot dashboard
+* TODO: Improved Pilot dashboard, mesh dashboard
 
 **Policy**:
 
@@ -44,18 +52,21 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Installation & Upgrades**:
 
 1. **Added** 
+* TODO(costinm): new installer demo
 1. **Removed** 
+* Removed legacy ansible and GCP deployment manager installations
 1. **Updated**
 
 **Istioctl and Kubectl**:
 
 1. **Added** 
+* TODO(ibm-jason): New istioctl download separately
 1. **Removed** 
 1. **Updated**
 
 **Others**:
 1. **Added** 
 * TODO(kramerul,jsPlachetka,jkbschmid,c0d1ngm0nk3y,phil9909): Distroless
-* Implement `/quitquitquit` handler to process POST method in pilot-agent status server, which allows Kubernetes job/cronjob to notify sidecar exit.
+* Implemented `/quitquitquit` handler to process POST method in pilot-agent status server, which allows Kubernetes job/cronjob to notify sidecar exit.
 1. **Removed** 
 1. **Updated**
