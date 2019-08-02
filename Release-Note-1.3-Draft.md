@@ -12,7 +12,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * TODO(ramaraochavali): Redis - default to maglev, behind feature flag
 * TODO(howardjohn): Proxy readiness check now checks Envoy status to ensure it is ready
 * TODO(howardjohn): Locality LB on by default -- how to configure it
-* TODO: Turned on any marshalling, making pilot use up to 10x less CPU
+* TODO: Turned on any marshalling, making pilot use up to 10x less CPU. Also selectively push using Sidecar to minimize redundant pushes.
 
 **Security**:
 
