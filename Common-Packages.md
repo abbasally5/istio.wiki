@@ -8,9 +8,6 @@ product, others are utility libraries.
 
 The set of required packages includes:
 
-- [annotations](https://godoc.org/istio.io/pkg/annotations). Record Kubernetes annotations used by your component, which is
-then incorporated in your component's documentation.
-
 - [collateral](https://godoc.org/istio.io/pkg/collateral). Handles the automated creation of reference
 documentation for individual components. It collects information coming from Cobra, from the annotation
 package, the log package, and the env package to produces documentation suitable for inclusion on our

@@ -7,36 +7,30 @@ throughout the product.
   - [Linking to types and elements](#linking-to-types-and-elements)
   - [Annotations](#annotations)
   - [Proto doc checklist](#proto-doc-checklist)
-  
+- [Hiding content](#hiding-content)
+
 ## Background
 
-Our reference documentation comes from two places:
+Our reference documentation comes from five sources:
 
 - Comments on proto files for our config formats and API definitions. The various
-protos in the `istio/api` repo, the Mixer adapter configuration protos, and the Mixer
-template definitions are all examples of this.
+protos in the `istio/api` repo, the Mixer adapter configuration and the Mixer
+template definitions both in the `istio/istio` repo are all examples of this.
 
 - Cobra commands for our CLI docs. The various CLI commands we build generally use the
 Cobra framework to parse our command-lines. Cobra is also used to produce
 reference documentation for the individual commands.
 
-Here's how this works:
+- Environment variables. When code uses environment variables using the `istio.io/pkg/env` package, these variables 
+are registered and reproduced in our documentation.
 
-- Developers comment every element in proto files they author
+- Metrics. The metrics output by individual components are documented to enable users to monitor them.
 
-- Developers provide quality help & usage text in Cobra command definitions.
+- Annotations. Kubernetes resource annotations are declared in the `istio/api` repo and fully documented.
 
-- Whenever we compile protos, in addition to producing `.pb.go` files, our build system
-also produces `.pb.html` files which hold the documentation for the particular proto package.
-
-- Within the `istio/istio.github.io` repo, the script file
-[scripts/grab_reference_docs.sh](https://github.com/istio/istio.github.io/blob/master/scripts/grab_reference_docs.sh)
-does the work necessary to harvest all the generated `.pb.html` files from the `istio/api`
-and `istio/istio` repos and installs them in the right place in the website hierarchy.
-The script also builds and runs the various CLI commands we have in order to extract their
-documentation, and copies their docs to the right place in the website hierarchy. Once the
-script is done running, the changes to the website just need to be pushed and istio.io will
-shortly thereafter reflect the changes.
+The documentation for the above is provided by developers as part of the normal development process. Comments on protos
+are scrapped and used in docs. Description strings must be supplied in order to user environment variables, netrics, annotations,
+and command-line arguments, all of which are used to produce the customer-facing documentation.
 
 ## About proto documentation
 
@@ -91,19 +85,19 @@ comment of the form:
 ```
 
 `$title` provides a title for the generated package documentation. This is used for things like the
-title of the generated HTML. `$overview` is a one-line description of the package, useful for
+title of the generated HTML. `$description` is a one-line description of the package, useful for
 tables of contents or indexes. Finally, `$location` indicates the expected URL for the generated
 documentation. This is used to help downstream processing tools to know where to copy
 the documentation, and is used when creating documentation links from other packages to this one.
 
-You can also use the $front_matter annotation to introduce new Jekyll front matter which can be useful
-for special tuning of the output. For example:
+You can also use any of the [annotations known to our web site infrastructure](https://preliminary.istio.io/about/contribute/creating-and-editing-pages/#updating-front-matter).
+For example:
 
 ```
-// $front_matter: order: 10
+// $weight: 10
 ```
 
-The above will include the front matter `order: 10` in the generated Jekyll HTML document.
+The above will include the front matter `weight: 10` in the generated HTML document.
 
 If a comment for an element contains the annotation `$hide_from_docs`,
 then the associated element will be omitted from the output. This is useful when staging the
@@ -143,3 +137,18 @@ that your package's docs are properly published to istio.io.
 documentation page.
 
 - Ensure each element (message, enum, message field, enum value, etc) has good operator-centric documentation.
+
+## Hiding content
+
+The different kinds of reference documentation sources support ways to suppress documentation from the final output.
+This is useful for experimental features not ready for prime-time, for features being deprecated, or for features
+intended for developer use and not customer use.
+
+As described above, you use the $hide_from_docs annotation in proto files to suppress messages or fields.
+
+For annotations, you set the hidden field to true within annotations.yaml.
+
+For environment variables, you need to register the variable use as hidden.
+
+For command-line options, you use the MarkAsHidden cobra function to indicate a partial option should not be 
+shown to users.
