@@ -1,20 +1,12 @@
-Prow provides CI features as well as a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any kubernetes cluster.
+Prow provides CI features as well as a set of tools to improve developers productivity. Prow was developed by the [Kubernetes community](https://github.com/kubernetes/test-infra/tree/master/prow) and is deployed in Google Container Engine, but could be deployed in any Kubernetes cluster.
 
 Prow runs pre-submit, post-submit and periodic jobs, but also comes with a set of productivity tools:
 * Tide: Automatically merges PRs
-* Assign: Use /assign to assign your PR
-* Blunderbuss: Automatically assign 2 reviewers to a new PR based on history and OWNERS files.
-* lgtm / approve: Adds lgtm / approve labels based on OWNERS file
 * hold: Hold a PR such that it is not merged
 * branch-protection: Update github branch protection based on configuration and prow jobs config.
 * needs-rebase: Alert used that PR needs rebase
 
 Prow is available at https://prow.istio.io and more details about the plugins can be found on [Prow Command Help section](https://prow.istio.io/command-help?repo=istio%2Fistio).
-
-## Why do we have multiple CI systems ?
-Circle CI is mostly used for local / hermetic testing. It is easy to use and is very well integrated with GitHub. Prow is deployed on Kubernetes and used for tests that requires bigger resources; we use Prow and [Boskos](https://github.com/istio/test-infra/tree/master/boskos) for environment provisioning.
-
-As described above, Prow provides features to improve the contributor experiences. GitHub's permission model is very basic, and unless your have write access to a repo, there is not much you can do. Prow provides ways to get around this. Contributors can interact with PRs via comments (/assign owner to or /close PR or Issues, /approve or /lgtm a PR /retest failing tests). Finally the merge bot can merge a PR without the need for an admin.
 
 ## Prow Configuration
 
@@ -38,16 +30,22 @@ A daily cronjob will push branch protection changes to GitHub, meaning that manu
 More updated information about [branch-protection](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/branchprotector).
 
 ## Tide (Merge Bot)
-Tide will merge PRs that have been /lgtm and /approve. As long as required checks are passing, Tide will attempt to merge a PR. if a PR needs to be rebased, a comment will be added to the PR to alert the user. It does not prevent in any way admins to merge a PR, but enables contributors that do not have write access to the repo.
+Tide will merge PRs that have been approved and have all required tests passing. If a PR needs to be rebased, a comment will be added to the PR to alert the user.
 
-Tide configuration is stored in [config.yaml](https://github.com/istio/test-infra/blob/master/prow/config.yaml) in the ```tide:``` section. Tide works by querying GitHub for PRs (with existing or missing labels, GitHub approval, etc...) and attempting to merge them one by one (for a given branch) assuming tests are passing.
+When merging a PR, Tide will check to ensure that the PR has been tested with the latest changes. This ensures that two conflicting PRs do not get merged. If a PR is approved, but other changes have been merged since the tests were ran, Tide will queue the PR for retesting. Because this process can make it hard to get a large volume of changes merged, Tide will also batch changes together. For example, if 10 PRs were approved at once, Tide would trigger a test with all of these PRs merged together, into a "Batch". If the tests pass, the whole batch will be merged at once.
 
-In Istio we store Github Branch Protection in Prow config, so Tide will use this information to understand if a PR can be merged or not.
+Tide configuration is stored in [config.yaml](https://github.com/istio/test-infra/blob/master/prow/config.yaml) in the ```tide:``` section. Tide works by querying GitHub for PRs (with existing or missing labels, GitHub approval, etc...) and attempting to merge them.
 
 More updated information about [tide](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/tide).
 
 Tide's status can be found on the [status page](https://prow.istio.io/tide).
 
+### Why isn't my PR merging?
+
+Tide will post a status explaining why a PR is not ready to merge, indicating the PR needs an approval or a test has failed for example.
+
+Occasionally, every check will pass, but the PR is not merged. This is likely because Tide is waiting for a batch to complete, or the PR is queued for a retest. In these cases, the `tide` status will indicate the PR is in the merge pool, with a link to the [status page](https://prow.istio.io/tide) with more info.
+
 ## Boskos
 
-Boskos is the system that manages resources for Prow. Occasionally, tests will fail with errors "failed to acquire resource from Boskos". This may happen when resources are fully utilized. Resource usage can be found on the [boskos dashboard](https://velodrome.istio.io/dashboard/db/boskos-dashboard?orgId=1).
+Boskos is the system that manages resources for Prow. When our E2E tests run, they will acquire a dedicated cluster to run tests on. Occasionally, tests will fail with errors "failed to acquire resource from Boskos". This may happen when resources are fully utilized. Resource usage can be found on the [boskos dashboard](https://velodrome.istio.io/dashboard/db/boskos-dashboard?orgId=1).
