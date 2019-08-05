@@ -49,3 +49,17 @@ Occasionally, every check will pass, but the PR is not merged. This is likely be
 ## Boskos
 
 Boskos is the system that manages resources for Prow. When our E2E tests run, they will acquire a dedicated cluster to run tests on. Occasionally, tests will fail with errors "failed to acquire resource from Boskos". This may happen when resources are fully utilized. Resource usage can be found on the [boskos dashboard](https://velodrome.istio.io/dashboard/db/boskos-dashboard?orgId=1).
+
+We plan to decrease our usage of Boskos in favor of kind.
+
+## kind
+
+[kind](https://kind.sigs.k8s.io) is a tool to run a full Kubernetes cluster inside a docker container, with startup times under a minute. This allows lightweight tests that depend on Kubernetes. Kind can easily handle complex Kubernetes setups, such as multiple nodes, different Kubernetes versions, etc. Kind also allows developers to run the same tests that are run in prow locally.
+
+Currently, our integration tests utilize kind. These can be run locally, by executing the same test script run on Prow. For example, to run the Pilot integration tests, run `prow/integ-suite-kind.sh test.integration.pilot.kube`. This will build all docker images locally, create a cluster, and load the images directly into the cluster (no docker registry required), before running the test. On subsequent runs you can set `--skip-setup --skip-build` to skip creating a cluster and building docker images
+
+## Writing Tests
+
+Configuration for all tests can be found in [here](https://github.com/istio/test-infra/tree/master/prow/cluster/jobs).
+
+### Testing changes locally
