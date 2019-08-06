@@ -25,6 +25,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * TODO(JimmyCYJ): better logging, controlz
 * TODO(clyang82): support running all (?) control plane components as non-root
 * TODO(yangminzhu): Use Envoy JWT filter 
+* Change the rules Citadel uses to decide which namespaces to generate service account secrets for
 1. **Removed** 
 1. **Updated**
 
