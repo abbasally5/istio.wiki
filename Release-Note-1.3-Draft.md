@@ -8,7 +8,15 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Added** 
 * TODO(crazyxy): Protocol sniffing
-* TODO(silentdai): split listener -- is this user facing change?
+* Secure sidecar proxy by isolating inbound listener and adopt filter chain matches for inbound traffic.
+TODO(silentdai): Determine if it is default on.
+
+> Pro: Deployment spec does not need to specify `containerPort`. Reduce the latency at connection creation. 
+> Activate by set annotation `traffic.sidecar.istio.io/includeInboundPorts` to `*` (STAR). 
+
+> Con: Very few advanced user who specify non empty `traffic.sidecar.istio.io/includeInboundPorts` may need to use `traffic.sidecar.istio.io/excludeInboundPorts` to set which ports should bypass the traffic capture. This step could be done prior to istio 1.3
+> See examples [nginx as ingress gateway](https://github.com/istio/istio/pull/16213)
+
 1. **Removed** 
 1. **Updated**
 * TODO(ramaraochavali): Redis - default to maglev, behind feature flag
