@@ -7,7 +7,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Traffic Management**:
 
 1. **Added** 
-* TODO(crazyxy): Protocol sniffing
+* TODO(yxue): Protocol sniffing
   - Potential issue: when protocol sniffing is configured on a port, authN could be bypassed if client send TCP traffic instead of HTTP traffic. 
 * Secure sidecar proxy by isolating inbound listener and adopt filter chain matches for inbound traffic.
 TODO(silentdai): Determine if it is default on.
