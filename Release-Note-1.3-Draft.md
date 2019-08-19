@@ -17,7 +17,7 @@ TODO(silentdai): Determine if it is default on.
 
 1. **Removed** 
 1. **Updated**
-* TODO(ramaraochavali): Redis - default to maglev, behind feature flag
+* Redis - Redis cluster Load balancing policy is now defaulted to MAGLEV with redis proxy filter for Listners. This behaviour can be controlled by the flag PILOT_ENABLE_REDIS_FILTER.
 * TODO(howardjohn): Proxy readiness check now checks Envoy status to ensure it is ready
 * TODO(howardjohn): Locality LB on by default -- how to configure it
 * TODO: Turned on any marshalling, making pilot use up to 10x less CPU. Also selectively push using Sidecar to minimize redundant pushes.
