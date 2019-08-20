@@ -42,6 +42,7 @@ TODO(silentdai): Determine if it is default on.
 1. **Added** 
 * TODO(hanahmily): Enabling Envoy gRPC Access Log Service (ALS) (#13638)
 * Added default Grafana dashboard for Citadel metrics
+* Added metrics for Sidecar Injector
 * TODO(mandarjog): stackdriver tracing
 * Telemetry reporting for traffic destined for Passthrough cluster when the outbound traffic policy mode is set to ALLOW_ANY (default).
 1. **Removed** 
