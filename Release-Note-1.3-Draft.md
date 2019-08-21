@@ -13,16 +13,16 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 TODO(silentdai): Determine if it is default on.
   * Pro: Deployment spec does not need to specify `containerPort`. Reduce the latency at connection creation. Activate by set annotation `traffic.sidecar.istio.io/includeInboundPorts` to `*` (STAR). 
   * Con: Very few advanced user who specify non empty `traffic.sidecar.istio.io/includeInboundPorts` may need to use `traffic.sidecar.istio.io/excludeInboundPorts` to set which ports should bypass the traffic capture. This step could be done prior to istio 1.3
-> See examples [nginx as ingress gateway](https://github.com/istio/istio/pull/16213)
+  See examples [nginx as ingress gateway](https://github.com/istio/istio/pull/16213)
 
 1. **Removed** 
 1. **Updated**
-* Redis - Redis cluster Load balancing policy is now defaulted to MAGLEV with redis proxy filter for Listners. This behaviour can be controlled by the flag PILOT_ENABLE_REDIS_FILTER.
-* TODO(howardjohn): Proxy readiness check now checks Envoy status to ensure it is ready
-* TODO(howardjohn): Locality LB on by default -- how to configure it
-* TODO: Turned on any marshalling, making pilot use up to 10x less CPU. Also selectively push using Sidecar to minimize redundant pushes.
+* Redis cluster Load balancing policy is now defaulted to MAGLEV when using the Redis proxy filter.
+* Proxy readiness check now checks Envoy status to ensure it is ready
+* Locality Load Balancing is enabled by default, which will result in traffic being directed to services in the same region/zone. To configure this, see [the docs](https://istio.io/docs/ops/traffic-management/locality-load-balancing/)
+* Significantly improved Pilot performance. CPU usage may be up to 5-10x lower. This is a result of changing how config is serialized, avoiding duplicate pushes, and skipping pushes that are not needed.
 * TODO(rshriram): new EnvoyFilter functionality
-* TODO(howardjohn): New hostname resolution for ServiceEntries
+* Fixed resolution of overlapping hostnames in ServiceEntries. Previously, defining a ServiceEntry for the same hostname in different namespace had undefined behavior. Now, a single ServiceEntry will be chosen, as determined by the closest match based on the configured [Sidecar](https://istio.io/docs/reference/config/networking/v1alpha3/sidecar/).
 
 
 **Security**:
