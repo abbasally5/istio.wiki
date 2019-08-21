@@ -40,19 +40,19 @@ TODO(silentdai): Determine if it is default on.
 **Telemetry**:
 
 1. **Added** 
-* TODO(hanahmily): Enabling Envoy gRPC Access Log Service (ALS) (#13638)
-* Added default Grafana dashboard for Citadel metrics
+* Added support for Envoy gRPC Access Log Service (ALS)
+* Added a new dashboard for Citadel metrics.
 * Added metrics for Sidecar Injector
 * TODO(mandarjog): stackdriver tracing
 * Telemetry reporting for traffic destined for Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY. TODO (nrjpoddar): Link to blog which explains how users can configure it.
 1. **Removed** 
 1. **Updated**
-* TODO: Improved Pilot dashboard, mesh dashboard
+* Improved the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors. The Mesh dashboard has also been improved to display configuration metrics.
 
 **Policy**:
 
-1. **Fixed** TCP Policy enforcement.
-1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
+1. **Fixed** TCP Policy enforcement. (TODO: I thought this was in 1.2?)
+1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them. (TODO: I thought this was in 1.2?)
 
 **Configuration Management**:
 
@@ -65,7 +65,7 @@ TODO(silentdai): Determine if it is default on.
 1. **Added** 
 * TODO(costinm): new installer demo
 1. **Removed** 
-* Removed legacy ansible and GCP deployment manager installations
+* Removed legacy Ansible and GCP deployment manager installations
 1. **Updated**
 
 **Istioctl and Kubectl**:
