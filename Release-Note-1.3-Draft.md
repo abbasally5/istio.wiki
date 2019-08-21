@@ -7,7 +7,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Traffic Management**:
 
 1. **Added** 
-* Enable protocol sniffing on the port whose protocol is not defined or name doesn't start with protocol. The feature is off by default. When protocol sniffing is configured on a port, authN could be bypassed if client send TCP traffic instead of HTTP traffic. 
+* Enable protocol sniffing on the port whose protocol is not defined or name doesn't start with protocol. The feature is off by default. *When protocol sniffing is configured on a port, authN could be bypassed if client send TCP traffic instead of HTTP traffic*. 
 * Secure sidecar proxy by isolating inbound listener and adopt filter chain matches for inbound traffic.
 TODO(silentdai): Determine if it is default on.
   * Pro: Deployment spec does not need to specify `containerPort`. Reduce the latency at connection creation. Activate by set annotation `traffic.sidecar.istio.io/includeInboundPorts` to `*` (STAR). 
