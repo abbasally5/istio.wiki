@@ -39,7 +39,7 @@ Note: whereas memory will capture a snapshot of current usage and all lifetime a
 To debug a goroutine leak or deadlock, it can be useful to dump all active goroutines. This can be done with
 
 ```
-curl 'http://localhost:8080/debug/pprof/goroutines?debug=2'
+curl 'http://localhost:8080/debug/pprof/goroutine?debug=2'
 ```
 
 Note: output may be very large
