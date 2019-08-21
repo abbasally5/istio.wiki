@@ -77,7 +77,7 @@ TODO(silentdai): Determine if it is default on.
 
 **Others**:
 1. **Added** 
-* TODO(kramerul,jsPlachetka,jkbschmid,c0d1ngm0nk3y,phil9909): Distroless
-* Implemented `/quitquitquit` handler to process POST method in pilot-agent status server, which allows Kubernetes job/cronjob to notify sidecar exit.
+* New images based on [distroless](https://preliminary.istio.io/docs/ops/security/harden-docker-images/) base images. These images have a smaller attack surface and size.
+* Implemented a `/quitquitquit` endpoint in pilot-agent status server, which allows Kubernetes Jobs to notify the sidecar to exit once a job is complete.
 1. **Removed** 
 1. **Updated**
