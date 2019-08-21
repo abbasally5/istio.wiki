@@ -29,12 +29,12 @@ TODO(silentdai): Determine if it is default on.
 1. **Added** 
 * TODO(JimmyCYJ): better logging, controlz
 * TODO(clyang82): support running all (?) control plane components as non-root
-* Added to use the Envoy JWT filter by default for better security and reliability
 * Added to validate requests from the same trust domain when mTLS is used on Sidecars
 * TODO(pitlv2109): JWT authentication only when SDS is enabled. Use trustworthy jwts only in 1.3 for SDS. 
 * Change the rules Citadel uses to decide which namespaces to generate service account secrets for
 1. **Removed** 
 1. **Updated**
+* Updated to use the Envoy JWT filter by default for better security and reliability
 
 **Telemetry**:
 
