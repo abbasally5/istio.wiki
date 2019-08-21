@@ -44,7 +44,7 @@ TODO(silentdai): Determine if it is default on.
 * Added default Grafana dashboard for Citadel metrics
 * Added metrics for Sidecar Injector
 * TODO(mandarjog): stackdriver tracing
-* Telemetry reporting for traffic destined for Passthrough cluster when the outbound traffic policy mode is set to ALLOW_ANY (default).
+* Telemetry reporting for traffic destined for Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY. TODO (nrjpoddar): Link to blog which explains how users can configure it.
 1. **Removed** 
 1. **Updated**
 * TODO: Improved Pilot dashboard, mesh dashboard
