@@ -27,7 +27,7 @@ TODO(silentdai): Determine if it is default on.
 **Security**:
 
 1. **Added** 
-* TODO(JimmyCYJ): better logging, controlz
+* Unified logging pattern at Citadel agent, introduced a set of metrics into Citadel agent to monitor SDS push, and added CtrlZ support into Citadel agent.
 * TODO(clyang82): support running all (?) control plane components as non-root
 * Added to validate requests from the same trust domain when mTLS is used on Sidecars
 * TODO(pitlv2109): JWT authentication only when SDS is enabled. Use trustworthy jwts only in 1.3 for SDS. 
