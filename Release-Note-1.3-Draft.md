@@ -54,9 +54,9 @@ TODO(silentdai): Determine if it is default on.
 
 **Configuration Management**:
 
-1. **Added** 
-1. **Removed** 
-1. **Updated**
+1. **Fixed** an [issue](https://github.com/istio/istio/issues/15088) where too many gRPC pings to Galley could close connections.
+1. **Updated** Galley CRD to proto conversion to be non-strict, avoiding failures during control plane upgrades.
+
 
 **Installation & Upgrades**:
 
