@@ -13,6 +13,7 @@ TODO(silentdai): Determine if it is default on.
   * Pro: Deployment spec does not need to specify `containerPort`. Reduce the latency at connection creation. Activate by set annotation `traffic.sidecar.istio.io/includeInboundPorts` to `*` (STAR). 
   * Con: Very few advanced user who specify non empty `traffic.sidecar.istio.io/includeInboundPorts` may need to use `traffic.sidecar.istio.io/excludeInboundPorts` to set which ports should bypass the traffic capture. This step could be done prior to istio 1.3
   See examples [nginx as ingress gateway](https://github.com/istio/istio/pull/16213)
+* Add `ISTIO_MUTUAL` TLS mode to the `Gateway` API to enable Istio managed secrets
 
 1. **Removed** 
 1. **Updated**
