@@ -18,6 +18,8 @@ To get the injection template: `kubectl -n istio-system get configmap istio-side
 
 To capture logs: `kubectl logs -n istio-system -l istio=pilot --tail=100000000 -c discovery > pilot.log`.
 
+To capture mesh config: `kubectl get configmap -n istio-system -o jsonpath={.data.mesh} istio > meshconfig.yaml`
+
 [Capture a snapshot](https://grafana.com/docs/reference/sharing/#publish-snapshots) of the Pilot dashboard. Prefer this to a screenshot if possible, as it allows zooming, etc.
 
 ## Performance Issues
