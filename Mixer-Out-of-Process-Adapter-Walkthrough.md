@@ -47,7 +47,7 @@ Also, $ISTIO should point to $GOPATH/src/istio.io.
 
 `export ISTIO=$GOPATH/src/istio.io`
 
-enable GO modules
+enable go modules
 
 `export GO111MODULE=on`
 
