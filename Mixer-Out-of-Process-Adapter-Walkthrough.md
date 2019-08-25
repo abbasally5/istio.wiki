@@ -26,7 +26,7 @@ This adapter:
 
 # Before you start
 
-You'll need Docker, Kubernetes, and Go installed to follow this walkthrough. If you need details see the [Dev Guide](https://github.com/istio/istio/wiki/Dev-Guide).
+You'll need Docker, Kubernetes, and Go installed to follow this walkthrough. If you need details see the [Dev Guide](https://github.com/istio/istio/wiki/Preparing-for-Development).
 
 Start Docker with Kubernetes enabled on local machine
 
@@ -46,6 +46,10 @@ Also, $ISTIO should point to $GOPATH/src/istio.io.
 `export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer`
 
 `export ISTIO=$GOPATH/src/istio.io`
+
+enable GO modules
+
+`export GO111MODULE=on`
 
 Successfully build the mixer server.
 
