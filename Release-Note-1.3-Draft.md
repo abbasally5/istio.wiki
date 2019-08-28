@@ -43,7 +43,7 @@ TODO(silentdai): Determine if it is default on.
 * Added a new dashboard for Citadel metrics.
 * Added metrics for Sidecar Injector
 * TODO(mandarjog): stackdriver tracing
-* Added telemetry reporting for traffic destined to Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY. TODO (nrjpoddar): Link to blog which explains how users can configure it.
+* Added telemetry reporting for traffic destined to Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY.
 1. **Removed** 
 1. **Updated**
 * Improved the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors. The Mesh dashboard has also been improved to display configuration metrics.
