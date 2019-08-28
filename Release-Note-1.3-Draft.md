@@ -8,13 +8,8 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Added** 
 * Enable protocol sniffing on the port whose protocol is not defined or name doesn't start with protocol. The feature is on by default. Turn off the feature by setting `PILOT_ENABLE_PROTOCOL_SNIFFING`. *When protocol sniffing is configured on a port, authN could be bypassed if client send TCP traffic instead of HTTP traffic*. Protocol sniffing is not available for gPRC and H2 ports and traffic will use TCP by default. 
-* Secure sidecar proxy by isolating inbound listener and adopt filter chain matches for inbound traffic.
-TODO(silentdai): Determine if it is default on.
-  * Pro: Deployment spec does not need to specify `containerPort`. Reduce the latency at connection creation. Activate by set annotation `traffic.sidecar.istio.io/includeInboundPorts` to `*` (STAR). 
-  * Con: Very few advanced user who specify non empty `traffic.sidecar.istio.io/includeInboundPorts` may need to use `traffic.sidecar.istio.io/excludeInboundPorts` to set which ports should bypass the traffic capture. This step could be done prior to istio 1.3
-  See examples [nginx as ingress gateway](https://github.com/istio/istio/pull/16213)
+* Allow not to specify containerPort in pod spec.
 * Add `ISTIO_MUTUAL` TLS mode to the `Gateway` API to enable Istio managed secrets
-
 1. **Removed** 
 1. **Updated**
 * Redis cluster Load balancing policy is now defaulted to MAGLEV when using the Redis proxy filter.
@@ -23,7 +18,6 @@ TODO(silentdai): Determine if it is default on.
 * Significantly improved Pilot performance. CPU usage may be up to 5-10x lower. This is a result of changing how config is serialized, avoiding duplicate pushes, and skipping pushes that are not needed.
 * TODO(rshriram): new EnvoyFilter functionality
 * Fixed resolution of overlapping hostnames in ServiceEntries. Previously, defining a ServiceEntry for the same hostname in different namespace had undefined behavior. Now, a single ServiceEntry will be chosen, as determined by the closest match based on the configured [Sidecar](https://istio.io/docs/reference/config/networking/v1alpha3/sidecar/).
-
 
 **Security**:
 
