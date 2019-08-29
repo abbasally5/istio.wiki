@@ -24,7 +24,8 @@ Since ingress gateway does not use the sidecar injector, you have to configure i
 
 ```yaml
       containers:
-      - env:
+      - name: istio-proxy
+        env:
         - name: ISTIO_METAJSON_STATS
           value: |
             {"sidecar.istio.io/statsInclusionSuffixes": "upstream_rq_1xx,upstream_rq_2xx,upstream_rq_3xx,upstream_rq_4xx,upstream_rq_5xx,upstream_rq_time,upstream_cx_tx_bytes_total,upstream_cx_rx_bytes_total,upstream_cx_total,downstream_rq_1xx,downstream_rq_2xx,downstream_rq_3xx,downstream_rq_4xx,downstream_rq_5xx,downstream_rq_time,downstream_cx_tx_bytes_total,downstream_cx_rx_bytes_total,downstream_cx_total"}
@@ -41,5 +42,20 @@ For a sidecar we collect the full set of upstream metrics. However, only remote 
 The `{pod_ip}` is automatically substituted during bootstrap config generation.
 
 ## Required metrics
-Boostrap config generation ensures that the metrics needed by readiness check are always generated. 
+Boostrap config generation ensures that the metrics needed by readiness check are always generated.
+
+## Enabling additional metrics at ingress
+
+You can enable additional metrics at ingress by adding new prefixes and suffixes. If your environment has many services, enabling cluster stats will carry a memory (and cpu) cost. Make sure you measure how much extra memory proxy uses before deploying it widely.
+
+```yaml
+      containers:
+      - name: istio-proxy
+        env:
+        - name: ISTIO_METAJSON_STATS
+          value: |
+            {"sidecar.istio.io/statsInclusionPrefixes": "cluster.,http",
+            "sidecar.istio.io/statsInclusionSuffixes": "xx,time,total"}
+```
+
 
