@@ -46,7 +46,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Fixed** TCP Policy enforcement. (TODO: I thought this was in 1.2?)
 1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them. (TODO: I thought this was in 1.2?)
-1. **Updated** rate limit enforcement behavior in situations where the quota backend is unavailable. Please see the [related issue](https://github.com/istio/istio/issues/12115) for more detail.
+1. **Updated** rate limit enforcement to allow (`fail_open`) in situations where the quota backend is unavailable. Previously, unavailable backends would result in request denials (`fail_closed`). Please see the [related issue](https://github.com/istio/istio/issues/12115) for more detail.
 
 **Configuration Management**:
 
