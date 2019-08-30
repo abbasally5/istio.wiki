@@ -66,8 +66,10 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Added** 
 * TODO(ibm-jason): New istioctl download separately
+* TODO(ibm-snible): istioctl experimental describe pod
 1. **Removed** 
 1. **Updated**
+* TODO(ibm-snible) The `metrics`, `convert-ingress`, and `dashboard` commands are no longer experimental.
 
 **Others**:
 1. **Added** 
