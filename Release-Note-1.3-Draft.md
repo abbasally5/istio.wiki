@@ -23,12 +23,13 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Added** 
 * Unified logging pattern at Citadel agent, introduced a set of metrics into Citadel agent to monitor SDS push, and added CtrlZ support into Citadel agent.
-* Added to validate requests from the same trust domain when mTLS is used on Sidecars 
+* Added to validate requests from the same trust domain when mTLS is used on Sidecars (TODO: link to the explanation)
 * Introduce the `ca.istio.io/env` and `ca.istio.io/override` labels to allow operators to control which namespaces Citadel will generate service account secrets for
 1. **Removed** 
 1. **Updated**
-* Updated to use the Envoy JWT filter by default for better security and reliability
-* Use trustworthy jwts only in 1.3 for SDS (requires k8s 1.13 or above).
+* When using SDS, the control plane security is also enabled using SDS.
+* Updated to use the Envoy JWT filter by default for better security and reliability (TODO: link to the explanation)
+* Use trustworthy JWTs only in 1.3 for SDS (requires k8s 1.13 or above).
 
 **Telemetry**:
 
