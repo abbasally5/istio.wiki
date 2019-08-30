@@ -22,7 +22,9 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Security**:
 
 1. **Added** 
-* Unified logging pattern at Citadel agent, introduced a set of metrics into Citadel agent to monitor SDS push, and added CtrlZ support into Citadel agent.
+* Apply Unified logging pattern to Citadel agent, add a set of metrics into Citadel agent to monitor SDS push.
+* Add debug endpoint `/debug` and CtrlZ support into Citadel agent.
+* When using SDS at ingress mTLS gateway, allow client CA cert to be provided via a separate Kubernetes secret with "-cacert" suffix.
 * Added to validate requests from the same trust domain when mTLS is used on Sidecars (TODO: link to the explanation)
 * Introduce the `ca.istio.io/env` and `ca.istio.io/override` labels to allow operators to control which namespaces Citadel will generate service account secrets for
 1. **Removed** 
