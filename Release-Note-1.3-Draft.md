@@ -31,7 +31,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Updated**
 * When using SDS, the control plane security is also enabled using SDS.
 * Updated to use the Envoy JWT filter by default for better security and reliability (TODO: link to the explanation)
-* Use trustworthy JWTs only in 1.3 for SDS (requires k8s 1.13 or above).
+* Using SDS requires Kubernetes 1.13 or above. (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701) 
 
 **Telemetry**:
 
