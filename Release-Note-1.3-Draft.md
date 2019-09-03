@@ -39,6 +39,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * Added support for Envoy gRPC Access Log Service (ALS)
 * Added a new dashboard for Citadel metrics.
 * Added metrics for Sidecar Injector
+* Added metrics for Istio configuration artifacts
 * TODO(mandarjog): stackdriver tracing
 * Added telemetry reporting for traffic destined to Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY.
 1. **Removed** 
