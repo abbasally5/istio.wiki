@@ -68,7 +68,6 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Istioctl and Kubectl**:
 
 1. **Added** 
-* TODO(ibm-jason): New istioctl download separately
 * TODO(ibm-snible): istioctl experimental describe pod
 1. **Removed** 
 1. **Updated**
