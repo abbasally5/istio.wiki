@@ -42,7 +42,12 @@ For a sidecar we collect the full set of upstream metrics. However, only remote 
 The `{pod_ip}` is automatically substituted during bootstrap config generation.
 
 ## Required metrics
-Boostrap config generation ensures that the metrics needed by readiness check are always generated.
+Starting with 1.2, the bootstrap config generation ensures that the metrics needed by readiness check are always generated.
+
+Prior to 1.2 you must add the following in addition to other prefixes
+```yaml
+"sidecar.istio.io/statsInclusionPrefixes": "cluster_manager,listener_manager,http_mixer_filter,tcp_mixer_filter,server,cluster.xds-grpc"
+```
 
 ## Enabling additional metrics at ingress
 
