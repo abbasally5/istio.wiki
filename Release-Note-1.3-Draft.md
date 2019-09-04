@@ -72,10 +72,20 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Istioctl and Kubectl**:
 
 1. **Added** 
-* TODO(ibm-snible): istioctl experimental describe pod
+New _istioctl_ experimental subcommands have been added
+- `kube-uninject -f <descriptor.yaml>` The inverse of `kube-inject`; removes Istio configuration from a Deployment descriptor.
+- `describe pod <pod>`  Produce description of the Istio configuration affecting a pod
+- `manifest apply` Generates and applies Istio install manifest
+- `manifest diff` Show the the difference between two Istio manifests
+- `manifest generate` Generate Istio install manifest
+- `manifest migrate` Convert Helm install values to IstioControlPlane format
+- `manifest versions` List supported Istio versions
+- `profile diff` Show the difference between two Istio profiles
+- `profile dump` Show an Istio configuration profile
+- `profile list` Lists Istio configurations
 1. **Removed** 
 1. **Updated**
-* TODO(ibm-snible) The `metrics`, `convert-ingress`, and `dashboard` commands are no longer experimental.
+The _istioctl_ experimental subcommands `metrics`, `convert-ingress`, and `dashboard` have been promoted and are now supported Istio features.  They are no longer under the `experimental` subcommand.
 
 **Others**:
 1. **Added** 
