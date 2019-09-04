@@ -59,7 +59,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 1. **Fixed** an [issue](https://github.com/istio/istio/issues/15088) where too many gRPC pings to Galley could close connections.
 1. **Updated** Galley CRD to proto conversion to be non-strict, avoiding failures during control plane upgrades.
-
+1. **Added** A new command-line flag, `--useOldProcessor`, to enable a newer configuration processing pipeline in Galley that will subsume the old one in an upcoming release.
 
 **Installation & Upgrades**:
 
