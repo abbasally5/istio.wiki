@@ -30,11 +30,12 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * When using SDS at ingress mTLS gateway, allow client CA cert to be provided via a separate Kubernetes secret with "-cacert" suffix.
 * Added to validate requests from the same trust domain when mTLS is used on Sidecars (TODO: link to the explanation)
 * Introduce the `ca.istio.io/env` and `ca.istio.io/override` labels to allow operators to control which namespaces Citadel will generate service account secrets for
-1. **Removed** 
+1. **Removed**
+* Temporarily disable the Vault CA integration due to the SDS feature transition from the legacy JWT to the trustworthy JWT. 
 1. **Updated**
 * When using SDS, the control plane security is also enabled using SDS.
-* Updated to use the Envoy JWT filter by default for better security and reliability (TODO: link to the explanation)
-* Using SDS requires Kubernetes 1.13 or above. (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701) 
+* Updated to use the Envoy JWT filter by default for better security and reliability (TODO: link to the explanation).
+* Using SDS requires Kubernetes 1.13 or above (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701).
 
 **Telemetry**:
 
