@@ -49,18 +49,3 @@ Prior to 1.2 you must add the following in addition to other prefixes
 "sidecar.istio.io/statsInclusionPrefixes": "cluster_manager,listener_manager,http_mixer_filter,tcp_mixer_filter,server,cluster.xds-grpc"
 ```
 
-## Enabling additional metrics at ingress
-
-You can enable additional metrics at ingress by adding new prefixes and suffixes. If your environment has many services, enabling cluster stats will carry a memory (and cpu) cost. Make sure you measure how much extra memory proxy uses before deploying it widely.
-
-```yaml
-      containers:
-      - name: istio-proxy
-        env:
-        - name: ISTIO_METAJSON_STATS
-          value: |
-            {"sidecar.istio.io/statsInclusionPrefixes": "cluster.,http",
-            "sidecar.istio.io/statsInclusionSuffixes": "xx,time,total"}
-```
-
-
