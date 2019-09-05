@@ -84,6 +84,8 @@ New _istioctl_ experimental subcommands have been added
 - `profile diff` Show the difference between two Istio profiles
 - `profile dump` Show an Istio configuration profile
 - `profile list` Lists Istio configurations
+- `add-to-mesh` add local Kubernetes service or remote services(eg: services on VM) into Istio service mesh
+- `remove-from-mesh` remove local Kubernetes service or remote services(eg: services on VM) from Istio service 
 1. **Removed** 
 1. **Updated**
 The _istioctl_ experimental subcommands `metrics`, `convert-ingress`, and `dashboard` have been promoted and are now supported Istio features.  They are no longer under the `experimental` subcommand.
