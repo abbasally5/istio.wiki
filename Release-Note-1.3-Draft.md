@@ -38,17 +38,17 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 * Using SDS requires Kubernetes 1.13 or above (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701).
 
 **Telemetry**:
-
-1. **Added** 
-* Added support for Envoy gRPC Access Log Service (ALS)
-* Added a new dashboard for Citadel metrics.
-* Added metrics for Sidecar Injector
-* Added metrics for Istio configuration artifacts
-* TODO(mandarjog): stackdriver tracing
-* Added telemetry reporting for traffic destined to Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY.
-1. **Removed** 
-1. **Updated**
-* Improved the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors. The Mesh dashboard has also been improved to display configuration metrics.
+1. **Added** support for Envoy gRPC Access Log Service (ALS).
+1. **Added** a new dashboard for Citadel monitoring to default Grafana set.
+1. **Added** metrics for monitoring the Sidecar Injector webhook.
+1. **Added** control plane metrics to monitor Istio configuration state (and updated mesh dashboard to provide monitoring).
+1. **Added** telemetry reporting for traffic destined to Passthrough/BlackHole cluster when the outbound traffic policy mode is set to ALLOW_ANY/REGISTRY_ONLY.
+1. **Added** alpha support for in-proxy generation of service metrics (Prometheus only)
+1. **Added** alpha support for environmental metadata in Envoy Node metadata
+1. **Added** alpha support for Proxy Metadata Exchange
+1. **Removed** support for deprecated Adapter and Template CRDs
+1. **Improved** the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors.
+1. **Deprecated** Mixer adapters. Extensions are expected to begin transition to new extension model. Legacy Mixer integration support will be maintained for two release cycles (1.3, 1.4).
 
 **Policy**:
 
