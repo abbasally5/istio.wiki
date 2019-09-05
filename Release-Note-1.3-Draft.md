@@ -46,6 +46,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Added** alpha support for in-proxy generation of service metrics (Prometheus only)
 1. **Added** alpha support for environmental metadata in Envoy Node metadata
 1. **Added** alpha support for Proxy Metadata Exchange
+1. **Added** alpha support for OpenCensus trace driver
 1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 1. **Improved** the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors.
 1. **Deprecated** Mixer adapters. Extensions are expected to begin transition to new extension model. Legacy Mixer integration support will be maintained for two release cycles (1.3, 1.4).
