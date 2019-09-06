@@ -31,7 +31,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Removed** the Vault CA integration temporarily, because the SDS feature strictly requires the Trustworthy JWT. We will validate that the Vault CA works with the Trustworthy JWT. 
 1. **Updated** SDS feature to be enabled for the Istio control plane.
 1. **Updated** the Envoy JWT filter to be used by default for better security and reliability.
-1. **Updated** SDS to require Kubernetes V1.13 or above (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701).
+1. **Updated** SDS requires Kubernetes V1.13 or above. Blog post https://istio.io/blog/2019/trustworthy-jwt-sds/ 
 
 **Telemetry**:
 1. **Added** support for Envoy gRPC [Access Log Service](https://www.envoyproxy.io/docs/envoy/latest/api-v2/service/accesslog/v2/als.proto#grpc-access-log-service-als) (ALS).
