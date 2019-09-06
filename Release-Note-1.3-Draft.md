@@ -46,11 +46,13 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 1. **Improved** the Pilot dashboard to expose additional key metrics, such as time to push changes, and more clearly identify errors.
 1. **Deprecated** Mixer adapters. Extensions are expected to begin transition to new extension model. Legacy Mixer integration support will be maintained for two release cycles (1.3, 1.4).
+1. **Deprecated** [HTTP API Spec](https://istio.io/docs/reference/config/policy-and-telemetry/istio.mixer.v1.config.client/?_ga=2.92569435.737926399.1567616204-1889358316.1541704247#HTTPAPISpec). The support for producing API attributes is going to be removed in 1.4.
 
 **Policy**:
 
 1. **Removed** deprecated Adapter and Template CRDs. Use `mixer.templates.useTemplateCRDs=true` and `mixer.adapters.useAdapterCRDs=true` to re-enable them.
 1. **Updated** rate limit enforcement to allow (`fail_open`) in situations where the quota backend is unavailable. Previously, unavailable backends would result in request denials (`fail_closed`). Please see the [related issue](https://github.com/istio/istio/issues/12115) for more detail.
+1. **Deprecated** [HTTP API Spec](https://istio.io/docs/reference/config/policy-and-telemetry/istio.mixer.v1.config.client/?_ga=2.92569435.737926399.1567616204-1889358316.1541704247#HTTPAPISpec). The support for producing API attributes is going to be removed in 1.4.
 
 **Configuration Management**:
 
