@@ -23,18 +23,15 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 
 **Security**:
 
-1. **Added** 
-* Apply Unified logging pattern to Citadel agent, add a set of metrics into Citadel agent to monitor SDS push.
-* Add debug endpoint `/debug` and CtrlZ support into Citadel agent.
-* When using SDS at ingress mTLS gateway, allow client CA cert to be provided via a separate Kubernetes secret with "-cacert" suffix.
-* Added to validate requests from the same trust domain when mTLS is used on Sidecars (TODO: link to the explanation)
-* Introduce the `ca.istio.io/env` and `ca.istio.io/override` labels to allow operators to control which namespaces Citadel will generate service account secrets for
-1. **Removed**
-* Temporarily disable the Vault CA integration due to the SDS feature transition from the legacy JWT to the trustworthy JWT. 
-1. **Updated**
-* When using SDS, the control plane security is also enabled using SDS.
-* Updated to use the Envoy JWT filter by default for better security and reliability (TODO: link to the explanation).
-* Using SDS requires Kubernetes 1.13 or above (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701).
+1. **Added** unified logging pattern to Citadel agent, and a set of metrics into Citadel agent to monitor SDS push.
+1. **Added** debug endpoint `/debug` and CtrlZ support into Citadel agent.
+1. **Added** support to ingress gateway to allow providing client CA cert via a separate Kubernetes secret with "-cacert" suffix, when using SDS.
+1. **Added** trust domain validation of requests when mTLS is used on Sidecars. By default the requests must be from the same trust domain as the server runs.
+1. **Added** the `ca.istio.io/env` and `ca.istio.io/override` labels to allow operators to control which namespaces Citadel will generate service account secrets for
+1. **Removed** the Vault CA integration temporarily, because the SDS feature strictly requires the Trustworthy JWT. We will validate that the Vault CA works with the Trustworthy JWT. 
+1. **Updated** SDS feature to be enabled for the Istio control plane.
+1. **Updated** the Envoy JWT filter to be used by default for better security and reliability.
+1. **Updated** SDS to require Kubernetes V1.13 or above (Please link to this blog post once it's checked in https://github.com/istio/istio.io/pull/4701).
 
 **Telemetry**:
 1. **Added** support for Envoy gRPC [Access Log Service](https://www.envoyproxy.io/docs/envoy/latest/api-v2/service/accesslog/v2/als.proto#grpc-access-log-service-als) (ALS).
