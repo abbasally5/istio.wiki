@@ -65,7 +65,7 @@ This release note describes what’s different between Istio 1.2.x and Istio 1.3
 **Installation & Upgrades**:
 
 1. **Added** 
-* TODO(costinm): new installer demo
+* A simpler mechanism to install [Istio Demo](https://github.com/istio/installer/wiki/Installing-Istio-Demo)
 1. **Removed** 
 * Removed legacy Ansible and GCP deployment manager installations
 1. **Updated**
