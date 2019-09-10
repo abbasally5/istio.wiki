@@ -25,9 +25,13 @@ It is a drop in replacement for the http metrics currently emitted by Mixer, nam
 ## Performance impact
 1. istio-telemetry deployment can be switched off saving 0.5 vCPU per 1000 rps of mesh traffic. This halves the CPU consumed by Istio while collecting Istio standard metrics. 
 2. The new filters use 10% less CPU on istio-proxy than the original Mixer filter.
+3. The P90 latency @1000 rps now adds `5ms` over the plain proxy. The goal is to reduce it to half.
 
 ## Limitations in 1.3
 1. No TCP metrics.
 
 ## Details
-1. The preview version uses the WASM sandbox API, but *does not* run inside a WASM VM. It is natively compiled in Envoy using `NullVM`
+1. The preview version uses the WASM sandbox API, but *does not* run inside a WASM VM. It is natively compiled in Envoy using `NullVM`.
+2. In later release we will enable running filters in the V8 WASM VM. 
+3. We have many planned optimization.
+4. At present The filters are configured using the Istio Envoy Filter API, in 1.4 we will introduce new ways of configuring extensions.
