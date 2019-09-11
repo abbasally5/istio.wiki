@@ -46,4 +46,19 @@ Note: output may be very large
 
 ## Data Plane
 
+### Memory
+
+```
+export POD=pod-name
+kubectl exec "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/envoy && sudo chmod 777 /var/log/envoy && curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"'
+sleep 15
+kubectl exec "$POD" -c istio-proxy -- sh -c 'curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"'
+rm -rf /tmp/envoy
+kubectl cp "$POD":/var/log/envoy/ /tmp/envoy -c istio-proxy
+kubectl cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
+kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
+```
+
+### CPU
+
 TODO
