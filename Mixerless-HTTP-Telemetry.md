@@ -12,7 +12,7 @@ It is a drop in replacement for the http metrics currently emitted by Mixer, nam
    * Or by commenting out `mixerCheckServer` and `mixerReportServer` from mesh config.
 
 2. Enable metadata exchange filter
-      `kubectl -n istio-system apply -f https://github.com/istio/proxy/blob/master/extensions/stats/testdata/istio/metadata-exchange_filter.yaml`
+      `kubectl -n istio-system apply -f https://raw.githubusercontent.com/istio/proxy/master/extensions/stats/testdata/istio/metadata-exchange_filter.yaml`
 
 3. Enable stats filter
    `kubectl -n istio-system apply -f https://raw.githubusercontent.com/istio/proxy/master/extensions/stats/testdata/istio/stats_filter.yaml`
