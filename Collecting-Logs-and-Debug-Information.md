@@ -39,7 +39,7 @@ If you are unable to follow option A and run the script, manually gather the fol
    * `kubectl logs -n istio-system -listio=pilot -c istio-proxy`
 
 * All Istio configuration artifacts.
-  * `kubectl get $(kubectl get crd  --no-headers | awk '{printf "%s,",$1}END{printf "attributemanifests.config.istio.io\n"}') --all-namespaces`
+  * `kubectl get $(kubectl get customresourcedefinitions -o jsonpath="{.items[*].metadata.name}" | tr " " ",") --all-namespaces -o yaml`
 
 ## Turn on debugging on Istio components
 
