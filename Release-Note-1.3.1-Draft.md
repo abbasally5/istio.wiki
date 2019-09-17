@@ -4,9 +4,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Added** example 1
-* **Removed** example 2
-
 **Traffic Management**
 
 **Security**
