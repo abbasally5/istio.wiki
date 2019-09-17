@@ -12,7 +12,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 * **Added** priorityClass for telemetry pod spec.
 * **Added** annotation for datadog tracing that controls extra features in sidecars.
-* **Fixed** an issue with handling invalid UTF-8 characters in the Stackdriver logging adapter.
 
 **Policy**
 
@@ -25,3 +24,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Installation & Upgrades**
 
 **Other**
+
+**Bug Fixes**
+
+* **Fixed** an issue with handling invalid UTF-8 characters in the Stackdriver logging adapter.
+* **Fixed** an Envoy crash introduced in Istio 1.2.4 ([Issue 16357](https://github.com/istio/istio/issues/16357)).
