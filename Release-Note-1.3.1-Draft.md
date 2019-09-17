@@ -4,6 +4,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
+* **Fixed** secret cleanup job erroneously running during upgrades [#16873](https://github.com/istio/istio/issues/16873)
+
 **Traffic Management**
 
 **Security**
