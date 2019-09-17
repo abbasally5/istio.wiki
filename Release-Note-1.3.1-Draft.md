@@ -13,6 +13,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Telemetry**
 
+* **Added** priorityClass for telemetry pod spec.
+
 **Policy**
 
 **Configuration Management**
