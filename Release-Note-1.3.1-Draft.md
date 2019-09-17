@@ -12,6 +12,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 * **Added** priorityClass for telemetry pod spec.
 * **Added** annotation for datadog tracing that controls extra features in sidecars.
+* **Fixed** an issue with handling invalid UTF-8 characters in the Stackdriver logging adapter.
 
 **Policy**
 
