@@ -14,6 +14,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Telemetry**
 
 * **Added** priorityClass for telemetry pod spec.
+* **Added** annotation for datadog tracing that controls extra features in sidecars.
 
 **Policy**
 
