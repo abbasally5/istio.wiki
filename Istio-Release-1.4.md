@@ -6,6 +6,12 @@
 * **TBD** Istio 1.4.0-rc.0 Released
 * **November 13** Istio 1.4.0 Released
 
+## Release Managers
+
+* @ericvn
+* @jwendell
+* @howardjohn 
+
 ## Useful Links
 
 * [Release Notes](https://github.com/istio/istio/wiki/Release-Note-1.4-Draft)
