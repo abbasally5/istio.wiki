@@ -16,6 +16,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 * **Added** annotation for datadog tracing that controls extra features in sidecars.
 * **Fixed** an issue with handling invalid UTF-8 characters in the Stackdriver logging adapter ([Issue 16966](https://github.com/istio/istio/issues/16966)).
 * **Fixed** an issue with HTTP metrics for Blackhole cluster and Passthrough cluster ([Issue 16629](https://github.com/istio/istio/issues/16629)).
+* **Added** a new metric to report Pilot xDS push time
 
 **Policy**
 
