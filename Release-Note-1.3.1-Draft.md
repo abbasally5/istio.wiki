@@ -10,6 +10,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Security**
 
+* **Fixed** a regression affecting support of RS384 and RS512 algorithms in JWTs ([Issue 15380](https://github.com/istio/istio/issues/15380)).
+
 **Telemetry**
 
 * **Added** priorityClass for telemetry pod spec.
