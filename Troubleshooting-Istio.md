@@ -47,7 +47,7 @@ To enable debug logging, which may be useful if the default log does not provide
 
 ## Performance Issues
 
-TODO(mandarjog)
+See [Analyzing Istio Performance](https://github.com/istio/istio/wiki/Analyzing-Istio-Performance)
 
 ## Common Issues
 
