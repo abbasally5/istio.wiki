@@ -28,6 +28,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **istioctl**
 
 * **Removed** time diff info in proxy-status command.
+* **Added** experimental command for multi-resource validation `istioctl experimental analyze`
 
 **Installation & Upgrades**
 
