@@ -7,6 +7,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 * **Fixed** secret cleanup job erroneously running during upgrades ([Issue 16873](https://github.com/istio/istio/issues/16873)).
 
 **Traffic Management**
+
 * **Fixed** ingress (Todo link to issue)
 
 **Security**
@@ -20,7 +21,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 * **Fixed** an issue with handling invalid UTF-8 characters in the Stackdriver logging adapter ([Issue 16966](https://github.com/istio/istio/issues/16966)).
 * **Fixed** an issue with destination service label in HTTP metrics not gettting set for BlackHoleCluster and PassThroughCluster ([Issue 16629](https://github.com/istio/istio/issues/16629)).
 * **Added** a new metric to report Pilot xDS push time.
-* **Fixed** an issue with `destination_service` label in `istio_tcp_connections_closed_total` and `istio_tcp_connections_opened_total` metric not set correctly ([Issue 17234](https://github.com/istio/istio/issues/17234))
+* **Fixed** an issue with `destination_service` label in `istio_tcp_connections_closed_total` and `istio_tcp_connections_opened_total` metric not set correctly ([Issue 17234](https://github.com/istio/istio/issues/17234)).
 
 **Policy**
 
@@ -36,3 +37,4 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Other**
 
 * **Fixed** an Envoy crash introduced in Istio 1.2.4 ([Issue 16357](https://github.com/istio/istio/issues/16357)).
+* **Fixed** Istio CNI sidecar initialization when IPv6 is disabled on the node ([Issue 15895](https://github.com/istio/istio/issues/15895)).
