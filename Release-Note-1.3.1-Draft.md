@@ -8,7 +8,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Traffic Management**
 
-* **Fixed** ingress (Todo link to issue)
+* **Fixed** an issue where the default configuration disable Kubernetes Ingress support ([Issue 17148](https://github.com/istio/istio/issues/17148))
 
 **Security**
 
