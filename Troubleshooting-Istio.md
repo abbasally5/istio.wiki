@@ -36,10 +36,10 @@ If you are experiencing performance issues with Pilot, such as excessive CPU or 
 
 To get configuration and stats from a proxy (gateway or sidecar):
 
-* `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/stats' > stats`
-* `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/config_dump' > config_dump.json`
-* `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/clusters' > clusters`
-* `kubectl logs $POD -c istio-proxy > proxy.log`
+* Stats: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/stats' > stats`
+* Config Dump: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/config_dump' > config_dump.json`
+* Clusters Dump: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/clusters' > clusters`
+* Logs: `kubectl logs $POD -c istio-proxy > proxy.log`
 
 To enable debug logging, which may be useful if the default log does not provide enough information:
 
