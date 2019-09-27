@@ -89,3 +89,30 @@ spec:
             numerator: 9990
             denominator: TEN_THOUSAND
 ```
+
+## Use Remote Address and XFF Num Trust Hops
+
+TODO: explain why this is useful
+```yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: xff
+  namespace: istio-system
+spec:
+  configPatches:
+  - applyTo: NETWORK_FILTER
+    match:
+      context: ANY
+      listener:
+        filterChain:
+          filter:
+            name: "envoy.http_connection_manager"
+    patch:
+      operation: MERGE
+      value:
+        typed_config:
+          "@type": "type.googleapis.com/envoy.config.filter.network.http_connection_manager.v2.HttpConnectionManager"
+          use_remote_address: true
+          xff_num_trusted_hops: 1
+```
