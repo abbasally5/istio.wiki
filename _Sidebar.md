@@ -44,7 +44,8 @@
 - [Vendor FAQ](Vendor-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
 - [1.3.1 Release Notes Draft](Release-Note-1.3.1-Draft)
-- [1.4 Release Notes Draft](Release-Note-1.4-Draft)
+- [1.4 Release Information](Istio-Release-1.4)
+
 
 <details>
   <summary>Mixer</summary>
