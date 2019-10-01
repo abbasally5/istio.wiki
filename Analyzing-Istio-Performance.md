@@ -47,7 +47,7 @@ Note: output may be very large
 ## Data Plane
 
 ### Memory
-
+#### generate profile
 ```
 export POD=pod-name
 kubectl exec "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/envoy && sudo chmod 777 /var/log/envoy && curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"'
@@ -58,7 +58,14 @@ kubectl cp "$POD":/var/log/envoy/ /tmp/envoy -c istio-proxy
 kubectl cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
 kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
-
+#### visualize profile [pprof installation](https://github.com/google/pprof#building-pprof)
+```
+PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -pdf /tmp/envoy/lib/envoy ./envoy.prof
+```
+Or, interactively
+```
+PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -http=localhost:8000 /tmp/envoy/lib/envoy ./envoy.prof
+```
 ### CPU
 
 TODO
