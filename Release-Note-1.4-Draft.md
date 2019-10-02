@@ -42,7 +42,7 @@ This release note describes what’s different between Istio 1.3.x and Istio 1.4
 
 **Istioctl and Kubectl**:
 
-1. **Added** 
+1. **Added** TODO istioctl proxy-config log subcommand
 1. **Removed** 
 1. **Updated**
 
