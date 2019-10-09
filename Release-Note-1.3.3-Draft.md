@@ -18,6 +18,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **istioctl**
 
+* **Fixed** a crash in experimental `analyze` command. ([Issue 17449](https://github.com/istio/istio/issues/17449))
+
 **Installation & Upgrades**
 
 **Other**
