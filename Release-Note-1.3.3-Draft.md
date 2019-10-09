@@ -21,3 +21,4 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Installation & Upgrades**
 
 **Other**
+* **Added** Daily performance benchmark
