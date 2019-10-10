@@ -1,5 +1,3 @@
-**This feature is available as alpha for Istio 1.0**
-
 This document walks through step-by-step instructions to implement, test and plug a simple gRPC adapter (adapter that runs outside Mixer process as a separate service). 
 
 This adapter:
@@ -204,7 +202,7 @@ Let's now generate the corresponding go file from the config.proto as well as th
 // nolint:lll
 // Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, 
 // supported template names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
+//go:generate $REPO_ROOT/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
 </b>
 package mygrpcadapter
 
@@ -212,18 +210,17 @@ package mygrpcadapter
 ..
 </code></pre>
 
-Just to ensure everything is good, let's generate the file and build the code
+Just to ensure everything is good, let's generate the file and build the code. Go to the top of the repo
+and do:
 
 ```bash
-go generate ./...
+BUILD_WITH_CONTAINER=1 make gen
+```
+Then go back to the adapter's directory and do:
+
+```bash
 go build ./...
 ```
-If nothing happens on go generate, make sure protoc is installed and is in path.
-
-_Note: The protoc command is executed inside a Docker container during the `go generate` command. If you will be running `go generate` within a container during your build process, ensure the file system matches the host and that the `docker.sock` file is mounted inside your container. For example:_
-`
-docker run -v ${HOME}:${HOME} -v /var/run/docker.sock:/var/run/docker.sock -e GOPATH=${HOME}/go -w ${HOME}/workspace/youradapter -it --rm yourcontainer:tag go generate ./...
-`
 
 Let's look at the generate files.
 `config/mygrpcadapter.yaml` is the adapter's resource that is provided to Mixer for it to know about this adapter. The resource name, `mygrpcadapter` in this case, is used by handler configurations to refer to the adapter.
