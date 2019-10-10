@@ -22,7 +22,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **istioctl**
 
 * **Fixed** a crash in experimental `analyze` command. ([Issue 17449](https://github.com/istio/istio/issues/17449))
-* **Fixed** istioctl x manifest diff now diffs text blocks in ConfigMaps. ([Issue 16828](https://github.com/istio/istio/issues/16828))
+* **Fixed** `istioctl x manifest diff` to diff text blocks in ConfigMaps. ([Issue 16828](https://github.com/istio/istio/issues/16828))
 
 **Installation & Upgrades**
 
