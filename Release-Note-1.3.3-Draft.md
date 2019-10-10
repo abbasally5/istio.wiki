@@ -4,8 +4,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Fixed** something something example. ([Issue 17148](https://github.com/istio/istio/issues/17148))
-
 **Traffic Management**
 
 **Security**
@@ -23,4 +21,5 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Installation & Upgrades**
 
 **Other**
+
 * **Added** Daily performance benchmark
