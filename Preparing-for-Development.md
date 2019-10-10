@@ -96,7 +96,7 @@ To enable RBAC, add `--bootstrapper kubeadm --extra-config=apiserver.Authorizati
 
 Set up your GOPATH, add a path entry for Go binaries to your PATH, set the ISTIO
 path, and set your GITHUB_USER used later in this document. These exports are
-typically added to your ~/.profile:
+typically added to your `~/.profile`:
 
 ```shell
 export GOPATH=~/go
@@ -139,6 +139,13 @@ mkdir -p $ISTIO
 As the steps recommended in this section change the $PATH and environment,
 you will need to reload the environment.
 
+### Enabling bash completion for `make`
+
+The default bash-completion for make does not look for files called anything other than `Makefile`.
+Add the following to your `~/.profile` to see all make targets provided by Istio repos:
+
+    complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
+
 ### Setting up a personal access token
 
 This is only necessary for core contributors in order to push changes to the main repos.
@@ -150,6 +157,9 @@ you must setup a personal access token to enable push via HTTPS. Please follow
 [these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
 for how to create a token.
 Alternatively you can [add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+
+
+
 
 ### What's next?
 
