@@ -7,6 +7,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Traffic Management**
 
+* **Fixed** a bug where locality load balancing can not read locality information from the node. ([Issue 17337](https://github.com/istio/istio/issues/17337))
+
 **Security**
 
 **Telemetry**
