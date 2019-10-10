@@ -4,7 +4,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 * **Fixed** Prometheus is now installed correctly when using istioctl x manifest apply. ([Issue 16970](https://github.com/istio/istio/issues/16970))
-* **Fixed** istioctl x manifest diff now diffs text blocks in ConfigMaps. ([Issue 16828](https://github.com/istio/istio/issues/16828))
 
 **Traffic Management**
 
@@ -19,6 +18,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **istioctl**
 
 * **Fixed** a crash in experimental `analyze` command. ([Issue 17449](https://github.com/istio/istio/issues/17449))
+* **Fixed** istioctl x manifest diff now diffs text blocks in ConfigMaps. ([Issue 16828](https://github.com/istio/istio/issues/16828))
 
 **Installation & Upgrades**
 
