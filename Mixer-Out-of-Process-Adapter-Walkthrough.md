@@ -28,7 +28,7 @@ You'll need Docker, Kubernetes, and Go installed to follow this walkthrough. If 
 
 Start Docker with Kubernetes enabled on local machine
 
-Download a local copy of the Mixer repo:
+Download a local copy of the istio/istio repo:
 
 ```bash
 mkdir -p $GOPATH/src/istio.io/ && \
@@ -36,18 +36,12 @@ cd $GOPATH/src/istio.io/  && \
 git clone https://github.com/istio/istio
 ```
 
-Install protoc (version 3.5.1 or higher) from [https://github.com/google/protobuf/releases](https://github.com/google/protobuf/releases) and add it to your PATH
-
 Set the MIXER_REPO variable to the path where the mixer repository is on the local machine.
 Also, $ISTIO should point to $GOPATH/src/istio.io.
 
 `export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer`
 
 `export ISTIO=$GOPATH/src/istio.io`
-
-enable go modules
-
-`export GO111MODULE=on`
 
 Successfully build the mixer server.
 
@@ -197,18 +191,18 @@ message Params {
 ```
 
 Let's now generate the corresponding go file from the config.proto as well as the adapter resource that contains the [adapter's info](https://github.com/istio/api/blob/master/mixer/adapter/model/v1beta1/info.proto#L23) (configuration descriptor and name). To do this, add the following go generate comment to the adapter code. The bold text shows the new added text.
-<pre><code>
-<b>
+
+```golang
 // nolint:lll
 // Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, 
 // supported template names (metric in this case), and whether it is session or no-session based.
 //go:generate $REPO_ROOT/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
-</b>
+
 package mygrpcadapter
 
 ..
 ..
-</code></pre>
+```
 
 Just to ensure everything is good, let's generate the file and build the code. Go to the top of the repo
 and do:
@@ -267,7 +261,7 @@ Modify the adapter code (`mygrpcadapter.go`) to use the adapter-specific configu
 // nolint:lll
 // Generates the mygrpcadapter adapter's resource yaml. It contains the adapter's configuration, name, supported template
 // names (metric in this case), and whether it is session or no-session based.
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
+//go:generate $REPO_ROOT/bin/mixer_codegen.sh -a mixer/adapter/mygrpcadapter/config/config.proto -x "-s=false -n mygrpcadapter -t metric"
 
 package mygrpcadapter
 
@@ -598,6 +592,7 @@ Note the listening address printed on the console. Copy the content within the q
 ```listening on "[::]:38355"```
 
 On a new terminal export the listener address in an ADDRESS variable.
+
 ```bash
 export ISTIO=$GOPATH/src/istio.io
 export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
@@ -606,6 +601,7 @@ export ADDRESS=[::]:38355
 
 Change the handler's connection parameters to point to the adapter address $ADDRESS.
 Replace the {ADDRESS} string in testdata/sample_operator_cfg.yaml with value of $ADDRESS
+
 ```bash
 sed -i -e "s/{ADDRESS}/${ADDRESS}/g" $MIXER_REPO/adapter/mygrpcadapter/testdata/sample_operator_cfg.yaml
 ```
@@ -649,6 +645,7 @@ Now let's call 'report' using mixer client. This step should cause the mixer ser
 instance objects constructed using the operator configuration.
 
 On a new terminal, set the `$ISTIO` and `$MIXER_REPO` variables.
+
 ```bash
 export ISTIO=$GOPATH/src/istio.io
 export MIXER_REPO=$GOPATH/src/istio.io/istio/mixer
@@ -672,7 +669,7 @@ tail $MIXER_REPO/adapter/mygrpcadapter/out.txt
 
 You should see something like:
 
-<pre>
+```golang
 HandleMetric invoked with:
   Adapter config: &Params{FilePath:out.txt,}
   Instances: 'i1metric.instance.istio-system':
@@ -680,7 +677,7 @@ HandleMetric invoked with:
 		Value = 1235
 		Dimensions = map[response_code:200]
   }
-</pre>
+```
 
 You can even try passing other attributes to mixer server and inspect your out.txt file to see how the data passed to the adapter changes. For example,
 

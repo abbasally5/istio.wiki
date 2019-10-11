@@ -379,16 +379,9 @@ Mixer does this by invoking the Handle RPC on the adapter gRPC service.
 # Plug adapter into Mixer
 
 Every adapter needs to provide a resource config that the operator need to ingest into Mixer's configuration store. Creating resource config is easy; Use the [mixer/tool/mixgen](https://github.com/istio/istio/tree/master/mixer/tools/mixgen) tool to create an adapter resource, or use the [mixer_codegen.sh](https://github.com/istio/istio/blob/master/bin/mixer_codegen.sh) with `-a` flag passing the adapter configuration. `mixer_codegen.sh` will create the `<adapter name>.yaml` file that defines the adapter's resource definition. Adapter developer makes this file available for operators to use and ingest into their Mixer configuration store.
-Few examples
-* using mixgen tool
 
 ```golang
-//go:generate go run $GOPATH/src/istio.io/istio/mixer/tools/mixgen/main.go adapter -n prometheus -s=false -t metric  -c $GOPATH/src/istio.io/istio/mixer/adapter/prometheus/config/config.proto_descriptor -o prometheus-nosession.yaml
-```
-* using mixer_codegen.sh tool
-
-```golang
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -a mixer/adapter/prometheus/config/config.proto -x "-n prometheus -s=false -t metric "
+//go:generate $REPO_ROOT/bin/mixer_codegen.sh -a mixer/adapter/prometheus/config/config.proto -x "-n prometheus -s=false -t metric "
 ```
 
 In both cases the command is executed as part of the `go generate` step and both generate `prometheus` adapter's configuration. The generated resource defines the adapter as `no-session` that supports `metric` template and also embeds the adapter's configuration proto. Here is how the generated resource yaml looks
@@ -414,7 +407,7 @@ Once this resource is ingested into Mixer, operators can write [`handler`](https
 * The template name `metric` is referencing to a template resource which must also be ingested into Mixer's configuration store. [metric template resource](https://github.com/istio/istio/blob/master/mixer/template/metric/template.yaml) is always available for a default Mixer deployment. However, in case the template is custom or the custom Mixer build does not have the necessary template resource, operator will have to explicitly add it. It is a good practice for adapters to provide the template resources they depend on along side their adapter resource. Here is how a template resource yaml is created
 
 ```golang
-//go:generate $GOPATH/src/istio.io/istio/bin/mixer_codegen.sh -t mixer/template/apikey/template.proto
+//go:generate $REPO_ROOT/bin/mixer_codegen.sh -t mixer/template/apikey/template.proto
 ```
 
 `mixer_codegen.sh` takes the template proto and generates the template-specific artifacts (template specific service along with request messages, as well as the template resource yaml file). Almost always every template proto has a corresponding `mixer_codegen.sh` invoked on it which generates the template specific artifacts within the same directory.
