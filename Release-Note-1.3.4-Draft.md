@@ -9,6 +9,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Traffic Management**
 
 **Security**
+* **Fixed** an issue with Helm upgrades not updating global mTLS policy on changes. ([Issue 16170](https://github.com/istio/istio/issues/16170))
 
 **Telemetry**
 
