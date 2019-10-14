@@ -24,7 +24,7 @@ This release note describes what’s different between Istio 1.3.x and Istio 1.4
 
 1. **Added** TODO(dougreid): new metric for proxy version
 1. **Removed** 
-1. **Updated**
+1. **Updated** TODO(ramachavali): stat name pattern fix
 
 **Policy**:
 
