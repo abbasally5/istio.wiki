@@ -27,7 +27,8 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 1. **Added** TODO(dougreid): new metric for proxy version
 1. **Removed** 
-1. **Updated** TODO(ramachavali): stat name pattern fix
+1. **Added** TODO(ramachavali): stat name pattern support
+1. **Updated** TODO(ramachavali): prefix traffic direction for EnvoyStats https://github.com/istio/istio/pull/17211
 
 **Policy**:
 
