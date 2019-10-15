@@ -14,6 +14,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 1. **Updated** HTTP services on port 443 are no longer allowed, to prevent conflicts with external HTTPS services (https://github.com/istio/istio/issues/16458)
 1. **Updated** pilot-agent to exit when Envoy exits. This allows Kubernetes to handle restarts and improve visibility into issues.
 1. **Updated** Pilot to skip sending redundant config to Envoy when no changes are required.
+1. **Update** regex library to use RE2 syntax, instead of std::regex. See https://github.com/istio/istio.io/issues/5154 for details (TODO replace with upgrade notice link)
 
 **Security**:
 
