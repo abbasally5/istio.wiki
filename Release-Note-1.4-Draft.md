@@ -18,7 +18,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 **Security**:
 
-1. **Added** TODO(ymzhu) New authz stuff
+1. **Added** the new Authorization Policy that deprecates the RBAC policy for access control in Istio.
 1. **Added** TODO(greghanson, incfly): auto-mtls
 1. **Added** (lei-tang): Istio DNS certificate management.
 1. **Removed** 
