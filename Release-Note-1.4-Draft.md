@@ -20,7 +20,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 1. **Added** the new Authorization Policy that deprecates the RBAC policy for access control in Istio.
 1. **Added** Support Citadel to periodically check and rotate expiry root certificate when Citadel is running in self-sign CA mode.
-1. **Added** TODO(greghanson, incfly): auto-mtls
+1. **Added** An experimental auto mTLS feature to automatically enable client sidecar send mutual TLS traffic without requiring Destination Rule. TODO(?): some istoi.io docs for more explanation?
 1. **Added** (lei-tang): Istio DNS certificate management.
 1. **Removed** 
 1. **Updated**
