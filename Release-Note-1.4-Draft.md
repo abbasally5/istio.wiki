@@ -54,6 +54,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 1. **Added** TODO(waret87) istioctl proxy-config log subcommand
 1. **Added** TODO(ajy) istioctl multicluster stuff
 1. **Enhanced** TODO(diemtvu) istioctl authn tls-check now is able to resolve which policy impact the Envoy config. (incfly's first wording, diemtvu@ to confirm/polish)
+1. **Enhanced** `istioctl version` command to include information about proxy versions.
 1. **Removed** 
 1. **Updated**
 
