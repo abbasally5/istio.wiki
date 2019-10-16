@@ -38,7 +38,8 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 **Configuration Management**:
 
-1. **Added** TODO(sushicw, esnible): istioctl analyze stuff
+1. **Added** Many additional validation messages to `istioctl experimental analyze`. Please see [Here](https://preliminary.istio.io/docs/ops/diagnostic-tools/istioctl-analyze/) for more about this tool.
+1. **Added** experimental support for validation messages to appear in Istio resource status fields. TODO(sushicw): more details on how to use this.
 1. **Added** OpenAPIv3 schema validation to CRDs in Kubernetes. Please see the [Upgrade Notes](https://preliminary.istio.io/news/2019/announcing-1.4/upgrade-notes/) for details.
 1. **Removed** 
 1. **Updated**
