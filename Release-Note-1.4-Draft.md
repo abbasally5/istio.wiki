@@ -39,6 +39,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 **Configuration Management**:
 
 1. **Added** TODO(sushicw, esnible): istioctl analyze stuff
+1. **Added** TODO(jason wang): CRD validation
 1. **Removed** 
 1. **Updated**
 
