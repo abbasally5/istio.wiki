@@ -45,7 +45,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 **Installation & Upgrades**:
 
 1. **Added** assortment of Operator improvements TODO(ostromart)
-1. **Removed** 
+1. **Removed** the `proxy_init` docker image. Instead, the istio-init and istio-proxy containers share the same `proxyv2` image.
 1. **Updated** the base image to Ubunutu 18.04.
 
 **Istioctl and Kubectl**:
