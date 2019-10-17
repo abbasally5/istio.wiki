@@ -3,7 +3,8 @@
 ## Timeline
 
 * **October 16** release-1.4 branch cut
-* **TBD** Istio 1.4.0-rc.0 Released
+* **October 19** Istio 1.4.0-alpha.0 Released
+* **October __** Istio 1.4.0-alpha.1 Released
 * **November 12** Istio 1.4.0 Released
 
 ## Release Managers
