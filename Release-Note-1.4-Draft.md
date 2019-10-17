@@ -29,7 +29,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 1. **Added** TODO(dougreid): new metric for proxy version
 1. **Removed** 
-1. **Added** Added support for configuring stat patterns for the stats emitted by Envoy. Please see [Here](https://preliminary.istio.io/docs/reference/config/istio.mesh.v1alpha1/#MeshConfig) for more about the supported patterns.
+1. **Added** Added support for configuring stat patterns for the stats emitted by Envoy. Please see [here](https://preliminary.istio.io/docs/reference/config/istio.mesh.v1alpha1/#MeshConfig) for more about the supported patterns.
 1. **Updated** The Http Connection Manager stats emitted by Envoy are now prefixed with traffic direction so that we can easily identify their purpose. All inbound stats are prefixed with *inbound_* and outbound stats are prefixed with *outbound_*.
 
 **Policy**:
