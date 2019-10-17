@@ -2,7 +2,7 @@
 
 ## Timeline
 
-* **October 16** release-1.4 branch cut
+* **October 16** release-1.4 branch cut (_done_. Last commit: 0b2c4257)
 * **October 19** Istio 1.4.0-alpha.0 Released
 * **October __** Istio 1.4.0-alpha.1 Released
 * **November 12** Istio 1.4.0 Released
