@@ -27,3 +27,4 @@ those out to separate repos.
 
 * `istio/istio.io`. The infrastructure and content for the istio.io website.
 
+* `istio/release-builder`. The infrastructure to build Istio releases.
