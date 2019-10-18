@@ -65,5 +65,5 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 **Others**:
 1. **Added** 
-1. **Removed** daily builds of Istio, previously published as gcr.io/istio-release:master-latest-daily. These are now published for each commit. TODO(howardjohn) quick istio.io doc and link to it on where builds can be found.
+1. **Removed** daily builds of Istio, previously published as gcr.io/istio-release:master-latest-daily. These are now published for [each commit](https://github.com/istio/istio/wiki/Dev%20Builds).
 1. **Updated**
