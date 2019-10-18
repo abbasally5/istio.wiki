@@ -33,7 +33,6 @@
 
 - [Istio Performance](Istio-Performance)
 - [Analyzing Istio Performance](Analyzing-Istio-Performance)
-- [Performance-Oriented Setup FAQ](Performance-Oriented-Setup-FAQ)
 - [Performance Questionnaire](Performance-Questionnaire)
 
 *Misc*
