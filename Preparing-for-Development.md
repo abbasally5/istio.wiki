@@ -7,11 +7,7 @@ need to set up before being able to build and run the code.
 
 - [Setting up Go](#setting-up-go)
 - [Setting up Docker](#setting-up-docker)
-- [Other dependencies](#other-dependencies)
 - [Setting up Kubernetes](#setting-up-kubernetes)
-    - [IBM Cloud Container Service](#ibm-cloud-container-service)
-    - [Google Kubernetes Engine](#google-kubernetes-engine)
-    - [Minikube](#minikube)
 - [Setting up environment variables](#setting-up-environment-variables)
 - [Setting up personal access token](#setting-up-a-personal-access-token)
 
