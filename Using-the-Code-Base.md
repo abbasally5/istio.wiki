@@ -5,7 +5,6 @@ a few minutes to update this page.
 - [Building the code](#building-the-code)
 - [Building and pushing the containers](#building-and-pushing-the-containers)
 - [Building and pushing a specific container](#building-and-pushing-a-container)
-- [Building the Istio manifests](#building-the-istio-manifests)
 - [Cleaning outputs](#cleaning-outputs)
 - [Debug an Istio container with Delve](#debug-an-istio-container-with-delve)
 - [Running tests](#running-tests)
@@ -25,11 +24,11 @@ the below commands to work correctly.
 
 ## Building the code
 
-To build Pilot, Mixer, and Citadel and Galley for your host architecture, go to
+To build all components, such as Pilot, Mixer, and Citadel and Galley for your host architecture, go to
 the source root and run:
 
 ```bash
-make
+make build
 ```
 
 This build command figures out what it needs to do and does not need any
@@ -38,25 +37,9 @@ input from you.
 To build those components with debugger information so that a debugger such as
 [Delve](https://github.com/derekparker/delve) can be used to debug them, run
 
-
 ```bash
-make DEBUG=1
+make DEBUG=1 build
 ```
-
-*TIP*: To speed up consecutive builds of the project, run the following
-command instead:
-
-```bash
-GOBUILDFLAGS=-i make
-```
-
-`GOBUILDFLAGS=-i` causes our build system to build with `go build -i`, that
-results in significant improvements of the overall build time. Note that
-the use of `-i` flag causes Go to cache intermediate results in
-`$GOPATH/pkg/`. Depending on the situation, this behaviour may be
-undesirable as Golang may not erase out of date artifacts from the
-cache. In such a situation, erase the contents of `$GOPATH/pkg/` manually
-before rebuilding the code.
 
 ## Building and pushing the containers
 
@@ -81,51 +64,8 @@ make docker.push
 
 ## Building and pushing a specific container.
 
-If you want to make a local change and test some component, say citadel, you
-could do:
-
-Under istio/istio repo
-
-```bash
-pwd
-```
-The path should be
-
-```bash
-.../src/istio.io/istio
-```
-
-Set up environment variables HUB and TAG by
-```bash
-export HUB=docker.io/yourrepo
-export TAG=citadel
-```
-
-Make some local change of CA code, then build citadel
-
-```bash
-bin/gobuild.sh istio_ca istio.io/istio/pkg/version ./security/cmd/istio_ca
-```
-
-Note: for other images, check Makefile for more info.
-
-And move this file to docker_temp repo
-```bash
-cp istio_ca $GOPATH/out/linux_amd64/release/docker_temp
-```
-
-Push docker image
-```bash
-make push.docker.citadel
-```
-
-## Building the Istio manifests
-
-Use the following command to build the yaml files:
-
-```bash
-make installgen
-```
+If you want to make a local change and test some component, say Pilot, you
+could run: `make push.docker.pilot`
 
 ## Cleaning outputs
 
@@ -166,7 +106,7 @@ You can run all the available unit tests with:
 make test
 ```
 
-*Note on Pilot unit tests:* The envoy related tests may fail on MacOS due to envoy binary being out of date.
+Or for a single test:
 
 ```bash
 make pilot-test
@@ -179,7 +119,7 @@ For information about running non-unit tests, see:
 
 ## Health of tests
 
-You can watch the health of different tests at https://testgrid.k8s.io/istio-postsubmits. 
+You can watch the health of different tests at https://testgrid.k8s.io/istio_istio_postsubmit. 
 
 ## Getting coverage numbers
 
@@ -204,8 +144,6 @@ You can run all the linters we require on your local repo by going to the top of
 
 ```bash
 make lint
-# To run only on your local changes
-bin/linters.sh -s HEAD^
 ```
 
 ## Race detection tests
@@ -218,7 +156,7 @@ make racetest
 
 ## Adding dependencies
 
-Please see [the Vendor FAQ](https://github.com/istio/istio/wiki/Vendor-FAQ#how-do-i-add--change-a-dependency)
+Please see [the Dependency FAQ](https://github.com/istio/istio/wiki/Dependency-FAQ#how-do-i-add--change-a-dependency)
 
 ## About testing
 
