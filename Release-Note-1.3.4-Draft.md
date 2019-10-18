@@ -4,8 +4,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Fixed** example example something something. ([Issue 17449](https://github.com/istio/istio/issues/17449))
-
 **Traffic Management**
 
 **Security**
