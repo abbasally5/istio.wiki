@@ -7,7 +7,6 @@ need to set up before being able to build and run the code.
 
 - [Setting up Go](#setting-up-go)
 - [Setting up Docker](#setting-up-docker)
-- [Setting up fpm](#setting-up-fpm)
 - [Other dependencies](#other-dependencies)
 - [Setting up Kubernetes](#setting-up-kubernetes)
     - [IBM Cloud Container Service](#ibm-cloud-container-service)
@@ -34,63 +33,12 @@ To leverage that you will need:
 
 - **Docker Hub ID:** If you do not yet have a Docker ID account you can follow [these steps](https://docs.docker.com/docker-id/) to create one. This ID will be used in a later step when setting up the environment variables.
 
-## Setting up fpm
-
-Istio uses [fpm](https://fpm.readthedocs.io/en/latest/) to build some packages. You will need to follow [fpm install instructions](http://fpm.readthedocs.io/en/latest/installing.html) to setup it.
-
-## Other Dependencies
-
-The Istio GitHub repository contains an up-to-date `vendor` directory, which contains all of the dependencies for Istio. See the [Vendor FAQ](https://github.com/istio/istio/wiki/Vendor-FAQ) for questions related to dependencies.
-
 ## Setting up Kubernetes
 
 If you are working on Istio in a Kubernetes environment, we require
-Kubernetes version 1.7.3 or higher. Follow the steps outlined 
-[here](https://istio.io/docs/setup/kubernetes/prepare/)
-to setup a Kubernetes cluster with Minikube, or launch a cluster in IBM
-Cloud Container Service, Google Kubernetes Engine or OpenShift.
-
-### Additional steps for GKE
-
-- For GKE clusters running 1.6 or 1.7, add `--no-enable-legacy-authorization`
-to the list of gcloud flags to fully enable RBAC in GKE. (This is the default
-in 1.8 or later).
-
-- Update your kubeconfig file with appropriate credentials to point kubectl
-to the cluster created in GKE.
-
-    ```bash
-    gcloud container clusters get-credentials NAME --zone=ZONE
-    ```
-
-#### Additional notes for Minikube
-
-Minikube version >= v0.25.0 is required for proper certificate
-configuration for GenericAdmissionWebhook feature. Get the latest version
-from
-[minikube release page](https://github.com/kubernetes/minikube/releases)
-for your platform.
-
-If you are using kubernetes with version >= v1.8.0 for kubeadm, the
-extra-config and RBAC flags will be enabled by default. Explicitly
-enabling them will actually cause errors. Please run:
-
-```bash
-minikube start --bootstrapper kubeadm
-```
-
-If you are using kubernetes with version < v1.8.0, you need to specify
-the extra-config and RBAC flags explicitly. Please run:
-
-```bash
-minikube start \
-	--extra-config=controller-manager.ClusterSigningCertFile="/var/lib/localkube/certs/ca.crt" \
-	--extra-config=controller-manager.ClusterSigningKeyFile="/var/lib/localkube/certs/ca.key" \
-	--extra-config=apiserver.Admission.PluginNames=NamespaceLifecycle,LimitRanger,ServiceAccount,PersistentVolumeLabel,DefaultStorageClass,DefaultTolerationSeconds,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota \
-	--kubernetes-version=v1.9.0
-```
-
-To enable RBAC, add `--bootstrapper kubeadm --extra-config=apiserver.Authorization.Mode=RBAC` to `minikube start` command, in addition to the flags above.
+Kubernetes version 1.13 or higher. Follow the steps outlined 
+[here](https://istio.io/docs/setup/platform-setup/)
+to setup a Kubernetes cluster.
 
 ### Setting up environment variables
 
@@ -99,45 +47,12 @@ path, and set your GITHUB_USER used later in this document. These exports are
 typically added to your `~/.profile`:
 
 ```shell
-export GOPATH=~/go
-export PATH=$PATH:$GOPATH/bin
-export ISTIO=$GOPATH/src/istio.io # eg. ~/go/src/istio.io
-
-# Note that you can also set many variables used by the project Makefiles in
-# $ISTIO/.istiorc.mk, which in some circumstances may be more convenient.
-
-# Please change HUB to the desired HUB for custom docker container
-# builds.
+# This defines the docker hub to use when running integration tests and building docker images
 export HUB="docker.io/$USER"
 
-# The Istio Docker build system will build images with a tag composed of
-# $USER and timestamp. The codebase doesn't consistently use the same timestamp
-# tag. To simplify development the development process when later using
-# updateVersion.sh you may find it helpful to set TAG to something consistent
-# such as $USER.
+# This defines the docker tag to use when running integration tests and building docker images
 export TAG=$USER
-
-# If your github username is not the same as your local user name (saved in the
-# shell variable $USER), then replace "$USER" below with your github username
-export GITHUB_USER=$USER
-
-# Specify which Kube config you'll use for testing. This depends on whether
-# you're using Minikube or your own Kubernetes cluster for local testing
-# For a GKE cluster:
-export KUBECONFIG=${HOME}/.kube/config
-# Alternatively, for Minikube:
-# export KUBECONFIG=${GOPATH}/src/istio.io/istio/.circleci/config
-
 ```
-
-Execute once, to create a directory for the Istio source trees.
-
-```shell
-mkdir -p $ISTIO
-```
-
-As the steps recommended in this section change the $PATH and environment,
-you will need to reload the environment.
 
 ### Enabling bash completion for `make`
 
@@ -157,9 +72,6 @@ you must setup a personal access token to enable push via HTTPS. Please follow
 [these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
 for how to create a token.
 Alternatively you can [add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
-
-
-
 
 ### What's next?
 
