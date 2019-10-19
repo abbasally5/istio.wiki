@@ -9,7 +9,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Security**
 
 * **Fixed** an issue with Helm upgrades not updating global mTLS policy on changes. ([Issue 16170](https://github.com/istio/istio/issues/16170))
-* **Fixed** an issue with Citadel agent not reloading and pushing TLS key/certificate when ingress secret is updated. ([Issue 17409] (https://github.com/istio/istio/issues/17409))
+* **Fixed** an issue with Citadel agent not reloading and pushing TLS key/certificate when ingress secret is updated. ([Issue 17409](https://github.com/istio/istio/issues/17409))
 
 **Telemetry**
 
