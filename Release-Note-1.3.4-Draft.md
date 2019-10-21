@@ -16,6 +16,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Policy**
 
 **Configuration Management**
+* **Fixed** an issue with Galley pods being periodically garbage collected and deleted because of a misconfigured validatingwebhookconfiguration. ([Issue 16181](https://github.com/istio/istio/issues/16818))
 
 **istioctl**
 
