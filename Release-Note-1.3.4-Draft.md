@@ -4,6 +4,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
+* **Fixed** an issue with Istio CNI has a config file access race condition with networking CNI during cluster restart ([Issue 14327](https://github.com/istio/istio/issues/14327))
+
 **Traffic Management**
 
 **Security**
