@@ -41,6 +41,7 @@
 - [Dependency FAQ](Dependency-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
 - [1.3.4 Release Notes Draft](Release-Note-1.3.4-Draft)
+- [1.3.5 Release Notes Draft](Release-Note-1.3.5-Draft)
 - [1.4 Release Information](Istio-Release-1.4)
 
 
