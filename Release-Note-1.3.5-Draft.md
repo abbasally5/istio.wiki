@@ -4,11 +4,9 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Fixed** example something something ([Issue 14327](https://github.com/istio/istio/issues/14327))
-
 **Traffic Management**
 
-Fixed tcp headless service LDS ACK error for duplicate inbound and outbound listeners.
+* **Fixed** Envoy duplicate listeners for TCP headless services. ([Issue 17748](https://github.com/istio/istio/issues/17748))
 
 **Security**
 
