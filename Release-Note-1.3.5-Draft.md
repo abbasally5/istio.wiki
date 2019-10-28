@@ -8,6 +8,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Traffic Management**
 
+Fixed tcp headless service LDS ACK error for duplicate inbound and outbound listeners.
+
 **Security**
 
 **Telemetry**
