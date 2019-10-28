@@ -7,6 +7,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Traffic Management**
 
 * **Fixed** Envoy listener configuration for TCP headless services. ([Issue 17748](https://github.com/istio/istio/issues/17748))
+* **Fixed** stale endpoints on scale to zero. ([Issue 14336](https://github.com/istio/istio/issues/14336))
 
 **Security**
 
