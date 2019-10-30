@@ -21,7 +21,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 1. **Added** the new Authorization Policy that deprecates the RBAC policy for access control in Istio.
 1. **Added** Support Citadel to periodically check and rotate expiry root certificate when Citadel is running in self-sign CA mode.
 1. **Added** An experimental auto mTLS feature to automatically enable client sidecar send mutual TLS traffic without requiring Destination Rule. TODO(?): some istoi.io docs for more explanation?
-1. **Added** (lei-tang): Istio DNS certificate management.
+1. **Added** Istio DNS certificate management.
 1. **Added** a helm variable (pilot.jwksResolverExtraRootCA) that allows to specify trusted Root certificates for resolving JWKS files (https://github.com/istio/istio/issues/15086)
 1. **Removed** 
 1. **Updated**
@@ -57,7 +57,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 
 1. **Added** TODO(waret87) istioctl proxy-config log subcommand
 1. **Added** experimental `istioctl experimental multicluster` commands to help manage Istio control plane across multiple clusters.
-1. **Added** (lei-tang): `istioctl experimental post-install webhook` command to manage webhooks.
+1. **Added** `istioctl experimental post-install webhook` command to securely manage webhooks.
 1. **Enhanced** TODO(diemtvu) istioctl authn tls-check now is able to resolve which policy impact the Envoy config. (incfly's first wording, diemtvu@ to confirm/polish)
 1. **Enhanced** `istioctl version` command to include information about proxy versions.
 1. **Added** experimental wait command, which blocks until an istio resource change has been delivered to all sidecars
