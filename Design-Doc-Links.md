@@ -5,6 +5,7 @@ It's each developer's own responsibility to add doc links here.
 
 ## Nebulous Future
 
+- [Mesh TroubleShooting RFC](https://docs.google.com/document/d/11P6OXlITExJvFqzsWfFu9WhFLjY6uqOcCUKqPVgSSoc/edit#) introduced a trouble shooting API to allow us make sidecar out of the pod.
 - [Kernel Offloads for Istio and Envoy](https://docs.google.com/document/d/1y4k35xr38y1Hp98bu3zh7B_rZZf8ItVG86o9Oc5L7LM)
 - [Istio Authentication rev2, JWT](https://docs.google.com/document/d/1f1ZVCUa7ktuoFKKFATCXfu9qFFFXX-7UMAJQtmMPuS4)
 - [Istio Transport Security](https://docs.google.com/document/d/1ubUG78rNQbwwkqpvYcr7KgM14kEHwitSsuorCZjR6qY/edit?ts=5db9c907)
@@ -13,13 +14,13 @@ It's each developer's own responsibility to add doc links here.
 
 ## Release 1.4
 
-- [Istio Auto mTLS](https://docs.google.com/document/d/1yEMDRO2FZCyZnDK1AzNmjQtbtQqE7wN8YoM65FAH7uA)
-- [Isito Authorization v2 Beta policy](https://docs.google.com/document/d/1diwa9oYVwmLtarXb-kfWPq-Ul3O2Ic3b8Y21Z3R8DzQ)
+- [Istio Auto mTLS](https://docs.google.com/document/d/1yEMDRO2FZCyZnDK1AzNmjQtbtQqE7wN8YoM65FAH7uA), addresses the common UX pain for configuring `DestinationRule.TLSSettings` in order to opt-in Istio mutual TLS.
+- [Isito Authorization v2 Beta policy](https://docs.google.com/document/d/1diwa9oYVwmLtarXb-kfWPq-Ul3O2Ic3b8Y21Z3R8DzQ), is focused on evolving authorization policy to workload based selector, rather service based model, with other UX improvements.
 - [Better Default Networking, Protocol Sniffing](https://docs.google.com/document/d/1l0oVAneaLLp9KjVOQSb3bwnJJpjyxU_xthpMKFM_l7o/edit#), enables protocol sniffing for inbound listeners and HTTP2.
 
 ## Release 1.3
 
-- [Better Default Networks](https://docs.google.com/document/d/12Z_oFCFn3_rTWbQsuR1GmjU5_WZVkBTJwFpFMx802Ns/edit)
+- [Better Default Networks](https://docs.google.com/document/d/12Z_oFCFn3_rTWbQsuR1GmjU5_WZVkBTJwFpFMx802Ns/edit), explains the mechanism to how to reduce the UX overhead of declaring service port name explicitly.
 
 ## Release 1.1
 
