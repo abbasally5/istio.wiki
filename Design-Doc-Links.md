@@ -18,6 +18,7 @@ It's each developer's own responsibility to add doc links here.
 - [Isito Authorization v2 Beta policy](https://docs.google.com/document/d/1diwa9oYVwmLtarXb-kfWPq-Ul3O2Ic3b8Y21Z3R8DzQ), is focused on evolving authorization policy to workload based selector, rather service based model, with other UX improvements.
 - [Better Default Networking, Protocol Sniffing](https://docs.google.com/document/d/1l0oVAneaLLp9KjVOQSb3bwnJJpjyxU_xthpMKFM_l7o/edit#), enables protocol sniffing for inbound listeners and HTTP2.
 - [Istio Operator Architecture](https://github.com/istio/operator/blob/release-1.4/ARCHITECTURE.md), explains how the new Istio operator works, in replace of the Helm. The original design doc can be found [here](https://docs.google.com/document/d/11j9ZtYWNWnxQYnZy8ayZav1FMwTH6F6z6fkDYZ7V298/edit#heading=h.qex63c29z2to)
+- [Istio Metadata Exchange for MixerV2 under mTLS](https://docs.google.com/document/d/15jKV_muOZKX4CccnA1w-X73SkqGt8cV3a9TBXxzs0TA/edit#)
 
 ## Release 1.3
 
