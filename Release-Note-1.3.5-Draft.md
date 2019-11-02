@@ -8,6 +8,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 * **Fixed** Envoy listener configuration for TCP headless services. ([Issue 17748](https://github.com/istio/istio/issues/17748))
 * **Fixed** stale endpoints on scale to zero. ([Issue 14336](https://github.com/istio/istio/issues/14336))
+* **Updated** HTTP services on port 443 are no longer allowed, to prevent conflicts with external HTTPS services ([[Issue 16458](https://github.com/istio/istio/issues/16458)). Note that this is disabled by false by the `PILOT_BLOCK_HTTP_ON_443` Pilot environment variable, but will be enabled by default in 1.4.
+
 
 **Security**
 
