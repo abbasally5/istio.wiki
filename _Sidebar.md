@@ -2,6 +2,7 @@
 - [Welcome](Home)
 - [Dev Builds](Dev%20Builds)
 - [Project Dashboards](Project%20Dashboards)
+- [Issue and PR Lifecycle Manager](Issue-and-Pull-Request-Lifecycle-Manager)
 
 *Dev Environment*
 
