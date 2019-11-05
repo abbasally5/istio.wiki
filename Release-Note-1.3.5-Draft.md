@@ -14,7 +14,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Security**
 
-* **Updated** Support Citadel to periodically check root certificate remaining lifetime and rotate expiry root certificate.
+* **Added** Support Citadel to periodically check root certificate remaining lifetime and rotate expiry root certificate. ([Issue 17059](https://github.com/istio/istio/issues/17059))
 
 **Telemetry**
 
