@@ -13,6 +13,12 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 
 **Traffic Management**:
 
+* Added support for configuring locality load balancing settings in Destination Rule (https://github.com/istio/istio/pull/18406)
+* Enable protocol sniffing on inbound traffic by default (https://github.com/istio/istio/pull/18666)
+* Enhance Pilot to send only partial XDS updates when config changes (https://github.com/istio/istio/pull/18354)
+* Enhance Envoy readiness probe (TODO Rama Chavali) 
+* Optimize EDS pushes (https://github.com/istio/istio/pull/18412)
+
 **Security**:
 
 **Telemetry**:
