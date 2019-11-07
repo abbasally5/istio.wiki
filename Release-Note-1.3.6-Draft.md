@@ -12,7 +12,11 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Telemetry**
 
+* **Improved** load-shedding options for Mixer. Support for a requests-per-second threshold for load-shedding enforcement was added, to allow operators to turn off load-shedding for Mixer in low traffic scenarios.
+
 **Policy**
+
+* **Improved** load-shedding options for Mixer. Support for a requests-per-second threshold for load-shedding enforcement was added, to allow operators to turn off load-shedding for Mixer in low traffic scenarios.
 
 **Configuration Management**
 
