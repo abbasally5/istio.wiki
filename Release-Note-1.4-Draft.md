@@ -22,6 +22,7 @@ For any new, user facing changes targeting Istio 1.4, please add a note below be
 1. **Added** Support Citadel to periodically check and rotate expiry root certificate when Citadel is running in self-sign CA mode.
 1. **Added** An experimental auto mTLS feature to automatically enable client sidecar send mutual TLS traffic without requiring Destination Rule. TODO(?): some istoi.io docs for more explanation?
 1. **Added** Istio DNS certificate management.
+1. **Added** Secure webhook management.
 1. **Added** a helm variable (pilot.jwksResolverExtraRootCA) that allows to specify trusted Root certificates for resolving JWKS files (https://github.com/istio/istio/issues/15086)
 1. **Added** Trust domain migration for authorization policy. TODO(pitlv2109): Add a task to istio.io
 1. **Removed** 
