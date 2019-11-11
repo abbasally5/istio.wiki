@@ -13,6 +13,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Telemetry**
 
 * **Improved** load-shedding options for Mixer. Support for a requests-per-second threshold for load-shedding enforcement was added, to allow operators to turn off load-shedding for Mixer in low traffic scenarios.
+* **Fixed** an issue with `destination_service` label in HTTP related metrics incorrectly falling back to `request.host` which can cause metric cardinality explosion for ingress traffic. ([Issue 18818](https://github.com/istio/istio/issues/18818)).
 
 **Policy**
 
