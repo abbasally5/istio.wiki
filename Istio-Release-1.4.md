@@ -9,7 +9,7 @@
 * **October 29** Istio 1.4.0-beta.1 Released
 * **October 29** Second Community Testing Day
 * **November 5th** Istio 1.4.0-beta.2 Released
-* **November 8th** Istio 1.4.0-beta.2 Released
+* **November 8th** Istio 1.4.0-beta.3 Released
 * **November 11th** Istio 1.4.0-beta.4 Released
 * **November 14** Istio 1.4.0 Released
 
