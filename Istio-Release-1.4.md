@@ -11,6 +11,7 @@
 * **November 5th** Istio 1.4.0-beta.2 Released
 * **November 8th** Istio 1.4.0-beta.3 Released
 * **November 11th** Istio 1.4.0-beta.4 Released
+* **November 13th** Istio 1.4.0-beta.5 (release candidate) Released
 * **November 14** Istio 1.4.0 Released
 
 ## Release Managers
