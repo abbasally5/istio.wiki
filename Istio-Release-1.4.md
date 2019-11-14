@@ -22,7 +22,7 @@
 
 ## Useful Links
 
-* [Release Notes](https://github.com/istio/istio/wiki/Release-Note-1.4-Draft)
+* [Release Notes](https://preliminary.istio.io/news/2019/announcing-1.4/)
 
 ## How do I get my changes into the release?
 
