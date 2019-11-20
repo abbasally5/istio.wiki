@@ -20,6 +20,8 @@ To capture logs: `kubectl logs -n istio-system -l istio=pilot --tail=100000000 -
 
 To capture mesh config: `kubectl get configmap -n istio-system -o jsonpath={.data.mesh} istio > meshconfig.yaml`
 
+To capture a proxy config dump from Pilot's perspective: `kubectl exec PILOT_POD -- curl 'localhost:8080/debug/config_dump?proxyID=POD_NAME.POD_NAMESPACE'`,
+
 [Capture a snapshot](https://grafana.com/docs/reference/sharing/#publish-snapshots) of the Pilot dashboard. Prefer this to a screenshot if possible, as it allows zooming, etc.
 
 ## Performance Issues
