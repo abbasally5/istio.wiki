@@ -32,7 +32,7 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 **Istioctl and Kubectl**:
 
 **Others**:
-
+* Use golang implementation for istio-iptables instead of bash script (https://github.com/istio/istio/pull/18962)
 
 ## How do I get my changes into the release?
 
