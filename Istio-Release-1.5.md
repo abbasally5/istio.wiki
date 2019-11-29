@@ -38,7 +38,7 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 
 On TBD, the `release-1.5` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
 
-To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing `/cherrypick release-1.5` in a comment on the PR, or adding the `cherrypick/release-1.5` label to the PR (note - the label must be added before the PR is merged, but the comment can be done at any time).
+To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing by adding the `cherrypick/release-1.5` label to the PR.
 
 A PR on the release branch will only be approved if:
 * The change is already on `master`.
