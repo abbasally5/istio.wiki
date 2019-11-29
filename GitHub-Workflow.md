@@ -101,7 +101,7 @@ git push origin my-feature
 
 For each release, a branch will be created to lock down changes to the release. For example, the 1.2.x releases will be built from the `release-1.2` branch.
 
-All pull requests should be sent to `master` first. Once merged, it can be cherry-picked to the release branch if required. This can be done automatically by adding the `action/merge-to-release-branch` label to the PR.
+All pull requests should be sent to `master` first. Once merged, it can be cherry-picked to the release branch if required. This can be done automatically by adding the appropriate `cherrypick/release-1.X` label to the PR.
 
 Changes to the release branch must be approved by the release managers for the release. Generally, only bug fixes are accepted.
 
