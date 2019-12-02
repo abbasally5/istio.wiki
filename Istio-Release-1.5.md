@@ -33,6 +33,7 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 
 **Others**:
 * Use golang implementation for istio-iptables instead of bash script (https://github.com/istio/istio/pull/18962)
+* Return an error upon fail to obtain pod info (https://github.com/istio/cni/pull/223) 
 
 ## How do I get my changes into the release?
 
