@@ -29,18 +29,18 @@ To leverage that you will need:
 
 - **Docker Hub ID:** If you do not yet have a Docker ID account you can follow [these steps](https://docs.docker.com/docker-id/) to create one. This ID will be used in a later step when setting up the environment variables.
 
-- Istio is also moving to a build system which [builds inside containers](https://docs.google.com/document/d/1vBEt4RyHu2Ywqx6CQk8pHm6wrJCIi4UNLw3xrJdHFtA). If you are using Docker's
+- **Docker credential storage:** Istio is also moving to a build system which [builds inside containers](https://docs.google.com/document/d/1vBEt4RyHu2Ywqx6CQk8pHm6wrJCIi4UNLw3xrJdHFtA). If you are using Docker's
 ability to store your credentials securely, the build container does not have access to your credentials
-and the docker push will fail. There are two ways to get around this issue:
-  1. Turn of the secure storing of your credentials in Docker:
-    * Click on the Docker icon in the menu bar, go to Preferences.
-    * The option “Securely store Docker logins in macOS keychain” is enabled by default. Disable it. Then restart Docker and login using ‘docker login’.
-    * This creates a plaintext-passwords.json which contains the encoded credentials needed to login to docker hub. 
-  1. If you don't want to store the password in the file or are unable to disable the option above, you can run the makefile `docker.push` target locally and not within the container. To do this
+and the Docker push of images will fail. There are two ways to get around this issue:
+  1. Turn off the secure storing of your credentials in Docker:
+      * Click on the Docker icon in the menu bar, go to Preferences.
+      * The option “Securely store Docker logins in macOS keychain” is enabled by default. Disable it. Then restart Docker and login using ‘docker login’.
+      * This creates a plaintext-passwords.json which contains the encoded credentials needed to login to Docker hub. The build tooling will find the password and pass it into the build container.
+  2. If you don't want to store the password in the file or are unable to disable the option above, you can run the makefile `docker.push` target locally and not within the container. To do this
 
-```shell
-BUILD_WITH_CONTAINER=0 make docker.push
-```
+      ```shell
+      BUILD_WITH_CONTAINER=0 make docker.push
+      ```
 
 ## Setting up Kubernetes
 
@@ -67,6 +67,19 @@ export TAG=$USER
 
 The default bash-completion for make does not look for files called anything other than `Makefile`.
 Add the following to your `~/.profile` to see all make targets provided by Istio repos:
+
+    complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
+
+### [Down level versions of `make`](https://github.com/istio/istio/issues/19381)
+
+Some people have older versions of `make` on their development machines. MacOS is one known instance of having an older version of `make`. If the build is running locally, and not in the build container which has a version of `make` that works, the build may fail with messages like:
+
+```shell
+make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/release/pilot-discovery', needed by `docker.pilot'.  Stop.
+```
+
+To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
+
 
     complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
 
