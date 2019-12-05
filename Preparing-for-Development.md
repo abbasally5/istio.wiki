@@ -80,9 +80,6 @@ make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/releas
 
 To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
 
-
-    complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
-
 ### Setting up a personal access token
 
 This is only necessary for core contributors in order to push changes to the main repos.
