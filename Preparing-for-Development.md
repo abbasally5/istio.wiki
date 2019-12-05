@@ -95,7 +95,7 @@ make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/releas
 
 To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
 
-### What's next?
+## What's next?
 
 Once you've set up the prerequisites, continue with [Using the Code Base](https://github.com/istio/istio/wiki/Using-the-Code-Base)
 for more details about how to build & test Istio. You can also check out the
