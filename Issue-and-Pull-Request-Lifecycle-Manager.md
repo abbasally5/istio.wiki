@@ -10,7 +10,7 @@ The lifecycle manager looks at the current state of each open issue and pull req
 
 Here are the labels that the lifecycle manager can set:
 
-- `lifecycle/needs-triage`. An issue or PR that hasn’t been looked at by an Istio team member yet.
+- `lifecycle/needs-triage`. An issue or PR that hasn’t been assigned a priority in [ZenHub](https://www.zenhub.com) by an Istio team member yet.
 
 - `lifecycle/needs-escalation`. A P0 or Release Blocker issue that hasn’t received any attention from an Istio team member in a few days.
 
