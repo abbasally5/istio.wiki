@@ -10,6 +10,7 @@ need to set up before being able to build and run the code.
 - [Setting up Kubernetes](#setting-up-kubernetes)
 - [Setting up environment variables](#setting-up-environment-variables)
 - [Setting up personal access token](#setting-up-a-personal-access-token)
+- [Issues](#issues)
 
 ## Setting up Go
 
@@ -49,7 +50,7 @@ Kubernetes version 1.13 or higher. Follow the steps outlined
 [here](https://istio.io/docs/setup/platform-setup/)
 to setup a Kubernetes cluster.
 
-### Setting up environment variables
+## Setting up environment variables
 
 Set up your GOPATH, add a path entry for Go binaries to your PATH, set the ISTIO
 path, and set your GITHUB_USER used later in this document. These exports are
@@ -63,24 +64,7 @@ export HUB="docker.io/$USER"
 export TAG=$USER
 ```
 
-### Enabling bash completion for `make`
-
-The default bash-completion for make does not look for files called anything other than `Makefile`.
-Add the following to your `~/.profile` to see all make targets provided by Istio repos:
-
-    complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
-
-### [Down level versions of `make`](https://github.com/istio/istio/issues/19381)
-
-Some people have older versions of `make` on their development machines. MacOS is one known instance of having an older version of `make`. If the build is running locally, and not in the build container which has a version of `make` that works, the build may fail with messages like:
-
-```shell
-make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/release/pilot-discovery', needed by `docker.pilot'.  Stop.
-```
-
-To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
-
-### Setting up a personal access token
+## Setting up a personal access token
 
 This is only necessary for core contributors in order to push changes to the main repos.
 You can make pull requests without two-factor authentication
@@ -91,6 +75,25 @@ you must setup a personal access token to enable push via HTTPS. Please follow
 [these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
 for how to create a token.
 Alternatively you can [add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+
+## Enabling bash completion for `make`
+
+The default bash-completion for make does not look for files called anything other than `Makefile`.
+Add the following to your `~/.profile` to see all make targets provided by Istio repos:
+
+    complete -W "\`find . -iname \"?akefil*\" | xargs -I {} grep -hoE '^[a-zA-Z0-9_.-]+:([^=]|$)' {} | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
+
+## Issues
+
+### [Down level versions of `make`](https://github.com/istio/istio/issues/19381)
+
+Some people have older versions of `make` on their development machines. MacOS is one known instance of having an older version of `make`. If the build is running locally, and not in the build container which has a version of `make` that works, the build may fail with messages like:
+
+```shell
+make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/release/pilot-discovery', needed by `docker.pilot'.  Stop.
+```
+
+To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
 
 ### What's next?
 
