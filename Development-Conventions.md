@@ -133,3 +133,20 @@ the [adapter logger interface](https://godoc.org/istio.io/istio/mixer/pkg/adapte
     - Go code for normal third-party dependencies is managed by the Go [Dep](https://github.com/golang/dep).
 
     - Third-party code must carry licenses. This includes modified third-party code and excerpts.
+
+## Superfluous Changes
+
+When possible, avoid making changes that do not not bring tangible benefit to Istio users or developers. For example, a change like this that reorders code with no benefit:
+
+```diff
+- a := 1
+  b := 2
++ a := 1
+```
+
+These types of changes are not harmless.
+* They cost maintainer time to review. Even a small change like this can take 15 minutes to understand the full context
+* They cost money to run on our CI system.
+* They risk breaking code that currently works. Similar "harmless" changes have led to production outages in the past.
+
+
