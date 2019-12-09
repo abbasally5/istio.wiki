@@ -1,11 +1,12 @@
 
 ## Timeline
 
-TBD
+All dates are tentative
+
+* **January 14th** Code freeze
+* **February 11th** 1.5.0 release date
 
 ## Release Managers
-
-TBD
 
 ## Release Notes Draft
 
