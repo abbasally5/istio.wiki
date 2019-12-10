@@ -13,8 +13,8 @@
 * **November 11th** Istio 1.4.0-beta.4 Released
 * **November 13th** Istio 1.4.0-beta.5 (release candidate) Released
 * **November 14** Istio 1.4.0 Released
-* **Estimated December 5th** Istio 1.4.1 Released
-* **Estimated December 10th** Istio 1.4.2 Released (See [security announcement](https://discuss.istio.io/t/upcoming-security-releases-of-istio-1-2-10-1-3-6-and-1-4-1/4553))
+* **December 5th** Istio 1.4.1 Released
+* **December 10th** Istio 1.4.2 Released
 
 ## Release Managers
 
