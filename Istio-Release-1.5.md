@@ -8,6 +8,10 @@ All dates are tentative
 
 ## Release Managers
 
+* Francois Pesce @fpesce
+* Mariam John @johnma14
+* Daniel Grimm @dgn 
+
 ## Release Notes Draft
 
 For any new, user facing changes targeting Istio 1.5, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes
