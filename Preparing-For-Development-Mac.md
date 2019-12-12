@@ -10,7 +10,7 @@ Mandatory:
 
 Optional:
 - Set Start Docker Desktop when you log in
-- Set Authomaticaly check for updates
+- Set Automatically check for updates
 - Unset send usage statistics
 
 [[/images/docker-file-sharing-tab.png|Docker File Sharing Tab]]
