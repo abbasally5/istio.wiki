@@ -85,16 +85,6 @@ Add the following to your `~/.profile` to see all make targets provided by Istio
 
 ## Issues
 
-### [Down level versions of `make`](https://github.com/istio/istio/issues/19381)
-
-Some people have older versions of `make` on their development machines. MacOS is one known instance of having an older version of `make`. If the build is running locally, and not in the build container which has a version of `make` that works, the build may fail with messages like:
-
-```shell
-make: *** No rule to make target `/Users/someuser/work/go/out/linux_amd64/release/pilot-discovery', needed by `docker.pilot'.  Stop.
-```
-
-To get around the issue, add the `build-linux` target into your list of targets or make that target before your run.
-
 ## What's next?
 
 Once you've set up the prerequisites, continue with [Using the Code Base](https://github.com/istio/istio/wiki/Using-the-Code-Base)
