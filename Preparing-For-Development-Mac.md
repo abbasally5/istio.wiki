@@ -48,3 +48,9 @@ After enabling Kubernetes, you will be presented with a confirmation
 screen. Please confirm the installation of Kubernetes and brew some coffee.
 
 [[/images/docker-kubernetes-install-tab.png|Docker Kubernetes Tab]]
+
+Sign into Docker Hub:
+[[/images/docker-sign-in-menu.png|Docker Signin Menu]]
+
+Enter your Docker Hub login and password:
+[[/images/docker-enter-password.png|Docker Password Entry Dialog]]
