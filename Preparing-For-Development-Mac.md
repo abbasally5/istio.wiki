@@ -13,7 +13,7 @@ Optional:
 - Set Authomaticaly check for updates
 - Unset send usage statistics
 
-[[/images/docker-file-tab.png|Docker File Sharing Tab]]
+[[/images/docker-file-sharing-tab.png|Docker File Sharing Tab]]
 
 Mandatory:
 - Do not modify
@@ -43,3 +43,8 @@ Mandatory:
 Optional:
 - Disable Deploy Docker Stacks to Kubernetes by default
 - Show system containers
+
+After enabling Kubernetes, you will be presented with a confirmation
+screen. Please confirm the installation of Kubernetes and brew some coffee.
+
+[[/images/docker-kubernetes-install-tab.png|Docker Kubernetes Tab]]
