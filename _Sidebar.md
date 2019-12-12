@@ -6,7 +6,8 @@
 
 *Dev Environment*
 
-- [Preparing for Development](Preparing-for-Development)
+- [Preparing for Development Mac](Preparing-for-Development-Mac)
+- [Preparing for Development Linux](Preparing-for-Development)
 - [Repository Map](Repository-Map)
 - [GitHub Workflow](GitHub-Workflow)
 - [Using the Code Base](Using-the-Code-Base)
