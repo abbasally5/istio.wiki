@@ -42,7 +42,6 @@
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Dependency FAQ](Dependency-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
-- [1.3.6 Release Notes Draft](Release-Note-1.3.6-Draft)
 - [1.3.7 Release Notes Draft](Release-Note-1.3.7-Draft)
 - [1.4 Release Information](Istio-Release-1.4)
 - [1.5 Release Information](Istio-Release-1.5)
