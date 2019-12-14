@@ -4,6 +4,8 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
+* **Feature** added an ability to set lifecycle for proxy containers. ([Issue 19540](https://github.com/istio/istio/pull/19540))
+
 **Traffic Management**
 
 * **Fixed** something something. ([Issue 17748](https://github.com/istio/istio/issues/17748))
