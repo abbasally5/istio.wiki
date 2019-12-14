@@ -8,8 +8,6 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Traffic Management**
 
-* **Fixed** something something. ([Issue 17748](https://github.com/istio/istio/issues/17748))
-
 **Security**
 
 **Telemetry**
