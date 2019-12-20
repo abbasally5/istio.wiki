@@ -9,6 +9,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Traffic Management**
 
 **Security**
+* **Fixed** root certificate rotator in Citadel which is now passing values from an expiry root certificate into the new root certificate instead of passing values from configuration into new root certificate.
 
 **Telemetry**
 
