@@ -4,12 +4,12 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Feature** support setting the lifecycle for proxy containers. ([Issue 19540](https://github.com/istio/istio/pull/19540))
+* **Feature** support setting the lifecycle for proxy containers.
 
 **Traffic Management**
 
 **Security**
-* **Fixed** root certificate rotator in Citadel which is now passing values from an expiry root certificate into the new root certificate instead of passing values from configuration into new root certificate.
+* **Fixed** root certificate rotation in Citadel to reuse values from the expiring root certificate into the new root certificate. ([Issue 19644](https://github.com/istio/istio/issues/19644))
 
 **Telemetry**
 
