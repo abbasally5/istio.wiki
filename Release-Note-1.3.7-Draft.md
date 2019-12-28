@@ -4,12 +4,14 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 **Installation**
 
-* **Feature** support setting the lifecycle for proxy containers.
+* **Added** support for setting the lifecycle for proxy containers.
 
 **Traffic Management**
 
 **Security**
+
 * **Fixed** root certificate rotation in Citadel to reuse values from the expiring root certificate into the new root certificate. ([Issue 19644](https://github.com/istio/istio/issues/19644))
+* **Fixed** `securityContext` of injected containers to support automatic injection when restrictive `PodSecurityPolicies` are used. ([Issue 17318](https://github.com/istio/istio/issues/17318))
 
 **Telemetry**
 
