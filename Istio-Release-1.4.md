@@ -15,6 +15,7 @@
 * **November 14** Istio 1.4.0 Released
 * **December 5th** Istio 1.4.1 Released
 * **December 10th** Istio 1.4.2 Released
+* Expected **January 8th** Istio 1.4.3 Released
 
 ## Release Managers
 
