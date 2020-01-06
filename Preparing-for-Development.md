@@ -31,7 +31,7 @@ To leverage that you will need:
 - **Docker Hub ID:** If you do not yet have a Docker ID account you can follow [these steps](https://docs.docker.com/docker-id/) to create one. This ID will be used in a later step when setting up the environment variables.
 
 - **Docker credential storage:** Istio is also moving to a build system which [builds inside containers](https://docs.google.com/document/d/1vBEt4RyHu2Ywqx6CQk8pHm6wrJCIi4UNLw3xrJdHFtA). If you are using Docker's
-ability to store your credentials securely, the build container does not have access to your credentials
+ability to store your credentials securely on mac, the build container does not have access to your credentials
 and the Docker push of images will fail. There are two ways to get around this issue:
   1. Turn off the secure storing of your credentials in Docker:
       * Click on the Docker icon in the menu bar, go to Preferences.
