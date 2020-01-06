@@ -3,8 +3,8 @@
 
 All dates are tentative
 
-* **January 14th** Code freeze
-* **February 11th** 1.5.0 release date
+* **January 21st** Code freeze
+* **February 18th** 1.5.0 release date
 
 ## Release Managers
 
