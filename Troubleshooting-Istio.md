@@ -47,6 +47,8 @@ To enable debug logging, which may be useful if the default log does not provide
 
 * `kubectl exec $POD -c istio-proxy -- curl -X POST 'localhost:15000/logging?level=debug'`
 
+To enable access logging, which may be useful to debug traffic, see [here](https://istio.io/docs/tasks/observability/logs/access-log/). More info about access log format can be found in [Envoy docs](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log#command-operators).
+
 ## Performance Issues
 
 See [Analyzing Istio Performance](https://github.com/istio/istio/wiki/Analyzing-Istio-Performance)
