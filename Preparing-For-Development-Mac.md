@@ -9,7 +9,8 @@ that need to be satisfied are `make` and `docker`.
 ### Setting up Docker
 
 * To download and install Docker, follow the instructions. (At this time please do 
-not run Docker edge, instead run a stable version of Docker)
+not run Docker edge, instead run a stable version of Docker, as the steps to disable
+secure storing of credentials later don't seem to work)
 * If you do not yet have a Docker ID account, you can follow these steps to create 
 one. This ID will be used in a later step when setting up the Docker HUB environment 
 variable.
