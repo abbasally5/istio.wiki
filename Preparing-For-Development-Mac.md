@@ -8,9 +8,9 @@ that need to be satisfied are `make` and `docker`.
 
 ### Setting up Docker
 
-* To download and install Docker, follow the instructions. (At this time please do 
+* To download and install Docker, follow the instructions. **Note:** At this time please do 
 not run Docker edge, instead run a stable version of Docker, as the steps to disable
-secure storing of credentials later don't seem to work)
+secure storing of credentials later don't seem to work. I do notice the latest Stable version, 2.2.0.0, doesn't allow me to disable the setting. I'm not sure if it's because I had it enabled previously and maybe it's finding passwords in the Keychain.
 * If you do not yet have a Docker ID account, you can follow these steps to create 
 one. This ID will be used in a later step when setting up the Docker HUB environment 
 variable.
