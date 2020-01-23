@@ -17,6 +17,7 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 **Telemetry**
 
 **Policy**
+* **Fixed** back port the fix to ignore forwarded attributes at the gateway ([PR 17692](https://github.com/istio/istio/pull/17692)). 
 
 **Configuration Management**
 
