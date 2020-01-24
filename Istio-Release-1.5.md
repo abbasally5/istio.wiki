@@ -4,8 +4,8 @@
 All dates are tentative
 
 * **January 21st** Code freeze
-* **January 28th** Community Testing Day 1
-* **February 4th** Community Testing Day 2
+* **February 4th** Community Testing Day 1
+* **February 11th** Community Testing Day 2
 * **February 18th** 1.5.0 release date
 
 ## Release Managers
