@@ -16,6 +16,8 @@ All dates are tentative
 
 ## Release Notes Draft
 
+Available to the community [here](https://docs.google.com/document/d/1y4dyA9f8RYIb0Y5oIlMXZdSkVNOkeGqViVR3MuUN72E/edit#heading=h.f0nxq031a6xb)
+
 For any new, user facing changes targeting Istio 1.5, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes
 
 **Traffic Management**:
