@@ -115,7 +115,7 @@ created earlier.
 * Set the docker `HUB` and `TAG` variables
 
      ```
-     export $USER=mariamj
+     export USER=mariamj
      export HUB=“docker.io/$USER”
      export TAG=$USER
      ```
