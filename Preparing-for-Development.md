@@ -35,6 +35,7 @@ ability to store your credentials securely, the build container does not have ac
 and the Docker push of images will fail. There are two ways to get around this issue:
   1. Turn off the secure storing of your credentials in Docker:
       * This creates a plaintext-passwords.json which contains the encoded credentials needed to login to Docker hub. The build tooling will find the password and pass it into the build container.
+      * MacOS specific instructions can be found [here](https://github.com/istio/istio/wiki/Preparing-for-Development-Mac).
   2. If you don't want to store the password in the file or are unable to disable the option above, you can run the makefile `docker.push` target locally and not within the container. To do this
 
       ```shell
