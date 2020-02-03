@@ -27,6 +27,7 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 * Enhance Pilot to send only partial XDS updates when config changes (https://github.com/istio/istio/pull/18354)
 * Enhance Envoy readiness probe (TODO Rama Chavali) 
 * Optimize EDS pushes (https://github.com/istio/istio/pull/18412)
+* Virtual Service, Destination Rule, Gateway, Sidecar and Service Entry APIs now support the v1beta1 version (https://github.com/istio/api/pull/1232)
 
 **Security**:
 
