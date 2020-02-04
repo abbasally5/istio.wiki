@@ -116,7 +116,7 @@ created earlier.
 
      ```
      export USER=mariamj
-     export HUB=“docker.io/$USER”
+     export HUB=“docker.io/${USER}”
      export TAG=$USER
      ```
 
