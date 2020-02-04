@@ -14,4 +14,4 @@ Please format entries following the [Release Note Schema](https://docs.google.co
 
 * **Improved** injection template to fully specify `securityContext`, allowing `PodSecurityPolicies` to properly validate injected deployments ([Issue 17318](https://github.com/istio/istio/issues/17318)).
 * **Added** support for setting the `lifecycle` for proxy containers.
-* **Added** support for setting the Mesh UID in Mixer ([Issue 17952](https://github.com/istio/istio/issues/17952)).
+* **Added** support for setting the Mesh UID in the Stackdriver Mixer adapter ([Issue 17952](https://github.com/istio/istio/issues/17952)).
