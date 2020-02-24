@@ -7,6 +7,7 @@ To enable this feature, two steps must be performed:
 
 2. Annotate pods to extract the extra dimensions to the prometheus stats.
 
+
 ## Step 1: Configuring `EnvoyFilter`
 
 Locate the `envoy.wasm.stats` extension configuration. The default configuration is in the `configuration` section and typically looks like this:
