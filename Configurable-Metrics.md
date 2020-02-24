@@ -1,1 +1,56 @@
 # Configurable Metrics without Mixer
+
+Istio 1.5 includes an experimental support for modifying the standard metrics.
+To enable this feature, two steps must be performed:
+
+1. Configure `EnvoyFilter` to add, remove, or edit the dimensions and the metrics produced by Istio stats extension.
+
+2. Annotate pods to extract the extra dimensions to the prometheus stats.
+
+## Step 1: Configuring `EnvoyFilter`
+
+Locate the `envoy.wasm.stats` extension configuration. The default configuration is in the `configuration` section and typically looks like this:
+
+```json
+{
+  "debug": "false",
+  "stat_prefix": "istio"
+}
+```
+
+Augment the configuration section for each instance of the extension configuration. For example, to add `destination_port` and `request_host` dimensions to the standard `requests_total` metric, change it to look like this:
+
+```json
+{
+   "debug": "false",
+   "stat_prefix": "istio",
+   "metrics": [
+      {
+        "name": "requests_total",
+        "dimensions": {
+          "destination_port": "destination.port",
+           "request_host": "request.host"
+        }
+     }
+   ]
+}
+```
+
+### Stats extension configuration overview
+
+The configuration consists of two parts: _definitions_ and _metrics_. The definition section supports creating entirely new metrics by name, the expected value expression, and the metric type (counter, gauge, histogram). The metric section provides values for the dimensions of the metric as expressions, and also allows removing or overriding the existing metric dimensions.
+
+By default, Istio defines a set of the standard metrics (e.g. `requests_total`). The configuration is resolved relative to the standard metrics, e.g. with no configuration the standard metrics are emitted. However, using `tags_to_remove` or by re-defining a dimension, the standard metrics can be modified.
+
+See the [reference specification](https://github.com/istio/proxy/blob/master/extensions/stats/config.proto).
+
+### Expressions used for values
+
+The values in the metric configuration are [common expressions](https://github.com/google/cel-spec/blob/master/doc/langdef.md). That means, for example, that strings must be double-quoted in JSON, e.g. `"'some_string_value'"`. Unlike Mixer expression language, there is no support for the pipe (`|`) operator at the moment, but it can be emulated with either `has` or `in`: `has(request.host) ? request.host : "unknown"`.
+
+All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/rbac_filter#condition) are exposed. Additionally, a few extra attributes can be used as provide by the Wasm runtime:
+
+
+
+## Step 2: Annotating pods
+ 
