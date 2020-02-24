@@ -73,3 +73,9 @@
 - [Envoy Config Generation](Control-and-Data-flow-through-Envoy)
 - [EnvoyFilter Samples](https://github.com/istio/istio/wiki/EnvoyFilter-Samples)
 </details>
+
+<details>
+  <summary>Telemetry</summary>
+
+- [Configurable metrics](Configurable-Metrics)
+</details>
