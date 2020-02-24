@@ -28,7 +28,7 @@ Augment the configuration section for each instance of the extension configurati
       {
         "name": "requests_total",
         "dimensions": {
-          "destination_port": "destination.port",
+           "destination_port": "destination.port",
            "request_host": "request.host"
         }
      }
@@ -50,7 +50,30 @@ The values in the metric configuration are [common expressions](https://github.c
 
 All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/rbac_filter#condition) are exposed. Additionally, a few extra attributes can be used as provide by the Wasm runtime:
 
-
+|Attribute   | Type  | Value |
+|---|---|---|
+| `listener_direction` | int64 | Enum value for [listener direction](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) |
+| `listener_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-listener metadata |
+| `route_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-route metadata |
+| `cluster_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-cluster metadata |
+| `node` | [node](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-node) | Node description |
+| `cluster_name` | string | Upstream cluster name |
+| `route_name` | string | Route name |
+| `filter_state` | map<string, bytes> | Per-filter state blob |
+| `plugin_name` | string | Wasm extension name |
+| `plugin_root_id` | string | Wasm root instance ID |
+| `plugin_vm_id` | string | Wasm VM ID |  
 
 ## Step 2: Annotating pods
- 
+
+Each injected pod should have an annotation with the list of the dimensions to be extracted into Prometheus time series. The following annotation should be applied to pod for the example aboe:
+
+```yaml
+apiVersion: extensions/v1beta1
+kind: Deployment
+spec:
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/extraStatTags: destination_port,request_host
+```
