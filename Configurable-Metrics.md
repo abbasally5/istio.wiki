@@ -49,14 +49,14 @@ See the [reference specification](https://github.com/istio/proxy/blob/master/ext
 
 The values in the metric configuration are [common expressions](https://github.com/google/cel-spec/blob/master/doc/langdef.md). That means, for example, that strings must be double-quoted in JSON, e.g. `"'some_string_value'"`. Unlike Mixer expression language, there is no support for the pipe (`|`) operator at the moment, but it can be emulated with either `has` or `in`: `has(request.host) ? request.host : "unknown"`.
 
-All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/rbac_filter#condition) are exposed. Additionally, a few extra attributes can be used as provide by the Wasm runtime:
+All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/rbac_filter#condition) are exposed. Additionally, a few extra attributes can be used:
 
 |Attribute   | Type  | Value |
 |---|---|---|
 | `listener_direction` | int64 | Enum value for [listener direction](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) |
-| `listener_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-listener metadata |
-| `route_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-route metadata |
-| `cluster_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#envoy-api-enum-core-trafficdirection) | Per-cluster metadata |
+| `listener_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-metadata) | Per-listener metadata |
+| `route_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-metadata) | Per-route metadata |
+| `cluster_metadata` | [metadata](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-metadata) | Per-cluster metadata |
 | `node` | [node](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-node) | Node description |
 | `cluster_name` | string | Upstream cluster name |
 | `route_name` | string | Route name |
@@ -67,7 +67,7 @@ All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/
 
 ## Step 2: Annotating pods
 
-Each injected pod should have an annotation with the list of the dimensions to be extracted into Prometheus time series. The following annotation should be applied to pod for the example aboe:
+Each injected pod should have an annotation with the list of the dimensions to be extracted into Prometheus time series. The following annotation should be applied to all injected pods for the example above:
 
 ```yaml
 apiVersion: extensions/v1beta1
