@@ -32,7 +32,7 @@ Augment the configuration section for each instance of the extension configurati
            "destination_port": "destination.port",
            "request_host": "request.host"
         }
-     }
+      }
    ]
 }
 ```
