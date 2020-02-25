@@ -44,7 +44,7 @@ Augment the configuration section for each instance of the extension configurati
 
 The configuration consists of two parts: _definitions_ and _metrics_. The definition section supports creating entirely new metrics by name, the expected value expression, and the metric type (counter, gauge, histogram). The metric section provides values for the dimensions of the metric as expressions, and also allows removing or overriding the existing metric dimensions.
 
-By default, Istio defines a set of the standard metrics (e.g. `requests_total`). The configuration is resolved relative to the standard metrics, e.g. with no configuration the standard metrics are emitted. However, using `tags_to_remove` or by re-defining a dimension, the standard metrics can be modified.
+By default, Istio defines a set of the [standard metrics](https://istio.io/docs/reference/config/policy-and-telemetry/metrics/) (e.g. `requests_total`). The configuration is resolved relative to the standard metrics, e.g. with no configuration the standard metrics are emitted. However, using `tags_to_remove` or by re-defining a dimension, the standard metrics can be modified.
 
 See the [reference specification](https://github.com/istio/proxy/blob/master/extensions/stats/config.proto).
 
