@@ -2,7 +2,7 @@
 
 Istio 1.5 includes an experimental support for modifying the standard metrics.
 
-** *Note* The API to configure the metrics is certain to change in Istio 1.6 as part of the extensions API design.**
+**The API to configure the metrics is certain to change in Istio 1.6 as part of the extensions API design.**
 
 To enable this feature, two steps must be performed:
 
