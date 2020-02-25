@@ -40,6 +40,8 @@ Augment the configuration section for each instance of the extension configurati
 }
 ```
 
+Note that all the metric names are automatically prefixed with `istio_`, so you need to omit the prefix from the name field in the metric specification.
+
 ### Stats extension configuration overview
 
 The configuration consists of two parts: _definitions_ and _metrics_. The definition section supports creating entirely new metrics by name, the expected value expression, and the metric type (counter, gauge, histogram). The metric section provides values for the dimensions of the metric as expressions, and also allows removing or overriding the existing metric dimensions.
