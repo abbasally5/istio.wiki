@@ -77,5 +77,5 @@
 <details>
   <summary>Telemetry</summary>
 
-- [Configurable metrics](Configurable-Metrics)
+- [Configurable metrics](Configurable-V2-Metrics)
 </details>
