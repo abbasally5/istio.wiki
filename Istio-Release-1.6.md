@@ -12,6 +12,13 @@ TODO
 
 For any new, user facing changes targeting Istio 1.6, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes
 
+* howardjohn: experimental support for k8s service apis
+* howardjohn: removal of legacy helm charts
+* costinm: helm3/kustomize support
+* howardjohn: grafana dashboard publishing
+* howardjohn: remove nodeagent, injector, kubectl, ...
+* howardjohn: removed most flags from pilot-agent
+
 ## How do I get my changes into the release?
 
 On TODO, the `release-1.6` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
