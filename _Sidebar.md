@@ -79,5 +79,4 @@
   <summary>Telemetry</summary>
 
 - [Configurable metrics](Configurable-V2-Metrics)
-- [Enable Wasm Runtime For Telemetry V2](Enable-Wasm-Runtime-For-Telemetry-V2)
 </details>
