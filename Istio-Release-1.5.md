@@ -31,6 +31,16 @@ For any new, user facing changes targeting Istio 1.5, please add a note below. E
 
 **Security**:
 
+* Graduated SDS to stable and enabled by default. It provides identity provisioning for Istio Envoy proxies.
+* Added Beta authentication API. The new API separates peer (i.e mutual TLS) and origin (JWT) authentication into PeerAuthentication and RequestAuthentication respectively. Both new APIs are workload-oriented, as opposed to service-oriented in alpha AuthenticationPolicy.
+* Added deny semantics to Authorization Policy
+* Graduated auto mutual TLS from alpha to beta. This feature is now enabled by default.
+* Improved SDS security by merging Node Agent with Pilot Agent as Istio Agent and removing cross-pod UDS, which no longer requires users to deploy Kubernetes pod security policies for UDS connections.
+* Improved Istio by including certificate provisioning functionality within istiod.
+* Added Support Kubernetes first-party-jwt as a fallback token for CSR authentication in clusters where third-party-jwt is not supported.
+* Added Support Istio CA and Kubernetes CA to provision certificates for the control plane, configurable via values.global.pilotCertProvider.
+* Added Istio Agent provisions a key and certificates for Prometheus.
+
 **Telemetry**:
 
 **Policy**:
