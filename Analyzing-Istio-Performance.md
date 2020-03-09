@@ -48,12 +48,14 @@ Note: output may be very large
 
 #### Prerequisite
 
-In order to write heap profiles, Envoy needs to be able to write to the file system. By default, this is restricted by `readOnlyRootFilesystem: true`. This can be change in a few ways:
+(For Istio 1.5 and older) In order to write heap profiles, Envoy needs to be able to write to the file system. By default, this is restricted by `readOnlyRootFilesystem: true`. This can be change in a few ways:
 * Install with `--set global.proxy.enableCoreDump=true`
 * Manually modify `istio-sidecar-injector` configmap
 * Do a manual injection and remove `readOnlyRootFilesystem: true`
 
 ### Memory Profile
+
+On Istio 1.5 and older:
 ```
 export POD=pod-name
 kubectl exec "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/envoy && sudo chmod 777 /var/log/envoy && curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"'
@@ -61,6 +63,18 @@ sleep 15
 kubectl exec "$POD" -c istio-proxy -- sh -c 'curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"'
 rm -rf /tmp/envoy
 kubectl cp "$POD":/var/log/envoy/ /tmp/envoy -c istio-proxy
+kubectl cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
+kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
+```
+
+On Istio 1.6+
+```
+export POD=pod-name
+kubectl exec "$POD" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"
+sleep 15
+kubectl exec "$POD" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"
+rm -rf /tmp/envoy
+kubectl cp "$POD":/etc/istio/proxy/ /tmp/envoy -c istio-proxy
 kubectl cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
 kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
