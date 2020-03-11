@@ -2,17 +2,16 @@
 
 All dates are tentative
 
-Code Freeze: TBD
-Community Test Day #1: TBD
-Community Test Day #1: TBD
-Release Date: TBD
+* Code Freeze: TBD
+* Community Test Day #1: TBD
+* Release Date: TBD
 
 
 ## Release Managers
 
-Iris:
-Brian Avery:
-Jacod Delgato:
+* Iris:
+* Brian Avery:
+* Jacod Delgato:
 
 ## Release Notes Draft
 
