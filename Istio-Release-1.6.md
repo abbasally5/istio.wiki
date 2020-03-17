@@ -10,7 +10,7 @@ All dates are tentative
 ## Release Managers
 
 * Iris:
-* Brian Avery:
+* Brian Avery: brian-avery
 * Jacod Delgato:
 
 ## Release Notes Draft
