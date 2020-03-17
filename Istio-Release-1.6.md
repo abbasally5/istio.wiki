@@ -11,7 +11,7 @@ All dates are tentative
 
 * Iris:
 * Brian Avery: brian-avery
-* Jacod Delgato:
+* Jacob Delgato:
 
 ## Release Notes Draft
 
