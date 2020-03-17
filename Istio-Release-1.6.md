@@ -9,7 +9,7 @@ All dates are tentative
 
 ## Release Managers
 
-* Iris:
+* Iris: irisdingbj
 * Brian Avery: brian-avery
 * Jacob Delgado: jacob-delgado
 
