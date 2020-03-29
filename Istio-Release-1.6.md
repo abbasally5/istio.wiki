@@ -18,6 +18,9 @@ All dates are tentative
 For any new, user facing changes targeting Istio 1.6, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes
 
 * howardjohn: experimental support for k8s service apis
+* howardjohn: new Ingress changes
+* howardjohn: removal of citadel/injector/...
+* security: removal of alpha api
 * howardjohn: removal of legacy helm charts
 * costinm: helm3/kustomize support
 * howardjohn: grafana dashboard publishing
