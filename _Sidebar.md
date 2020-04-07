@@ -79,4 +79,5 @@
   <summary>Telemetry</summary>
 
 - [Configurable metrics](Configurable-V2-Metrics)
+- [Enable Stackdriver Telemetry](Enable-Stackdriver-Telemetry)
 </details>
