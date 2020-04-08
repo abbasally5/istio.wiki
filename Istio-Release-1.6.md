@@ -15,6 +15,8 @@ All dates are tentative
 * Jacob Delgado: jacob-delgado
 
 ## Release Notes Draft
+1.6
+Release Notes Draft is here: https://docs.google.com/document/d/1smIYqaRA4MXhmRKYLgwr74rxPgOk1UP9ppiFHa6Q4d0/edit
 
 For any new, user facing changes targeting Istio 1.6, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes. Please format entries following the  [Release Note Schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit).
 
