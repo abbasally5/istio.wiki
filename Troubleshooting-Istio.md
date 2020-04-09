@@ -41,7 +41,9 @@ To get configuration and stats from a proxy (gateway or sidecar):
 
 To enable debug logging, which may be useful if the default log does not provide enough information:
 
-* istioctl proxy-config log POD --level=debug
+* At runtime: `istioctl proxy-config log POD --level=debug`
+* For a pod, set annotation: `sidecar.istio.io/logLevel: "debug"`
+* For the whole mesh, install with `--set values.global.proxy.logLevel=debug`
 
 To enable access logging, which may be useful to debug traffic, see [here](https://istio.io/docs/tasks/observability/logs/access-log/). More info about access log format can be found in [Envoy docs](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log#command-operators).
 
