@@ -37,15 +37,30 @@ For any new, user facing changes targeting Istio 1.6, please add a note below. E
 
 **Others**:
 
+(name is who to reach out to for more info, not necessarily the creator)
+
 * howardjohn: experimental support for k8s service apis
 * howardjohn: new Ingress changes
-* howardjohn: removal of citadel/injector/...
+* howardjohn: removal of citadel/injector/galley...
 * security: removal of alpha api
 * howardjohn: removal of legacy helm charts
 * costinm: helm3/kustomize support
 * howardjohn: grafana dashboard publishing
-* howardjohn: remove nodeagent, injector, kubectl, ...
+* howardjohn: prometheus annotation scraping
+* howardjohn: remove nodeagent, injector, kubectl, images ...
 * howardjohn: removed most flags from pilot-agent
+* howardjohn: Fixed https://github.com/istio/istio/issues/16458, allowing all external traffic
+* howardjohn: appProtocol for Service
+* howardjohn: istioctl does not create namespace
+* howardjohn: new dashboards for Istiod
+* howardjohn: workloadentry
+* howardjohn: legacy istio-pilot service remove, as is port 15011
+* howardjohn: remove builtin Sidecar/Gateway/VS
+* howardjohn: merge iptables binary into istio-agent
+* howardjohn: SDS for mixer
+* howardjohn: clean up extranerous listeners and filter chains
+* howardjohn: update zipkin
+* howadjohn: added preview profile
 
 ## How do I get my changes into the release?
 
