@@ -21,47 +21,6 @@ Upgrade Notes Draft: https://docs.google.com/document/d/1F4Yc3AnwRB_1n87vz2IR_jn
 
 For any new, user facing changes targeting Istio 1.6, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes. Please format entries following the  [Release Note Schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit).
 
-**Traffic Management**:
-
-**Security**:
-
-**Telemetry**:
-
-**Policy**:
-
-**Configuration Management**:
-
-**Installation & Upgrades**:
-
-**Istioctl and Kubectl**:
-
-**Others**:
-
-(name is who to reach out to for more info, not necessarily the creator)
-
-* howardjohn: experimental support for k8s service apis
-* howardjohn: new Ingress changes
-* howardjohn: removal of citadel/injector/galley...
-* security: removal of alpha api
-* howardjohn: removal of legacy helm charts
-* costinm: helm3/kustomize support
-* howardjohn: grafana dashboard publishing
-* howardjohn: prometheus annotation scraping
-* howardjohn: remove nodeagent, injector, kubectl, images ...
-* howardjohn: removed most flags from pilot-agent
-* howardjohn: Fixed https://github.com/istio/istio/issues/16458, allowing all external traffic
-* howardjohn: appProtocol for Service
-* howardjohn: istioctl does not create namespace
-* howardjohn: new dashboards for Istiod
-* howardjohn: workloadentry
-* howardjohn: legacy istio-pilot service remove, as is port 15011
-* howardjohn: remove builtin Sidecar/Gateway/VS
-* howardjohn: merge iptables binary into istio-agent
-* howardjohn: SDS for mixer
-* howardjohn: clean up extranerous listeners and filter chains
-* howardjohn: update zipkin
-* howadjohn: added preview profile
-
 ## How do I get my changes into the release?
 
 On TODO, the `release-1.6` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
