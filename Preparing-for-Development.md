@@ -19,24 +19,34 @@ To build, you'll need a Go development environment. If you haven't set up a Go d
 environment, please follow [these instructions](https://golang.org/doc/install)
 to install the Go tools.
 
-Istio currently builds with Go 1.13
+Istio currently builds with Go 1.14
 
-## Setting up Docker
+## Setting up docker
 
-Istio has a Docker build system for creating and publishing Docker images.
-To leverage that you will need:
+Istio has a docker build system for creating and publishing Docker images.
+To use docker to build you will need:
 
-- **Docker platform:** To download and install Docker follow [these instructions](https://docs.docker.com/install/).
+- **docker tools:** To download and install Docker follow
+[these instructions](https://docs.docker.com/install/).
 
-- **Docker Hub ID:** If you do not yet have a Docker ID account you can follow [these steps](https://docs.docker.com/docker-id/) to create one. This ID will be used in a later step when setting up the environment variables.
+- **docker hub ID:** If you do not yet have a docker ID account you can follow
+[these steps](https://docs.docker.com/docker-id/) to create one. This ID will
+ be used in a later step when setting up the environment variables.
 
-- **Docker credential storage:** Istio is also moving to a build system which [builds inside containers](https://docs.google.com/document/d/1vBEt4RyHu2Ywqx6CQk8pHm6wrJCIi4UNLw3xrJdHFtA). If you are using Docker's
-ability to store your credentials securely, the build container does not have access to your credentials
-and the Docker push of images will fail. There are two ways to get around this issue:
-  1. Turn off the secure storing of your credentials in Docker:
-      * This creates a plaintext-passwords.json which contains the encoded credentials needed to login to Docker hub. The build tooling will find the password and pass it into the build container.
-      * MacOS specific instructions can be found [here](https://github.com/istio/istio/wiki/Preparing-for-Development-Mac).
-  2. If you don't want to store the password in the file or are unable to disable the option above, you can run the makefile `docker.push` target locally and not within the container. To do this
+- **Docker credential storage:** Istio has moved to a build system which
+[builds inside a container](https://docs.google.com/document/d/1vBEt4RyHu2Ywqx6CQk8pHm6wrJCIi4UNLw3xrJdHFtA).
+Credential transfer into the container is a work in progress. Credential transfer
+works well on Linux, but not so well on Mac. To workaround Mac environmental problems:
+
+    - Turn off secure storage of credential in Docker. This creates a
+      plaintext-passwords.json which contains the encoded credentials
+      needed to login to docker hub. The build tooling will find the password
+      and pass it into the build container. MacOS specific instructions can
+      be found [here](https://github.com/istio/istio/wiki/Preparing-for-Development-Mac).
+
+    - If you don't want to store the password in the file or are unable to disable
+      the option above, you can run the makefile `docker.push` target locally and
+      not within the container. To do this
 
       ```shell
       BUILD_WITH_CONTAINER=0 make docker.push
@@ -45,15 +55,13 @@ and the Docker push of images will fail. There are two ways to get around this i
 ## Setting up Kubernetes
 
 If you are working on Istio in a Kubernetes environment, we require
-Kubernetes version 1.13 or higher. Follow the steps outlined 
+Kubernetes version 1.16 or higher. Follow the steps outlined 
 [here](https://istio.io/docs/setup/platform-setup/)
 to setup a Kubernetes cluster.
 
 ## Setting up environment variables
 
-Set up your GOPATH, add a path entry for Go binaries to your PATH, set the ISTIO
-path, and set your GITHUB_USER used later in this document. These exports are
-typically added to your `~/.profile`:
+Set up your HUB, TAG, and ISTIO. These environment variables are typically added to your `~/.profile`:
 
 ```shell
 # This defines the docker hub to use when running integration tests and building docker images
@@ -61,6 +69,9 @@ export HUB="docker.io/$USER"
 
 # This defines the docker tag to use when running integration tests and building docker images
 export TAG=$USER
+
+# This defines a shortcut to change directories to $HOME/istio/istio.io
+export ISTIO=$HOME/istio/istio.io
 ```
 
 ## Setting up a personal access token
