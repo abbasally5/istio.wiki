@@ -1,3 +1,14 @@
+## Istio 1.5 V2 Stackdriver HTTP telemetry.
+
+Istio 1.5 releases Stackdriver HTTP telemetry as a stable feature.
+OSS Istio users can export logs, metrics and topology to Stackdriver. Please ensure that those APIs are enabled.
+
+```
+istioctl manifest generate --set values.telemetry.v2.stackdriver.enabled=true --set value
+s.telemetry.v2.stackdriver.topology=true --set values.telemetry.v2.stackdriver.logging=true values.telemetry.v2.prometheus.enabled=false
+```
+If can also keep prometheus enabled locally if required.
+
 ## Istio 1.4.0 Experimental Mixerless Stackdriver HTTP telemetry.
 
 Note: V2 standard Stackdriver HTTP telemetry is no longer experimental since ASM 1.4.5.
