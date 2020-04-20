@@ -1,6 +1,6 @@
 # Proxy Based Stackdriver Telemetry
 
-From 1.4, Istio supports exporting Stackdriver telemetry (metrics, logs, and trace spans) directly from proxy instead.
+From 1.4, Istio supports exporting Stackdriver telemetry (metrics, logs, trace spans, and context graph) directly from proxy instead.
 
 ## Metrics and Log
 
@@ -73,3 +73,9 @@ Helm installation does not support these options. If you are using Helm, alterna
 ## Trace
 
 To enable tracing, set the following options in `istioctl` installation: `--set values.global.enableTracing=true --set values.global.proxy.tracer=stackdriver`. This will enable Envoy proxy to export traces directly to Stackdriver. You can adjust sampling rate using `pilot.traceSampling` option as other tracers.
+
+## Context Graph (Topology)
+
+To enable tracing, set the following options in `istioctl` installation: `--set value
+s.telemetry.v2.stackdriver.topology=true`. This will enable Envoy proxy to export [context graph edge](https://cloud.google.com/monitoring/alpha-context/docs) to Stackdriver.
+
