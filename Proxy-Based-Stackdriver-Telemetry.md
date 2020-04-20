@@ -1,6 +1,6 @@
 # Proxy Based Stackdriver Telemetry
 
-From 1.4, Istio supports exporting Stackdriver telemetry (metrics, logs, trace spans, and context graph) directly from proxy instead.
+Since 1.4, Istio supports exporting Stackdriver telemetry (metrics, logs, trace spans, and context graph) directly from proxy instead.
 
 ## Metrics and Log
 
