@@ -1,4 +1,6 @@
-## Istio 1.4 Experimental Mixerless Stackdriver HTTP telemetry.
+## Istio 1.4.0 Experimental Mixerless Stackdriver HTTP telemetry.
+
+Note: V2 standard Stackdriver HTTP telemetry is no longer experimental since ASM 1.4.5.
 
 As part of the ongoing Telemetry V2 effort to move Mixer like processing to the proxy as Envoy filters, we are releasing experimental support for Stackdriver HTTP telemetry. 
 
