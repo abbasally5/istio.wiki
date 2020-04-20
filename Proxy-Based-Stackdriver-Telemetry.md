@@ -64,7 +64,6 @@ This will apply several [EnvoyFilters](https://istio.io/docs/reference/config/ne
   }
   logName: "projects/xxxx/logs/server-accesslog-stackdriver"
   trace: "projects/xxxx/traces/9e6be7568fc43c03d702f9145af7c764"
-  receiveTimestamp: "2020-04-20T18:17:25.520899228Z"
   spanId: "70cbd6f46541cf20"
   receiveTimestamp: "2020-04-08T17:40:12.983094053Z"
 }
