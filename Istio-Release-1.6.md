@@ -4,6 +4,7 @@ All dates are tentative
 
 * Branch Cut/Feature Freeze: April 24th, 2020
 * Community Test Day #1: April 29, 2020
+* Community Test Day #2: May 11, 2020
 * Code Freeze: May 13, 2020
 * Release Date: May 19, 2020
 
