@@ -109,7 +109,7 @@ make test
 Or for a single test:
 
 ```bash
-make pilot-test
+go test ./pilot/pkg/networking/core/v1alpha3/ -v
 ```
 
 For information about running non-unit tests, see:
