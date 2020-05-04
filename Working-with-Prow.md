@@ -72,7 +72,8 @@ To create a ProwJob, which is a CRD that defines a job, you can use [`mkpj`](htt
 ```sh
 mkpj --github-token-path=./path/to/oauth/token --config-path prow/config.yaml --job-config-path prow/cluster/jobs/ --job istio-unit-tests-master > prowjob.yaml
 ``` 
-(this assumes your working directory is https://github.com/istio/test-infra). For presubmit jobs, you will need to enter a PR number to run against, and for postsubmit jobs a branch.
+(this assumes your working directory is https://github.com/istio/test-infra). For presubmit jobs, you will need to enter a PR number to run against, and for postsubmit jobs a branch. `--github-token-path` is a path to a file containing a GitHub 
+[personal access token](https://github.com/settings/tokens) with [repo](https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/#available-scopes) scope.
 
 Next, the job can be run locally using [`phaino`](https://github.com/kubernetes/test-infra/tree/master/prow/cmd/phaino), which can be installed with `go get k8s.io/test-infra/prow/cmd/phaino`. To run the job we just created, you can run:
 ```sh
