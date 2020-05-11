@@ -65,7 +65,7 @@ All the standard [Envoy attributes](https://www.envoyproxy.io/docs/envoy/latest/
 | `node` | [node](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/core/base.proto#core-node) | Node description |
 | `cluster_name` | string | Upstream cluster name |
 | `route_name` | string | Route name |
-| `filter_state` | map<string, bytes> | Per-filter state blob |
+| `filter_state` ** (1.5 only) | map<string, bytes> | Per-filter state blob, any name not covered elsewhere is searched in the filter_state starting 1.6. So specifying `filter_state['key']` is not supported. |
 | `plugin_name` | string | Wasm extension name |
 | `plugin_root_id` | string | Wasm root instance ID |
 | `plugin_vm_id` | string | Wasm VM ID |  
