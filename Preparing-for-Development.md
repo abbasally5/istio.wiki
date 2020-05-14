@@ -65,10 +65,12 @@ Set up your HUB, TAG, and ISTIO. These environment variables are typically added
 
 ```shell
 # This defines the docker hub to use when running integration tests and building docker images
+# eg: HUB="docker.io/istio", HUB="gcr.io/istio-testing"
 export HUB="docker.io/$USER"
 
 # This defines the docker tag to use when running integration tests and building docker images
-export TAG=$USER
+# eg: TAG=1.5.4, TAG=1.6.0-beta.1
+export TAG=$TAG
 
 # This defines a shortcut to change directories to $HOME/istio/istio.io
 export ISTIO=$HOME/istio/istio.io
