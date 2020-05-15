@@ -10,7 +10,7 @@ It's each developer's own responsibility to add doc links here.
 - [Istio Authentication rev2, JWT](https://docs.google.com/document/d/1f1ZVCUa7ktuoFKKFATCXfu9qFFFXX-7UMAJQtmMPuS4)
 - [Istio Transport Security](https://docs.google.com/document/d/1ubUG78rNQbwwkqpvYcr7KgM14kEHwitSsuorCZjR6qY/edit?ts=5db9c907)
 - [Istio Authentication rev2, mTLS](https://docs.google.com/document/d/1RAsCl4n_F75ANAXrbI9tllA8QmE4etQ3HBHXNjxLPTo)
-- [Simpler Istio, istiod](https://docs.google.com/document/d/1f1ZVCUa7ktuoFKKFATCXfu9qFFFXX-7UMAJQtmMPuS4)
+- [Simpler Istio, istiod](https://docs.google.com/document/d/1v8BxI07u-mby5f5rCruwF7odSXgb9G8-C9W5hQtSIAg)
 
 ## Release 1.4
 
