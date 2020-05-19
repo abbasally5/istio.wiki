@@ -6,7 +6,7 @@ All dates are tentative
 * Community Test Day #1: April 29, 2020
 * Community Test Day #2: May 11, 2020
 * Code Freeze: May 13, 2020
-* Release Date: May 19, 2020
+* Release Date: May 21, 2020
 
 
 ## Release Managers
