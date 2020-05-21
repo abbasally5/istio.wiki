@@ -1,4 +1,4 @@
-Follow the steps below to experiment central Istiod manage remote a remote data plane on a different Kubernetes cluster.  
+Follow the steps below to experiment central Istiod manage a remote data plane on a different Kubernetes cluster.  
 
 0. Configure 2 clusters to share the same trust domain, e.g. https://istio.io/docs/setup/install/multicluster/shared/#certificate-authority
 
