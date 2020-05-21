@@ -58,7 +58,22 @@ If you know your ingress host or IP (for testing purpose), add the following env
           value: $MAIN_INGRESS_ADDR
 ```
 
-If you don't know yet, you may patch the deployment after you have the value. If you don't need webhook to work, okay to skip the ISTIOD_CUSTOM_HOST customization. Note: the community is working on exposing this dynamically via [https://github.com/istio/api/pull/1414](https://github.com/istio/api/pull/1414)
+If you don't know yet, you may patch the deployment after you have the value. 
+
+```
+kubectl -n istio-system --context=${MAIN_CLUSTER_CTX} patch deployment istiod --patch "
+spec:
+  template:
+    spec:
+      containers:
+      - name: discovery
+        env:
+        - name: ISTIOD_CUSTOM_HOST
+          value: ${MAIN_INGRESS_ADDR}
+"
+```
+
+If you don't need webhook to work, okay to skip the ISTIOD_CUSTOM_HOST customization. Note: the community is working on exposing this dynamically via [https://github.com/istio/api/pull/1414](https://github.com/istio/api/pull/1414)
 
 2. remote cluster, deploy using the following yaml:
 
