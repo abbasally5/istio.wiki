@@ -60,9 +60,7 @@ If you know your ingress host or IP (for testing purpose), add the following env
 
 If you don't know yet, you may patch the deployment after you have the value. If you don't need webhook to work, okay to skip the ISTIOD_CUSTOM_HOST customization. Note: the community is working on exposing this dynamically via [https://github.com/istio/api/pull/1414](https://github.com/istio/api/pull/1414)
 
-2. run create secret cmd (e.g. istioctl x create-remote-secret) to create token for accessing remote cluster, from the main cluster.
-
-3. remote cluster, deploy using the following yaml:
+2. remote cluster, deploy using the following yaml:
 
 ```
 apiVersion: install.istio.io/v1alpha1
@@ -101,6 +99,8 @@ spec:
     base:
       validationURL: https://$MAIN_INGRESS_ADDR:15017/validate
 ```
+
+3. run create secret cmd (e.g. istioctl x create-remote-secret) to create token for accessing remote cluster, from the main cluster.
 
 Above steps deploy istiod in cluster main which can manage remote data planes in the 2nd cluster. Optional: If you need to configure cross cluster routing, deploy cluster aware gateway on both clusters.
 
