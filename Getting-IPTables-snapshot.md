@@ -84,6 +84,49 @@ We use `nsenter` to get iptables.
 -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
 COMMIT
 ``` 
+### Example output with counts
+```
+mjog@gke-prod-us-west2-wi-pool-11f4e4b5-2pl6:~$ sudo nsenter -t 987449 -n iptables -L -t nat -v
+Chain PREROUTING (policy ACCEPT 13403 packets, 804K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+13406  804K ISTIO_INBOUND  tcp  --  any    any     anywhere             anywhere
 
+Chain INPUT (policy ACCEPT 13406 packets, 804K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain OUTPUT (policy ACCEPT 10483 packets, 752K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+ 6817  409K ISTIO_OUTPUT  tcp  --  any    any     anywhere             anywhere
+
+Chain POSTROUTING (policy ACCEPT 10516 packets, 754K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain ISTIO_INBOUND (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 RETURN     tcp  --  any    any     anywhere             anywhere             tcp dpt:ssh
+    0     0 RETURN     tcp  --  any    any     anywhere             anywhere             tcp dpt:15090
+13403  804K RETURN     tcp  --  any    any     anywhere             anywhere             tcp dpt:15020
+    3   180 ISTIO_IN_REDIRECT  tcp  --  any    any     anywhere             anywhere
+
+Chain ISTIO_IN_REDIRECT (3 references)
+ pkts bytes target     prot opt in     out     source               destination
+    3   180 REDIRECT   tcp  --  any    any     anywhere             anywhere             redir ports 15006
+
+Chain ISTIO_OUTPUT (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 RETURN     all  --  any    lo      127.0.0.6            anywhere
+    0     0 ISTIO_IN_REDIRECT  all  --  any    lo      anywhere            !localhost            owner UID match 1337
+ 3572  214K RETURN     all  --  any    lo      anywhere             anywhere             ! owner UID match 1337
+ 3212  193K RETURN     all  --  any    any     anywhere             anywhere             owner UID match 1337
+    0     0 ISTIO_IN_REDIRECT  all  --  any    lo      anywhere            !localhost            owner GID match 1337
+    0     0 RETURN     all  --  any    lo      anywhere             anywhere             ! owner GID match 1337
+    0     0 RETURN     all  --  any    any     anywhere             anywhere             owner GID match 1337
+    0     0 RETURN     all  --  any    any     anywhere             localhost
+   33  1980 ISTIO_REDIRECT  all  --  any    any     anywhere             anywhere
+
+Chain ISTIO_REDIRECT (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+   33  1980 REDIRECT   tcp  --  any    any     anywhere             anywhere             redir ports 15001
+```
 
 
