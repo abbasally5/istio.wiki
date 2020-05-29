@@ -35,4 +35,15 @@ gcloud beta compute ssh --zone us-west2-a "${NODENAME}" --project ${PROJECT}
 ### [optional] Start toolbox
 If running on Container optimized images(`cos`), start `toolbox`
 
-### 
+### Find out the `pid` of the proxy container
+We use the pod ip to get the pid
+
+```
+kubectl get pods adservice-fcb677f45-nrmms -o jsonpath="{.status..podIP}"
+```
+
+```
+sudo ps auxf | grep 172.16.0.28
+```
+
+
