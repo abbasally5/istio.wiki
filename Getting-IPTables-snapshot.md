@@ -86,7 +86,7 @@ COMMIT
 ``` 
 ### Example output with counts
 ```
-mjog@gke-prod-us-west2-wi-pool-11f4e4b5-2pl6:~$ sudo nsenter -t 987449 -n iptables -L -t nat -v
+[ssh node]$ sudo nsenter -t 987449 -n iptables -L -t nat -v
 Chain PREROUTING (policy ACCEPT 13403 packets, 804K bytes)
  pkts bytes target     prot opt in     out     source               destination
 13406  804K ISTIO_INBOUND  tcp  --  any    any     anywhere             anywhere
