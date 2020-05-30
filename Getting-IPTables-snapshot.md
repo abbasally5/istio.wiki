@@ -41,6 +41,8 @@ Find pod ip
 
 ```
 $ kubectl get pods adservice-fcb677f45-nrmms -o jsonpath="{.status.podIP}"
+
+172.16.0.28
 ```
 On the node use podip to find the `pid` of the `istio-proxy`.
 The istio-proxy commandline uses the `sidecar~${pod_ip}...`  in the example below it is `sidecar~172.16.0.28~adservice-fcb677f45...`
