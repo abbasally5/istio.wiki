@@ -35,7 +35,7 @@ gcloud beta compute ssh --zone us-west2-a "${NODENAME}" --project ${PROJECT}
 ### [optional] Start toolbox
 If running on Container optimized images(`cos`), start `toolbox`
 
-### Find out the `network namespace` of the proxy container
+### Find out the `pid` of the proxy container
 
 Find pod ip 
 
