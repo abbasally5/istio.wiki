@@ -1,29 +1,23 @@
 This document helps you get started developing code for Istio.
-If you follow this guide and find some problem, please take
+If you follow this guide and find a problem, please take
 a few minutes to update this page.
 
-Istio components only have few external dependencies you
-need to set up before being able to build and run the code.
+The Istio build system is designed to run with minimal dependencies:
+- docker
+- git
+- make
 
-- [Setting up Go](#setting-up-go)
+These dependencies are need to be wset up before bulding and running
+the code.
+
 - [Setting up Docker](#setting-up-docker)
 - [Setting up Kubernetes](#setting-up-kubernetes)
 - [Setting up environment variables](#setting-up-environment-variables)
 - [Setting up personal access token](#setting-up-a-personal-access-token)
 - [Issues](#issues)
 
-## Setting up Go
-
-Many Istio components are written in the [Go](https://golang.org) programming language.
-To build, you'll need a Go development environment. If you haven't set up a Go development
-environment, please follow [these instructions](https://golang.org/doc/install)
-to install the Go tools.
-
-Istio currently builds with Go 1.14
-
 ## Setting up docker
 
-Istio has a docker build system for creating and publishing Docker images.
 To use docker to build you will need:
 
 - **docker tools:** To download and install Docker follow
@@ -68,25 +62,26 @@ Set up your HUB, TAG, and ISTIO. These environment variables are typically added
 # eg: HUB="docker.io/istio", HUB="gcr.io/istio-testing"
 export HUB="docker.io/$USER"
 
-# This defines the docker tag to use when running integration tests and building docker images
-# eg: TAG=1.5.4, TAG=1.6.0-beta.1
-export TAG=$TAG
+# This defines the docker tag to use when running integration tests and
+# building docker images to be your user id. You may also set this variable
+# this to any other legitimate docker tag.
+export TAG=$USER
 
-# This defines a shortcut to change directories to $HOME/istio/istio.io
-export ISTIO=$HOME/istio/istio.io
+# This defines a shortcut to change directories to $HOME/istio.io
+export ISTIO=$HOME/istio.io
 ```
 
 ## Setting up a personal access token
 
-This is only necessary for core contributors in order to push changes to the main repos.
-You can make pull requests without two-factor authentication
+This is only necessary for maintainers in order to push changes to the main
+repos.  You can make pull requests without two-factor authentication
 but the additional security is recommended for everyone.
 
-To be part of the Istio organization, we require two-factor authentication, and
-you must setup a personal access token to enable push via HTTPS. Please follow
-[these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
-for how to create a token.
-Alternatively you can [add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+To join the Istio organiation, the project requires two-factor authentication,
+and you must setup a personal access token to enable push via HTTPS. Please
+follow [these instructions](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
+for how to create a token.  Alternatively you can
+[add your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
 
 ## Enabling bash completion for `make`
 
@@ -101,4 +96,4 @@ Add the following to your `~/.profile` to see all make targets provided by Istio
 
 Once you've set up the prerequisites, continue with [Using the Code Base](https://github.com/istio/istio/wiki/Using-the-Code-Base)
 for more details about how to build & test Istio. You can also check out the
-wiki sidebar for lots of other useful resources.
+wiki sidebar for other useful resources.
