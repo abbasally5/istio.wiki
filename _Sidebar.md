@@ -4,8 +4,7 @@
 - [Project Dashboards](Project%20Dashboards)
 - [Issue and PR Lifecycle Manager](Issue-and-Pull-Request-Lifecycle-Manager)
 
-<details>
-  <summary>Dev Environment</summary>
+*Dev Environment*
 
 - [Preparing for Development Mac](Preparing-for-Development-Mac)
 - [Preparing for Development Linux](Preparing-for-Development)
@@ -14,8 +13,6 @@
 - [GitHub Workflow](GitHub-Workflow)
 - [Using the Code Base](Using-the-Code-Base)
 - [Developing with Minikube](Developing-with-minikube)
-
-</details>
 
 *Writing Code*
 
