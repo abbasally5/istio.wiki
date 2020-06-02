@@ -113,6 +113,21 @@ the [adapter logger interface](https://godoc.org/istio.io/istio/mixer/pkg/adapte
   complete promptly just because it's a test. Put proper synchronization in place
   or if not possible put in place some retry logic.
 
+### Avoiding flaky tests
+
+A flaky test is a test that non-deterministically fails. Most of these are caused by timing sensitive tests. Avoiding code that makes assumptions like `time.Sleep` in favor of more robust solutions, like polling or pushing.
+
+If you see a flaky test, file an issue - or even better, a PR fixing the issue. Flaky tests have a large impact on developer and CI productivity.
+
+To reproduce test flakes locally, use the [stress](https://godoc.org/golang.org/x/tools/cmd/stress) tool. For example, to test the `TestFoo` test:
+
+```shell
+$ go test -c -race -o stress.test ./my/test/package
+$ stress -p 256 ./stress.test -run 'TestFoo'
+```
+
+This will run the TestFoo test repeatedly with parallelism determined by the `-p` flag.
+
 ## Directory and file conventions
 
   - Avoid package sprawl. Find an appropriate subdirectory for new packages.
