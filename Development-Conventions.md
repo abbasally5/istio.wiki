@@ -128,6 +128,8 @@ $ stress -p 256 ./stress.test -run 'TestFoo'
 
 This will run the TestFoo test repeatedly with parallelism determined by the `-p` flag.
 
+To see how frequently a test has flaked, use https://eng.istio.io/flakes.
+
 ## Directory and file conventions
 
   - Avoid package sprawl. Find an appropriate subdirectory for new packages.
