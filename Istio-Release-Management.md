@@ -8,7 +8,7 @@ This page describes the process of creating an Istio release.
     + Start a release notes draft. In 1.6, we found it best to do this this via a [pull request](https://github.com/istio/istio.io/pull/7238).
     + Start an upgrade notes draft. In 1.6, we found it best to do this via a this via a [pull request](https://github.com/istio/istio.io/pull/7275). 
 * Track all [steps](https://github.com/istio/istio/issues/22078) needed to prepare release build and branch. Pull requests for the individual steps can be found in the comments. 
-> :warning: The build image will initially have to be from master, but this should be updated to the release one as soon as it's built.
+> :warning: The build tools will initially have to be from master, but this should be updated to the release one as soon as it's built. Example PR here: https://github.com/istio/common-files/pull/241/files
 * Important milestones during the release:
     + Code Freeze
     + Testing Days
