@@ -27,8 +27,8 @@ This page describes the process of creating an Istio release.
     + Spreadsheet for 1.6 community testing: https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244
     + Go through preliminary.istio.io pages and verify the pages to test.
     + Capture the appropriate priority for each test cases (In previous releases, they used hits/page, changes to code related to a feature and/or asking workgroup leads to look at their areas and assign correct priorities)
-    + Add the date and times for testing days to the Istio Community Calendar (Lin Sun helped us add the date/time to the community calendar)
-    + Announce the date/time and details about testing days on discuss.istio.io and slack. (previous release examples: (https://discuss.istio.io/t/announcing-istio-1-5-testing-days/5337, https://discuss.istio.io/t/announcing-istio-1-4-testing-events/4140)
+    + Add the date and times for testing days to the Istio Community Calendar (Lin Sun or Shweta can help with this)
+    + Announce the date/time and details about testing days on discuss.istio.io and Slack. (previous release examples: (https://discuss.istio.io/t/announcing-istio-1-5-testing-days/5337, https://discuss.istio.io/t/announcing-istio-1-4-testing-events/4140)
     + Test the base image of Istio: https://hub.docker.com/layers/istio/base/1.5-dev.2/images/sha256-4d3608f0c33d9dabc204929ee953e980c23760e3258f99f4206a4f8b04475fd9?context=explore for vulnerabilities and build a new image. John Howard has the rights to push images to docker hub.
     + Verify that Istio downloads. In 1.6, the URL changed. It might be good for a release manager just to make sure that they can do a quick install. 
 
