@@ -37,7 +37,7 @@ This page describes the process of creating an Istio release.
 # General Notes
 * PRs to the release branch should be cherry-picked from master to have SME approval
 * If that’s not possible, try and add relevant WG members for approvals before merging
-* You can test any release before publishing (after merging the trigger-build PR). The docker images are pushed to gcr.io/istio-prerelease-testing. They can be tested with `--set hub=gcr.io/istio-prerelease-testing`.
+* You can test any release before publishing (after merging the trigger-build PR). Images can be tested with `--set hub=gcr.io/istio-prerelease-testing`.
 * There were some issues with the switchover of istio.io - keep in touch with the docs WG to make sure these will be resolved
 * Enforcing a code freeze was very helpful for the 1.6 release. 
 
