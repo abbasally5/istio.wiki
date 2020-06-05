@@ -130,5 +130,6 @@ Chain ISTIO_REDIRECT (1 references)
  pkts bytes target     prot opt in     out     source               destination
    33  1980 REDIRECT   tcp  --  any    any     anywhere             anywhere             redir ports 15001
 ```
-
+### Iptables Schematic
+![Iptables schematic](https://miro.medium.com/max/1400/0*9oaz9HHF2pYSNceL.png)
 
