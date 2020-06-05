@@ -1,0 +1,48 @@
+This page describes the process of creating an Istio release. 
+
+# Start of the release process:
+
+* Create an Istio wiki page for release, for an example, see the [1.6 version](https://github.com/istio/istio/wiki/Istio-Release-1.6)
+    + Make sure the wiki reflects the most accurate dates related to important events during the release (for e.g: Code Freeze, Release Dates, Testing Days)
+    + Add the names and github handles of release managers
+    + Start a release notes draft. In 1.6, we found it best to do this this via a [pull request](https://github.com/istio/istio.io/pull/7238).
+    + Start an upgrade notes draft. In 1.6, we found it best to do this via a this via a [pull request](https://github.com/istio/istio.io/pull/7275). 
+* Track all [steps](https://github.com/istio/istio/issues/22078) needed to prepare release build and branch. Pull requests for the individual steps can be found in the comments. 
+> :warning: The build image will initially have to be from master, but this should be updated to the release one as soon as it's built.
+* Important milestones during the release:
+    + Code Freeze
+    + Testing Days
+    + Release Date
+
+# During the release:
+
+* Set the right branches for 1.6 build process in the release-builder repo: 
+    + https://github.com/istio/release-builder/pull/122
+    + https://github.com/istio/release-builder/pull/144
+* Publish and trigger beta builds to test for testing days(example from 1.5):
+    +  [trigger build](https://github.com/istio/release-builder/pull/127)
+    +  [trigger publish] (https://github.com/istio/release-builder/pull/128)
+* Prepare a document to track release blockers (1.5: https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0)
+* Preparing for community testing days:
+    + Spreadsheet for 1.6 community testing: https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244
+    + Go through preliminary.istio.io pages and verify the pages to test.
+    + Capture the appropriate priority for each test cases (In previous releases, they used hits/page, changes to code related to a feature and/or asking workgroup leads to look at their areas and assign correct priorities)
+    + Add the date and times for testing days to the Istio Community Calendar (Lin Sun helped us add the date/time to the community calendar)
+    + Announce the date/time and details about testing days on discuss.istio.io and slack. (previous release examples: (https://discuss.istio.io/t/announcing-istio-1-5-testing-days/5337, https://discuss.istio.io/t/announcing-istio-1-4-testing-events/4140)
+    + Test the base image of Istio: https://hub.docker.com/layers/istio/base/1.5-dev.2/images/sha256-4d3608f0c33d9dabc204929ee953e980c23760e3258f99f4206a4f8b04475fd9?context=explore for vulnerabilities and build a new image. John Howard has the rights to push images to docker hub.
+    + Verify that Istio downloads. In 1.6, the URL changed. It might be good for a release manager just to make sure that they can do a quick install. 
+
+# Preparing for Release day:
+
+* Prepare release notes/upgrade notes/release announcement for a given release:
+    + Work with the docs team to get the release notes and upgrade notes pull requests ready. The release will also need an announcement. Previously, Dan Ciruli has written with the announcements. It may be a good idea to combine all three pull requests into a single one before merging.
+* Build and publish the final release
+* Work with the docs team to prepare the docs, so that istio.io link points to the new release and preliminary.istio.io points to the next release. The steps for this are discussed in the readme on github.com/istio/istio.io
+
+# General Notes
+* PRs to the release branch should be cherry-picked from master to have SME approval
+* If that’s not possible, try and add relevant WG members for approvals before merging
+* You can test any release before publishing (after merging the trigger-build PR). The docker images are pushed to gcr.io/istio-prerelease-testing
+* There were some issues with the switchover of istio.io - keep in touch with the docs WG to make sure these will be resolved
+
+
