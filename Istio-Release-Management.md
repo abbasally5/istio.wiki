@@ -13,16 +13,13 @@ This page describes the process of creating an Istio release.
     + Code Freeze
     + Testing Days
     + Release Date
+* Create a Slack channel to allow for release-specific communication. It's also helpful to have a pinned thread in this channel indicating what issues are remaining to be merged for that release. 
 
 # During the release:
-
-* Set the right branches for 1.6 build process in the release-builder repo: 
-    + https://github.com/istio/release-builder/pull/122
-    + https://github.com/istio/release-builder/pull/144
 * Publish and trigger beta builds to test for testing days(example from 1.5):
     +  [trigger build](https://github.com/istio/release-builder/pull/127)
     +  [trigger publish](https://github.com/istio/release-builder/pull/128)
-* Prepare a document to track release blockers (1.5: https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0)
+* Prepare a document to track release blockers ([1.5](https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0)[1.6])https://docs.google.com/spreadsheets/d/1OIM3uhUIEe4QyvD5cbR-nQLZlTFgBk_DNTnl6OUDfyY/edit#gid=0))
 * Preparing for community testing days:
     + Spreadsheet for 1.6 community testing: https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244
     + Go through preliminary.istio.io pages and verify the pages to test.
