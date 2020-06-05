@@ -21,7 +21,7 @@ This page describes the process of creating an Istio release.
     + https://github.com/istio/release-builder/pull/144
 * Publish and trigger beta builds to test for testing days(example from 1.5):
     +  [trigger build](https://github.com/istio/release-builder/pull/127)
-    +  [trigger publish] (https://github.com/istio/release-builder/pull/128)
+    +  [trigger publish](https://github.com/istio/release-builder/pull/128)
 * Prepare a document to track release blockers (1.5: https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0)
 * Preparing for community testing days:
     + Spreadsheet for 1.6 community testing: https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244
