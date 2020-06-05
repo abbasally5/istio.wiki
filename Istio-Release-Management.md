@@ -19,9 +19,9 @@ This page describes the process of creating an Istio release.
 * Publish and trigger beta builds to test for testing days(example from 1.5):
     +  [trigger build](https://github.com/istio/release-builder/pull/127)
     +  [trigger publish](https://github.com/istio/release-builder/pull/128)
-* Prepare a document to track release blockers ([1.5](https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0)[1.6])https://docs.google.com/spreadsheets/d/1OIM3uhUIEe4QyvD5cbR-nQLZlTFgBk_DNTnl6OUDfyY/edit#gid=0))
+* Prepare a document to track release blockers ([1.5 version](https://docs.google.com/spreadsheets/d/1DXESfDeljoAH7A4-iQX3Ywa7SCLn0mg_zpp-VnsBurs/edit#gid=0) [1.6 version](https://docs.google.com/spreadsheets/d/1OIM3uhUIEe4QyvD5cbR-nQLZlTFgBk_DNTnl6OUDfyY/edit#gid=0))
 * Preparing for community testing days:
-    + Spreadsheet for 1.6 community testing: https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244
+    + Create a [testing spreadsheet](https://docs.google.com/spreadsheets/d/1hVwiDw680WI1PpB1F-pJKhCcniqmJyZKTJ3Ip49kjBI/edit#gid=1568892244). Priorities should be reviewed with the workgroup leads and docs team to make sure they are accurate.
     + Go through preliminary.istio.io pages and verify the pages to test.
     + Capture the appropriate priority for each test cases (In previous releases, they used hits/page, changes to code related to a feature and/or asking workgroup leads to look at their areas and assign correct priorities)
     + Add the date and times for testing days to the Istio Community Calendar (Lin Sun or Shweta can help with this)
