@@ -15,6 +15,8 @@ All dates are tentative
 * Jimmy Chen (Google): [@JimmyCYJ](https://github.com/JimmyCYJ)
 * Jonh Wendell (Red Hat): [@jwendell](https://github.com/jwendell)
 
+The [Istio Slack](https://istio.slack.com/) channel `#release-17` can be used to reach out the release managers with questions about 1.7 release.
+
 ## Release Notes Draft
 - Release Notes Draft: None yet
 - Upgrade Notes Draft: None yet
