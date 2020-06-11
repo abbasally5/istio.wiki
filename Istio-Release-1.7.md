@@ -35,3 +35,8 @@ A PR on the release branch will only be approved if:
   * Any change not meeting the above, such as a new feature or API, may require TOC approval.
 
 Note: on the [istio.io](https://github.com/istio/istio.io) repo, changes should go directly to `master` until after the 1.7.0 launch. The changes will appear on [preliminary istio.io](https://preliminary.istio.io).
+
+## Useful links to release managers
+- [GitHub issue with steps to cook the release](https://github.com/istio/istio/issues/24473)
+- [Release Management wiki](https://github.com/istio/istio/wiki/Istio-Release-Management)
+- [1.7 original timeline document](https://docs.google.com/presentation/d/1zqDhHzs29jnHTF0CirZCnMhZh-rIdymKsCxBa1Qbx-Y/edit#slide=id.p)
