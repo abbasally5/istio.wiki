@@ -44,6 +44,7 @@
 - [1.4 Release Information](Istio-Release-1.4)
 - [1.5 Release Information](Istio-Release-1.5)
 - [1.6 Release Information](Istio-Release-1.6)
+- [1.7 Release Information](Istio-Release-1.7)
 
 *Misc*
 
