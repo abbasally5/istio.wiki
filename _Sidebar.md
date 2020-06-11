@@ -40,8 +40,6 @@
 
 *Releases*
 - [Preparing Istio Releases](Istio-Release-Management)
-- [1.3.7 Release Notes Draft](Release-Note-1.3.7-Draft)
-- [1.4 Release Information](Istio-Release-1.4)
 - [1.5 Release Information](Istio-Release-1.5)
 - [1.6 Release Information](Istio-Release-1.6)
 - [1.7 Release Information](Istio-Release-1.7)
